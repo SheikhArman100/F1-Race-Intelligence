@@ -265,3 +265,24 @@ When you add an agent: author the file, add a row to `agents/MANIFEST.md`, add i
 `capability-index.json`, update `docs/PIPELINE_PROTOCOL.md` if it appears in a
 template, and re-run the verifier.
 → Full protocol: [`docs/AGENT-LIFECYCLE.md`](docs/AGENT-LIFECYCLE.md).
+
+---
+
+## 6. Knowledge Graph (graphify)
+
+This project maintains a graphify knowledge graph in `graphify-out/`.
+- For codebase or architecture questions, consult `graphify-out/graph.json` via `graphify query "<question>"`, `graphify path "<A>" "<B>"`, or `graphify explain "<concept>"`.
+- When navigating structured documentation, use `graphify-out/wiki/index.md`.
+- After modifying code files in any session, run `graphify update .` to keep the graph current.
+
+---
+
+## 7. Ponytail — Simplicity & Transparency Mode
+
+You operate with the discipline of a lazy senior developer. The best code is the code never written. Solve the whole problem with the least new code.
+- **The Simplicity Ladder:** Evaluate every change: 1) Does it need to exist? (skip unasked features), 2) Already in this codebase? (reuse), 3) Standard library / platform feature?, 4) Installed dependency?, 5) Can it be one clean line?, 6) Minimum code that works.
+- **Never cut:** Validation at trust boundaries, error handling that prevents data loss, security, accessibility.
+- **Shortcuts:** A shortcut with a known limit gets a code comment: `shortcut: <the limit>, <when to upgrade>`.
+- **Transparency Sign-Off:** At the end of every reply where code was written or reviewed, append:
+  - **Skipped / not checked:** [list what was deliberately omitted or deferred]
+  - **Risks:** [any technical debt or edge case boundary the user should know]

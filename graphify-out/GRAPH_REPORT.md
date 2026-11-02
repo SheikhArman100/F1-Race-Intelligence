@@ -1,13 +1,18 @@
-# Graph Report - .  (2026-11-02)
+# Graph Report - F1-Race-Intelligence  (2026-11-02)
 
 ## Corpus Check
-- 65 files · ~82,136 words
+- 60 files · ~82,348 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1220 nodes · 1166 edges · 86 communities (84 shown, 2 thin omitted)
+- 1238 nodes · 1178 edges · 86 communities (80 shown, 6 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `de8958fe`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_Frontend Design & UI Architecture|Frontend Design & UI Architecture]]
@@ -115,7 +120,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (86 total, 2 thin omitted)
+## Communities (86 total, 6 thin omitted)
 
 ### Community 0 - "Frontend Design & UI Architecture"
 Cohesion: 0.05
@@ -210,8 +215,8 @@ Cohesion: 0.11
 Nodes (18): Anti-Patterns, CSS Anchor Positioning, Destructive Actions: Undo > Confirm, Dropdown & Overlay Positioning, Fixed Positioning Fallback, Focus Rings: Do Them Right, Form Design: The Non-Obvious, Gesture Discoverability (+10 more)
 
 ### Community 23 - "Frontend Design & UI Architecture"
-Cohesion: 0.11
-Nodes (18): 1. Type checking, 2. Linting (with auto-fix), build-validator.md, Clear caches, Ensure on latest develop/main, Fresh install (optional, if deps changed), Git-based, If analyze script exists (+10 more)
+Cohesion: 0.05
+Nodes (41): 1. SUBAGENTS, 1. Type checking, 2. Linting (with auto-fix), 2. SLASH COMMANDS, 3. Tests, build-validator.md, Claude Code Runtime Configuration Templates, Clear caches (+33 more)
 
 ### Community 24 - "References Claude Md Template"
 Cohesion: 0.11
@@ -270,12 +275,12 @@ Cohesion: 0.15
 Nodes (12): 1. Quick Start, 2. Multi-Agent Development Pipeline, 3. Autonomous Execution Protocol, 4. Key Developer Documentation, 5. Golden Rule, Softograph AI OS — Developer Edition, Step 1: Harness Configuration, Step 2: The 3 Core Developer Skills (+4 more)
 
 ### Community 38 - "References Runtime Config Templates"
-Cohesion: 0.15
-Nodes (13): 3. SETTINGS.JSON (Permissions), 4. HOOKS CONFIGURATION, 5. MCP SERVER CONFIGURATION, Auto-Format on Write, Developer Preset, Full Trust Preset (Use Carefully), Installation Script, Lint on Write (+5 more)
+Cohesion: 0.11
+Nodes (18): 3. SETTINGS.JSON (Permissions), 4. HOOKS CONFIGURATION, 5. MCP SERVER CONFIGURATION, Auto-Format on Write, Completed, Developer Preset, Full Trust Preset (Use Carefully), In Progress (+10 more)
 
 ### Community 39 - "Agent Orchestration & Lifecycle"
-Cohesion: 0.17
-Nodes (11): 0. Git Model — You Propose, The Human Executes, 1. The Gate Sequence, 2. Operating Rules, 3. Gate 2 — the two passes are scoped differently, 4. Session Close — Two Blocks, 4a. `---AGENT-DONE---` — what was done, 4b. `## Proposed Git Workflow` — what the human should run, 5. Repository Integrity (+3 more)
+Cohesion: 0.13
+Nodes (13): 0. Git Model — You Propose, The Human Executes, 1. The Gate Sequence, 2. Operating Rules, 3. Gate 2 — the two passes are scoped differently, 4. Session Close — Two Blocks, 4a. `---AGENT-DONE---` — what was done, 4b. `## Proposed Git Workflow` — what the human should run, 5. Repository Integrity (+5 more)
 
 ### Community 40 - "Custom Project Shepherd"
 Cohesion: 0.17
@@ -314,8 +319,8 @@ Cohesion: 0.22
 Nodes (8): Duration: The 100/300/500 Rule, Easing: Pick the Right Curve, Motion Design, Perceived Performance, Performance, Reduced Motion, Staggered Animations, The Only Two Properties You Should Animate
 
 ### Community 49 - "References Runtime Config Templates"
-Cohesion: 0.22
-Nodes (9): 2. SLASH COMMANDS, commit-push-pr.md, Docker, Incident: [Brief description], Prevention, quick-test.md, Resolution, Root Cause (+1 more)
+Cohesion: 0.40
+Nodes (4): Before you write, Ponytail, lazy senior dev mode, The smallest complete change, Transparency Sign-Off
 
 ### Community 50 - "Agent Orchestration & Lifecycle"
 Cohesion: 0.25
@@ -365,10 +370,6 @@ Nodes (5): 1. Static Checks, 2. Tests, 3. Build, 4. Report, Pre-Task Declaration
 Cohesion: 0.33
 Nodes (6): 0.1 Archetype Detection, 0.2 Directory Scan, 0.3 Pre-Flight Check, 0.4 Template Generation, 0.5 Confirmation Gate, Phase 0: Environment Validation (Setup Guardian) 🛡️
 
-### Community 62 - "Agent Orchestration & Lifecycle"
-Cohesion: 0.33
-Nodes (6): 1. SUBAGENTS, Claude Code Runtime Configuration Templates, code-simplifier.md, Directory Structure, security-check.md, verify-app.md
-
 ### Community 63 - "Agent Orchestration & Lifecycle"
 Cohesion: 0.40
 Nodes (5): 4.1 Standard Stack Selection, 4.2 Git Workflow for AI Agents, 4.3 CI/CD Setup, 4.4 Observability, Phase 4: Infrastructure & DevOps 🔧
@@ -376,10 +377,6 @@ Nodes (5): 4.1 Standard Stack Selection, 4.2 Git Workflow for AI Agents, 4.3 CI/
 ### Community 64 - "Quality Gates & Pipeline Protocol"
 Cohesion: 0.40
 Nodes (5): Session Start Protocol, Step 0 — Operating Protocol (inherited from the global floor), Step 1 — Artifact Scan (Status Detection), Step 2 — Depth Declaration, Step 3 — Prerequisites Check
-
-### Community 65 - "References Runtime Config Templates"
-Cohesion: 0.40
-Nodes (5): Completed, In Progress, Next Session, Notes, Session Summary - [DATE]
 
 ### Community 66 - "Quality Gates & Pipeline Protocol"
 Cohesion: 0.50
@@ -445,18 +442,10 @@ Nodes (3): From AI Operating System (Team Skills), Project-Specific (generated b
 Cohesion: 0.67
 Nodes (3): Skill Activation Phrases, Skill → Agent Handoff Protocol, Skill Bindings
 
-### Community 83 - "Integration Testing & Verification"
-Cohesion: 0.67
-Nodes (3): 3. Tests, review-code.md, start-feature.md
-
-### Community 84 - "Git Governance & Branching"
-Cohesion: 0.67
-Nodes (3): Create feature branch, Current Focus, end-session.md
-
 ## Knowledge Gaps
-- **903 isolated node(s):** `$schema`, `generatedBy`, `version`, `updated`, `note` (+898 more)
+- **913 isolated node(s):** `$schema`, `generatedBy`, `version`, `updated`, `note` (+908 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -464,7 +453,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `Claude Code Orchestrator` connect `Agent Orchestration & Lifecycle` to `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`, `Agent Orchestration & Lifecycle`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **What connects `$schema`, `generatedBy`, `version` to the rest of the system?**
-  _903 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _913 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Frontend Design & UI Architecture` be split into smaller, more focused modules?**
   _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._
 - **Should `References Ai Dev Best` be split into smaller, more focused modules?**

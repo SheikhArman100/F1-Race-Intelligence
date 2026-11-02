@@ -60,7 +60,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <div class="container">
 
 <h1>F1-Race-Intelligence — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 1220 nodes, 1166 edges, 86 communities. Commit: unknown</p>
+<p class="subtitle">Generated from graphify knowledge graph: 1238 nodes, 1178 edges, 86 communities. Commit: de8958f</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -88,11 +88,11 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    BUILD_GRAPH_321CBB04("Graph Build<br/><small>121 nodes</small>")
+    BUILD_GRAPH_321CBB04("Graph Build<br/><small>149 nodes</small>")
     class BUILD_GRAPH_321CBB04 module;
     OUTPUTS_DOCS_ED82387C("Outputs &amp; Docs<br/><small>43 nodes</small>")
     class OUTPUTS_DOCS_ED82387C module;
-    CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>589 nodes</small>")
+    CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>586 nodes</small>")
     class CLI_SKILLS_9964CBB8 module;
     INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>8 nodes</small>")
     class INGEST_CACHE_UPDATE_FF457338 module;
@@ -116,10 +116,22 @@ flowchart LR
     class FRONTEND_DESIGN_UI_ARCHITECTURE_2F3E3E_3099F1EB module;
     FRONTEND_DESIGN_UI_ARCHITECTURE_2_681F7A28("Frontend Design &amp; UI Architecture<br/><small>19 nodes</small>")
     class FRONTEND_DESIGN_UI_ARCHITECTURE_2_681F7A28 module;
-    OTHER_D0941E68("Other<br/><small>208 nodes</small>")
+    OTHER_D0941E68("Other<br/><small>201 nodes</small>")
     class OTHER_D0941E68 module;
-    BUILD_GRAPH_321CBB04 -->|contains x5| OTHER_D0941E68
-    BUILD_GRAPH_321CBB04 -->|contains| CLI_SKILLS_9964CBB8
+    BUILD_GRAPH_321CBB04 -.-> OUTPUTS_DOCS_ED82387C
+    OUTPUTS_DOCS_ED82387C -.-> CLI_SKILLS_9964CBB8
+    CLI_SKILLS_9964CBB8 -.-> INGEST_CACHE_UPDATE_FF457338
+    INGEST_CACHE_UPDATE_FF457338 -.-> SERVE_API_35EC8E86
+    SERVE_API_35EC8E86 -.-> SECURITY_GLOBAL_5B9C6A04
+    SECURITY_GLOBAL_5B9C6A04 -.-> PROJECT_SCAFFOLDING_SPECS_AB08E3D4
+    PROJECT_SCAFFOLDING_SPECS_AB08E3D4 -.-> FRONTEND_DESIGN_UI_ARCHITECTURE_665D628D
+    FRONTEND_DESIGN_UI_ARCHITECTURE_665D628D -.-> THIRD_PARTY_ENGINEERING_SENIOR_5B97159A
+    THIRD_PARTY_ENGINEERING_SENIOR_5B97159A -.-> QUALITY_GATES_PIPELINE_PROTOCOL_0B761866
+    QUALITY_GATES_PIPELINE_PROTOCOL_0B761866 -.-> REFERENCES_DISCOVERY_QUESTIONS_9F07CA93
+    REFERENCES_DISCOVERY_QUESTIONS_9F07CA93 -.-> REFERENCES_RISK_ASSESSMENT_TEMPLATE_EAE12C72
+    REFERENCES_RISK_ASSESSMENT_TEMPLATE_EAE12C72 -.-> FRONTEND_DESIGN_UI_ARCHITECTURE_2F3E3E_3099F1EB
+    FRONTEND_DESIGN_UI_ARCHITECTURE_2F3E3E_3099F1EB -.-> FRONTEND_DESIGN_UI_ARCHITECTURE_2_681F7A28
+    FRONTEND_DESIGN_UI_ARCHITECTURE_2_681F7A28 -.-> OTHER_D0941E68
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -136,19 +148,19 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Graph Build</td><td>121</td><td><code>4, 5, 23, 38, 51, 52</code></td></tr><tr><td>Outputs &amp; Docs</td><td>43</td><td><code>8, 40</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>589</td><td><code>0, 1, 2, 3, 6, 7, 12, 13, 16, 20, 21, 24, 27, 33, 34, 36, 37, 39, 41, 44, 46, 47, 56, 57, 58, 61, 62, 63, 64, 66, 67, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>8</td><td><code>50</code></td></tr><tr><td>Serving API</td><td>26</td><td><code>14</code></td></tr><tr><td>Security &amp; Global Graph</td><td>23</td><td><code>31, 53</code></td></tr><tr><td>Project Scaffolding &amp; Specs</td><td>30</td><td><code>9</code></td></tr><tr><td>Frontend Design &amp; UI Architecture</td><td>29</td><td><code>10</code></td></tr><tr><td>Third Party Engineering Senior</td><td>29</td><td><code>11</code></td></tr><tr><td>Quality Gates &amp; Pipeline Protocol</td><td>25</td><td><code>15</code></td></tr><tr><td>References Discovery Questions</td><td>24</td><td><code>17</code></td></tr><tr><td>References Risk Assessment Template</td><td>24</td><td><code>18</code></td></tr><tr><td>Frontend Design &amp; UI Architecture</td><td>22</td><td><code>19</code></td></tr><tr><td>Frontend Design &amp; UI Architecture</td><td>19</td><td><code>22</code></td></tr><tr><td>Other</td><td>208</td><td><code>25, 26, 28, 29, 30, 32, 35, 42, 43, 45, 48, 49, 54, 55, 59, 60, 65, 68, 82, 83, 84, 85</code></td></tr>
+      <tr><td>Graph Build</td><td>149</td><td><code>23, 4, 5, 38, 51, 52</code></td></tr><tr><td>Outputs &amp; Docs</td><td>43</td><td><code>8, 40</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>586</td><td><code>0, 1, 2, 3, 6, 7, 12, 13, 16, 20, 21, 24, 27, 39, 33, 34, 36, 37, 41, 44, 46, 47, 56, 57, 58, 61, 63, 64, 66, 67, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>8</td><td><code>50</code></td></tr><tr><td>Serving API</td><td>26</td><td><code>14</code></td></tr><tr><td>Security &amp; Global Graph</td><td>23</td><td><code>31, 53</code></td></tr><tr><td>Project Scaffolding &amp; Specs</td><td>30</td><td><code>9</code></td></tr><tr><td>Frontend Design &amp; UI Architecture</td><td>29</td><td><code>10</code></td></tr><tr><td>Third Party Engineering Senior</td><td>29</td><td><code>11</code></td></tr><tr><td>Quality Gates &amp; Pipeline Protocol</td><td>25</td><td><code>15</code></td></tr><tr><td>References Discovery Questions</td><td>24</td><td><code>17</code></td></tr><tr><td>References Risk Assessment Template</td><td>24</td><td><code>18</code></td></tr><tr><td>Frontend Design &amp; UI Architecture</td><td>22</td><td><code>19</code></td></tr><tr><td>Frontend Design &amp; UI Architecture</td><td>19</td><td><code>22</code></td></tr><tr><td>Other</td><td>201</td><td><code>25, 26, 28, 29, 30, 32, 35, 42, 43, 45, 48, 54, 55, 59, 60, 49, 68, 82, 62, 65, 83, 84, 85</code></td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Core Flow</h4>
-    <div class="arrow-chain">Graph Build -&gt; Other -&gt; Outputs &amp; Docs -&gt; CLI &amp; Skill Installers -&gt; Ingestion &amp; Updates -&gt; Serving API -&gt; Security &amp; Global Graph</div>
+    <div class="arrow-chain">Graph Build -&gt; Outputs &amp; Docs -&gt; CLI &amp; Skill Installers -&gt; Ingestion &amp; Updates -&gt; Serving API -&gt; Security &amp; Global Graph -&gt; Project Scaffolding &amp; Specs</div>
   </div>
 </div>
 <div class="grid">
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>1220 nodes · 1166 edges · 86 communities (84 shown, 2 thin omitted)</li>
+      <li>1238 nodes · 1178 edges · 86 communities (80 shown, 6 thin omitted)</li>
       <li>Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS</li>
       <li>Token cost: 0 input · 0 output</li>
       <li>1. `CLAUDE.md — Softograph AI Operating System` - 17 edges</li>
@@ -160,12 +172,12 @@ flowchart LR
 <hr>
 <!-- ====== 2. Graph Build ====== -->
 <h2 id="build-graph">2. Graph Build</h2>
-<p>Graph Build groups implementation around skills, team, dev, orchestrator, mostly in dev-orchestrator/references/deployment-guide.md, dev-orchestrator/references/devops-infrastructure.md, dev-orchestrator/references/runtime-config-templates.md. This section covers 121 nodes and 116 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Graph Build groups implementation around skills, team, dev, orchestrator, mostly in dev-orchestrator/references/runtime-config-templates.md, dev-orchestrator/references/deployment-guide.md, dev-orchestrator/references/devops-infrastructure.md. This section covers 149 nodes and 144 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Graph Build (121 nodes, 116 edges)
+    %% Section: Graph Build (149 nodes, 144 edges)
     subgraph build_graph_capability_index_json_966fa58e["capability-index.json"]
         capability_index_a554cb40("capability-index.json")
         capability_index_capabilities_956ab192("capabilities<br/><small>capability-index.json</small>")
@@ -181,15 +193,17 @@ flowchart LR
         references_deployment_guide_ios_app_store_704628b1("iOS App Store<br/><small>dev-orchestrator/references/deployment-guide.md</small>")
         references_deployment_guide_deployment_guide_9c15c630("Deployment Guide<br/><small>dev-orchestrator/references/deployment-guide.md</small>")
         references_deployment_guide_web_deployment_verce_e3c9160f("Web Deployment (Vercel)<br/><small>dev-orchestrator/references/deployment-guide.md</small>")
-        references_deployment_guide_web_deployment_cloud_3fbfbbb5("Web Deployment (Cloudflare Pages)<br/><small>dev-orchestrator/references/deployment-guide.md</small>")
     end
     subgraph build_graph_dev_orchestrator_references_devops_i_1eaa888b["dev-orchestrator/references/devops-infrastructure.md"]
         references_devops_infrastructure_devops_infrastr_ecf54f84("DevOps &amp; Infrastructure Playbook<br/><small>dev-orchestrator/references/devops-infrastructure.md</small>")
         references_devops_infrastructure_git_workflow_fo_7e5b3d0a("Git Workflow for AI Agents<br/><small>dev-orchestrator/references/devops-infrastructure.md</small>")
         references_devops_infrastructure_quick_start_tas_8a698998("Quick-Start Task Sequence<br/><small>dev-orchestrator/references/devops-infrastructure.md</small>")
     end
+    subgraph build_graph_dev_orchestrator_references_runtime_b9c03662["dev-orchestrator/references/runtime-config-templates.md"]
+        references_runtime_config_templates_56470e1d("runtime-config-templates.md")
+        references_runtime_config_templates_stage_and_co_f9056e8a("Stage and commit current work<br/><small>dev-orchestrator/references/runtime-config-templates.md</small>")
+    end
     custom_build_validator_7bedb56a("build-validator.md")
-    references_runtime_config_templates_56470e1d("runtime-config-templates.md")
     capability_index_a554cb40 -->|contains| capability_index_capabilities_956ab192
     capability_index_a554cb40 -->|contains| capability_index_generatedby_a4bcbccf
     capability_index_a554cb40 -->|contains| capability_index_note_a22c480c
@@ -199,11 +213,11 @@ flowchart LR
     capability_index_a554cb40 -->|contains| capability_index_version_9fad27e1
     references_deployment_guide_deployment_guide_9c15c630 -->|contains| references_deployment_guide_google_play_store_f60750c4
     references_deployment_guide_deployment_guide_9c15c630 -->|contains| references_deployment_guide_ios_app_store_704628b1
-    references_deployment_guide_deployment_guide_9c15c630 -->|contains| references_deployment_guide_web_deployment_cloud_3fbfbbb5
     references_deployment_guide_deployment_guide_9c15c630 -->|contains| references_deployment_guide_web_deployment_verce_e3c9160f
     references_devops_infrastructure_devops_infrastr_ecf54f84 -->|contains| references_devops_infrastructure_git_workflow_fo_7e5b3d0a
     references_devops_infrastructure_devops_infrastr_ecf54f84 -->|contains| references_devops_infrastructure_quick_start_tas_8a698998
-    %% Omitted for readability: 103 nodes, 0 edges
+    references_runtime_config_templates_56470e1d -->|contains| references_runtime_config_templates_stage_and_co_f9056e8a
+    %% Omitted for readability: 131 nodes, 0 edges
     class capability_index_a554cb40 function;
     class capability_index_capabilities_956ab192 function;
     class capability_index_generatedby_a4bcbccf function;
@@ -216,12 +230,12 @@ flowchart LR
     class references_deployment_guide_ios_app_store_704628b1 concept;
     class references_deployment_guide_deployment_guide_9c15c630 concept;
     class references_deployment_guide_web_deployment_verce_e3c9160f concept;
-    class references_deployment_guide_web_deployment_cloud_3fbfbbb5 concept;
     class references_devops_infrastructure_devops_infrastr_ecf54f84 concept;
     class references_devops_infrastructure_git_workflow_fo_7e5b3d0a concept;
     class references_devops_infrastructure_quick_start_tas_8a698998 concept;
-    class custom_build_validator_7bedb56a concept;
     class references_runtime_config_templates_56470e1d concept;
+    class references_runtime_config_templates_stage_and_co_f9056e8a concept;
+    class custom_build_validator_7bedb56a concept;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -245,243 +259,243 @@ flowchart LR
 </tr>
 <tr>
   <td>1</td>
-  <td><code>deployment-guide.md</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>runtime-config-templates.md</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing deployment-guide.md.</td>
+  <td>Documentation node describing runtime-config-templates.md.</td>
 </tr>
 <tr>
   <td>2</td>
-  <td><code>Deployment Guide</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Claude Code Runtime Configuration Templates</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Deployment Guide.</td>
+  <td>Documentation node describing Claude Code Runtime Configuration Templates.</td>
 </tr>
 <tr>
   <td>3</td>
-  <td><code>iOS App Store</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Directory Structure</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing iOS App Store.</td>
+  <td>Documentation node describing Directory Structure.</td>
 </tr>
 <tr>
   <td>4</td>
-  <td><code>Prerequisites</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>1. SUBAGENTS</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Prerequisites.</td>
+  <td>Documentation node describing 1. SUBAGENTS.</td>
 </tr>
 <tr>
   <td>5</td>
-  <td><code>App Store Connect Setup</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>code-simplifier.md</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing App Store Connect Setup.</td>
+  <td>Documentation node describing code-simplifier.md.</td>
 </tr>
 <tr>
   <td>6</td>
-  <td><code>Required Assets</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>verify-app.md</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Required Assets.</td>
+  <td>Documentation node describing verify-app.md.</td>
 </tr>
 <tr>
   <td>7</td>
-  <td><code>Metadata Required</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>security-check.md</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Metadata Required.</td>
+  <td>Documentation node describing security-check.md.</td>
 </tr>
 <tr>
   <td>8</td>
-  <td><code>Build Submission</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Quick grep for common patterns</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Build Submission.</td>
+  <td>Documentation node describing Quick grep for common patterns.</td>
 </tr>
 <tr>
   <td>9</td>
-  <td><code>Review Guidelines Checklist</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>or</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Review Guidelines Checklist.</td>
+  <td>Documentation node describing or.</td>
 </tr>
 <tr>
   <td>10</td>
-  <td><code>Common Rejection Reasons</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>build-validator.md</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Common Rejection Reasons.</td>
+  <td>Documentation node describing build-validator.md.</td>
 </tr>
 <tr>
   <td>11</td>
-  <td><code>Google Play Store</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Clear caches</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Google Play Store.</td>
+  <td>Documentation node describing Clear caches.</td>
 </tr>
 <tr>
   <td>12</td>
-  <td><code>Prerequisites</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Fresh install (optional, if deps changed)</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Prerequisites.</td>
+  <td>Documentation node describing Fresh install (optional, if deps changed).</td>
 </tr>
 <tr>
   <td>13</td>
-  <td><code>Play Console Setup</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Production build</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Play Console Setup.</td>
+  <td>Documentation node describing Production build.</td>
 </tr>
 <tr>
   <td>14</td>
-  <td><code>Required Assets</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>If analyze script exists</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Required Assets.</td>
+  <td>Documentation node describing If analyze script exists.</td>
 </tr>
 <tr>
   <td>15</td>
-  <td><code>Metadata Required</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Or check build output size</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Metadata Required.</td>
+  <td>Documentation node describing Or check build output size.</td>
 </tr>
 <tr>
   <td>16</td>
-  <td><code>Build Submission</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>oncall-guide.md</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Build Submission.</td>
+  <td>Documentation node describing oncall-guide.md.</td>
 </tr>
 <tr>
   <td>17</td>
-  <td><code>Required Declarations</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>If using Vercel</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Required Declarations.</td>
+  <td>Documentation node describing If using Vercel.</td>
 </tr>
 <tr>
   <td>18</td>
-  <td><code>Testing Tracks</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>If using Docker</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Testing Tracks.</td>
+  <td>Documentation node describing If using Docker.</td>
 </tr>
 <tr>
   <td>19</td>
-  <td><code>Web Deployment (Vercel)</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>If using PM2</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Web Deployment (Vercel).</td>
+  <td>Documentation node describing If using PM2.</td>
 </tr>
 <tr>
   <td>20</td>
-  <td><code>Prerequisites</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Try to reproduce the issue</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Prerequisites.</td>
+  <td>Documentation node describing Try to reproduce the issue.</td>
 </tr>
 <tr>
   <td>21</td>
-  <td><code>vercel.json Configuration</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Test connection</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing vercel.json Configuration.</td>
+  <td>Documentation node describing Test connection.</td>
 </tr>
 <tr>
   <td>22</td>
-  <td><code>Environment Variables</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Vercel</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Environment Variables.</td>
+  <td>Documentation node describing Vercel.</td>
 </tr>
 <tr>
   <td>23</td>
-  <td><code>Domain Setup</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Git-based</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Domain Setup.</td>
+  <td>Documentation node describing Git-based.</td>
 </tr>
 <tr>
   <td>24</td>
-  <td><code>Deployment Commands</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>PM2</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Deployment Commands.</td>
+  <td>Documentation node describing PM2.</td>
 </tr>
 <tr>
   <td>25</td>
-  <td><code>Post-Deployment Checklist</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Docker</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Post-Deployment Checklist.</td>
+  <td>Documentation node describing Docker.</td>
 </tr>
 <tr>
   <td>26</td>
-  <td><code>Web Deployment (Railway)</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Incident: [Brief description]</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Web Deployment (Railway).</td>
+  <td>Documentation node describing Incident: [Brief description].</td>
 </tr>
 <tr>
   <td>27</td>
-  <td><code>Prerequisites</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Timeline</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Prerequisites.</td>
+  <td>Documentation node describing Timeline.</td>
 </tr>
 <tr>
   <td>28</td>
-  <td><code>railway.toml Configuration</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Root Cause</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing railway.toml Configuration.</td>
+  <td>Documentation node describing Root Cause.</td>
 </tr>
 <tr>
   <td>29</td>
-  <td><code>Database Setup</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Resolution</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Database Setup.</td>
+  <td>Documentation node describing Resolution.</td>
 </tr>
 <tr>
   <td>30</td>
-  <td><code>Deployment</code><br><small style="color:var(--muted)">dev-orchestrator/references/deployment-guide.md</small></td>
+  <td><code>Prevention</code><br><small style="color:var(--muted)">dev-orchestrator/references/runtime-config-templates.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing Deployment.</td>
+  <td>Documentation node describing Prevention.</td>
 </tr>
 </table>
 
@@ -490,16 +504,16 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>dev-orchestrator/references/deployment-guide.md</code></td><td>37 nodes</td></tr>
+      <tr><td><code>dev-orchestrator/references/runtime-config-templates.md</code></td><td>60 nodes</td></tr>
+<tr><td><code>dev-orchestrator/references/deployment-guide.md</code></td><td>37 nodes</td></tr>
 <tr><td><code>dev-orchestrator/references/devops-infrastructure.md</code></td><td>36 nodes</td></tr>
-<tr><td><code>dev-orchestrator/references/runtime-config-templates.md</code></td><td>32 nodes</td></tr>
 <tr><td><code>agents/custom/build-validator.md</code></td><td>8 nodes</td></tr>
 <tr><td><code>capability-index.json</code></td><td>8 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x116. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x144. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -850,12 +864,12 @@ flowchart LR
 
 <!-- ====== 4. CLI & Skill Installers ====== -->
 <h2 id="cli-skills">4. CLI &amp; Skill Installers</h2>
-<p>CLI &amp; Skill Installers groups implementation around skills, team, dev, docs, mostly in team/dev-orchestrator/SKILL.md, docs/CLAUDE-template.md, agents/third-party/design-ui-designer.md. This section covers 589 nodes and 570 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>CLI &amp; Skill Installers groups implementation around skills, team, dev, docs, mostly in team/dev-orchestrator/SKILL.md, docs/CLAUDE-template.md, agents/third-party/design-ui-designer.md. This section covers 586 nodes and 568 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: CLI &amp; Skill Installers (589 nodes, 570 edges)
+    %% Section: CLI &amp; Skill Installers (586 nodes, 568 edges)
     subgraph cli_skills_tools_verify_workflow_mjs_448544a7["tools/verify-workflow.mjs"]
         tools_verify_workflow_paint_af21e8e3("paint()<br/><small>tools/verify-workflow.mjs</small>")
         tools_verify_workflow_dim_0fc697cd("dim()<br/><small>tools/verify-workflow.mjs</small>")
@@ -884,7 +898,7 @@ flowchart LR
     tools_verify_workflow_paint_af21e8e3 -->|calls| tools_verify_workflow_grn_9796b245
     tools_verify_workflow_paint_af21e8e3 -->|calls| tools_verify_workflow_red_25f47abe
     tools_verify_workflow_paint_af21e8e3 -->|calls| tools_verify_workflow_yel_aa3eaa89
-    %% Omitted for readability: 571 nodes, 0 edges
+    %% Omitted for readability: 568 nodes, 0 edges
     class tools_verify_workflow_paint_af21e8e3 function;
     class tools_verify_workflow_dim_0fc697cd function;
     class tools_verify_workflow_grn_9796b245 function;
@@ -1183,7 +1197,7 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x562, calls x6, defines x2. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x560, calls x6, defines x2. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -4335,12 +4349,12 @@ flowchart LR
 
 <!-- ====== 16. Other ====== -->
 <h2 id="other">16. Other</h2>
-<p>Other groups implementation around skills, team, design, frontend, mostly in dev-orchestrator/references/runtime-config-templates.md, agents/custom/deployment-topologist.md, frontend-design/reference/ux-writing.md. This section covers 208 nodes and 186 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Other groups implementation around skills, team, design, frontend, mostly in agents/custom/deployment-topologist.md, frontend-design/reference/ux-writing.md, frontend-design/reference/color-and-contrast.md. This section covers 201 nodes and 178 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Other (208 nodes, 186 edges)
+    %% Section: Other (201 nodes, 178 edges)
     subgraph other_agents_custom_deployment_topologist_md_c7a1492e["agents/custom/deployment-topologist.md"]
         custom_deployment_topologist_deployment_topologi_354efe1b("Deployment Topologist<br/><small>agents/custom/deployment-topologist.md</small>")
         custom_deployment_topologist_mode_full_required_c0f6e507("Mode: FULL — required outputs<br/><small>agents/custom/deployment-topologist.md</small>")
@@ -4368,7 +4382,7 @@ flowchart LR
     custom_deployment_topologist_deployment_topologi_354efe1b -->|contains| custom_deployment_topologist_mode_full_required_c0f6e507
     custom_evidence_collector_evidence_collector_abe94063 -->|contains| custom_evidence_collector_procedure_779d9a32
     custom_ux_researcher_ux_researcher_dd7c8939 -->|contains| custom_ux_researcher_the_five_mandatory_outputs_a77910f9
-    %% Omitted for readability: 190 nodes, 0 edges
+    %% Omitted for readability: 183 nodes, 0 edges
     class custom_deployment_topologist_deployment_topologi_354efe1b concept;
     class custom_deployment_topologist_mode_full_required_c0f6e507 concept;
     class custom_evidence_collector_evidence_collector_abe94063 concept;
@@ -4655,19 +4669,19 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>dev-orchestrator/references/runtime-config-templates.md</code></td><td>22 nodes</td></tr>
-<tr><td><code>agents/custom/deployment-topologist.md</code></td><td>17 nodes</td></tr>
+      <tr><td><code>agents/custom/deployment-topologist.md</code></td><td>17 nodes</td></tr>
 <tr><td><code>frontend-design/reference/ux-writing.md</code></td><td>17 nodes</td></tr>
 <tr><td><code>frontend-design/reference/color-and-contrast.md</code></td><td>16 nodes</td></tr>
 <tr><td><code>frontend-design/reference/spatial-design.md</code></td><td>15 nodes</td></tr>
 <tr><td><code>frontend-design/reference/typography.md</code></td><td>15 nodes</td></tr>
 <tr><td><code>agents/custom/ux-researcher.md</code></td><td>14 nodes</td></tr>
 <tr><td><code>agents/third-party/testing-demo-walkthrough-validator.md</code></td><td>14 nodes</td></tr>
+<tr><td><code>dev-orchestrator/references/playbook-template.md</code></td><td>12 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x186. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x178. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -4678,8 +4692,8 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>1220</td></tr>
-      <tr><td>Edges</td><td>1166</td></tr>
+      <tr><td>Nodes</td><td>1238</td></tr>
+      <tr><td>Edges</td><td>1178</td></tr>
       <tr><td>Hyperedges</td><td>0</td></tr>
       <tr><td>Communities</td><td>86</td></tr>
       <tr><td>Documented Sections</td><td>15</td></tr>
@@ -4688,7 +4702,7 @@ flowchart LR
   <div class="card">
     <h4>Edge Confidence</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>EXTRACTED</td><td>1166</td></tr>
+      <tr><td>EXTRACTED</td><td>1178</td></tr>
       <tr><td>INFERRED</td><td>0</td></tr>
       <tr><td>AMBIGUOUS</td><td>0</td></tr>
     </table>
@@ -4697,7 +4711,7 @@ flowchart LR
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
   <p>F1-Race-Intelligence — Architecture Documentation</p>
-  <p>Generated: 2026-11-02 10:50 UTC · graphify callflow-html</p>
+  <p>Generated: 2026-11-02 11:16 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->
