@@ -1,0 +1,327 @@
+{
+  "D:\\practice\\F1-Race-Intelligence\\capability-index.json": {
+    "mtime": 1793615493.8126116,
+    "ast_hash": "1d727b4a4f07a56308c22f1b824767d3",
+    "semantic_hash": "1d727b4a4f07a56308c22f1b824767d3"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\install.sh": {
+    "mtime": 1793615493.83661,
+    "ast_hash": "0c3f6a7c77f5b69ce654e7784ab50586",
+    "semantic_hash": "0c3f6a7c77f5b69ce654e7784ab50586"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\tools\\verify-workflow.mjs": {
+    "mtime": 1793615493.8486102,
+    "ast_hash": "41a955ee33dcf323f054170903f437c5",
+    "semantic_hash": "41a955ee33dcf323f054170903f437c5"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\.github\\workflows\\verify.yml": {
+    "mtime": 1793615493.7996113,
+    "ast_hash": "1445df9369bf6afb6c5ea9d552649ea6",
+    "semantic_hash": "1445df9369bf6afb6c5ea9d552649ea6"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\AGENTS.md": {
+    "mtime": 1793618156.7648077,
+    "ast_hash": "0690626ed82d73a65d9266b0c397cda5",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\README.md": {
+    "mtime": 1793615493.8016121,
+    "ast_hash": "5ef6fce97b8ace97a9bc9c1f8ca35565",
+    "semantic_hash": "5ef6fce97b8ace97a9bc9c1f8ca35565"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\MANIFEST.md": {
+    "mtime": 1793615493.8016121,
+    "ast_hash": "47f1b03af0ff4208c100220ad9bd21a7",
+    "semantic_hash": "47f1b03af0ff4208c100220ad9bd21a7"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\custom\\build-validator.md": {
+    "mtime": 1793615493.8026123,
+    "ast_hash": "2fb121edfe7d4dc9fedd3a6cad3f4fe0",
+    "semantic_hash": "2fb121edfe7d4dc9fedd3a6cad3f4fe0"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\custom\\code-simplifier.md": {
+    "mtime": 1793615493.8036113,
+    "ast_hash": "e48acd203dad8d2c17a4f8100020a96c",
+    "semantic_hash": "e48acd203dad8d2c17a4f8100020a96c"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\custom\\deployment-topologist.md": {
+    "mtime": 1793615493.8036113,
+    "ast_hash": "85f8c570de44fa596c955c71f8170c82",
+    "semantic_hash": "85f8c570de44fa596c955c71f8170c82"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\custom\\evidence-collector.md": {
+    "mtime": 1793615493.8036113,
+    "ast_hash": "2de4e6e7bee919141a517a95d136adfe",
+    "semantic_hash": "2de4e6e7bee919141a517a95d136adfe"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\custom\\project-shepherd.md": {
+    "mtime": 1793615493.8046112,
+    "ast_hash": "25ac828d52ddb01547ec0347963ad1c2",
+    "semantic_hash": "25ac828d52ddb01547ec0347963ad1c2"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\custom\\security-check.md": {
+    "mtime": 1793615493.8046112,
+    "ast_hash": "8350addc5c9549e45479d9ead973ca23",
+    "semantic_hash": "8350addc5c9549e45479d9ead973ca23"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\custom\\ux-researcher.md": {
+    "mtime": 1793615493.8056111,
+    "ast_hash": "56f32fce77f8b1d4f153a8cd0fac1e3b",
+    "semantic_hash": "56f32fce77f8b1d4f153a8cd0fac1e3b"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\custom\\verify-app.md": {
+    "mtime": 1793615493.8056111,
+    "ast_hash": "1c548a1ee3036ae57180a7058be77023",
+    "semantic_hash": "1c548a1ee3036ae57180a7058be77023"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\agents-orchestrator.md": {
+    "mtime": 1793615493.806611,
+    "ast_hash": "49fdcfbc4d41b35086ce2d6d752dfb2c",
+    "semantic_hash": "49fdcfbc4d41b35086ce2d6d752dfb2c"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\design-ui-designer.md": {
+    "mtime": 1793615493.806611,
+    "ast_hash": "7886f13fa8619982820932b3d2ea357e",
+    "semantic_hash": "7886f13fa8619982820932b3d2ea357e"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\engineering-ai-engineer.md": {
+    "mtime": 1793615493.8086104,
+    "ast_hash": "67f4d3c4d63658c3b53a6600fe34c885",
+    "semantic_hash": "67f4d3c4d63658c3b53a6600fe34c885"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\engineering-backend-architect.md": {
+    "mtime": 1793615493.8086104,
+    "ast_hash": "4079a022b4d3f6d4726638089f00ec6b",
+    "semantic_hash": "4079a022b4d3f6d4726638089f00ec6b"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\engineering-frontend-developer.md": {
+    "mtime": 1793615493.8086104,
+    "ast_hash": "dd1b7997a4cd72d87da8b41554f2c248",
+    "semantic_hash": "dd1b7997a4cd72d87da8b41554f2c248"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\engineering-rapid-prototyper.md": {
+    "mtime": 1793615493.8096163,
+    "ast_hash": "18cce7a94d20c9fdbf872e55f7e2c3f4",
+    "semantic_hash": "18cce7a94d20c9fdbf872e55f7e2c3f4"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\engineering-security-engineer.md": {
+    "mtime": 1793615493.8106108,
+    "ast_hash": "322acdebbe21d2f8ee9dbf784aed4ffd",
+    "semantic_hash": "322acdebbe21d2f8ee9dbf784aed4ffd"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\engineering-senior-developer.md": {
+    "mtime": 1793615493.8106108,
+    "ast_hash": "1f552efef2ff24581a40f3b212c80881",
+    "semantic_hash": "1f552efef2ff24581a40f3b212c80881"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\engineering-technical-writer.md": {
+    "mtime": 1793615493.8106108,
+    "ast_hash": "3013d4c9d999056796b3d058405de31b",
+    "semantic_hash": "3013d4c9d999056796b3d058405de31b"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\testing-api-tester.md": {
+    "mtime": 1793615493.8116117,
+    "ast_hash": "b5433f75ec7a8b4bf2d9d7f93c9a79b1",
+    "semantic_hash": "b5433f75ec7a8b4bf2d9d7f93c9a79b1"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\testing-demo-walkthrough-validator.md": {
+    "mtime": 1793615493.8116117,
+    "ast_hash": "c7a2a1f972da134a880e88c51134b324",
+    "semantic_hash": "c7a2a1f972da134a880e88c51134b324"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\agents\\third-party\\testing-integration-tester.md": {
+    "mtime": 1793615493.8126116,
+    "ast_hash": "83484892ced8d39f1f6a23515de50784",
+    "semantic_hash": "83484892ced8d39f1f6a23515de50784"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\AGENT-LIFECYCLE.md": {
+    "mtime": 1793615493.813611,
+    "ast_hash": "f1a917db464f31e7f68fde997d065c5c",
+    "semantic_hash": "f1a917db464f31e7f68fde997d065c5c"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\CLAUDE-template.md": {
+    "mtime": 1793615493.814611,
+    "ast_hash": "387b389263ac406f1d92631e72d7099f",
+    "semantic_hash": "387b389263ac406f1d92631e72d7099f"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\DEVELOPER-GUIDE.md": {
+    "mtime": 1793615493.814611,
+    "ast_hash": "57472ede8a6b25d26a8e945b6c6fb1af",
+    "semantic_hash": "57472ede8a6b25d26a8e945b6c6fb1af"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\FOR-DEVELOPERS.md": {
+    "mtime": 1793615493.814611,
+    "ast_hash": "662bba0312672eb4957ae8eebc8b746f",
+    "semantic_hash": "662bba0312672eb4957ae8eebc8b746f"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\GIT-WORKFLOW.md": {
+    "mtime": 1793615493.8156106,
+    "ast_hash": "05c1f1d6fc7a836a33b1f723ce102389",
+    "semantic_hash": "05c1f1d6fc7a836a33b1f723ce102389"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\INSTALL.md": {
+    "mtime": 1793615493.8156106,
+    "ast_hash": "c48005949000886841fb2870b63bd42b",
+    "semantic_hash": "c48005949000886841fb2870b63bd42b"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\NEW-PROJECT-HANDOVER.md": {
+    "mtime": 1793615493.816611,
+    "ast_hash": "9af5f0a5ab14872cd9ad08552950bf91",
+    "semantic_hash": "9af5f0a5ab14872cd9ad08552950bf91"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\NEW_PROJECT_SETUP.md": {
+    "mtime": 1793615493.816611,
+    "ast_hash": "982ecb6a07f1f100e6b256461b63a0be",
+    "semantic_hash": "982ecb6a07f1f100e6b256461b63a0be"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\PIPELINE_PROTOCOL.md": {
+    "mtime": 1793615493.817611,
+    "ast_hash": "4474b9421463823fefe4ebf169b01752",
+    "semantic_hash": "4474b9421463823fefe4ebf169b01752"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\README.md": {
+    "mtime": 1793615493.817611,
+    "ast_hash": "e6b7fa795bdc5895b3e2e1c172173c7a",
+    "semantic_hash": "e6b7fa795bdc5895b3e2e1c172173c7a"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\ai-os-team-guide.html": {
+    "mtime": 1793615493.8186107,
+    "ast_hash": "7728c25e9475e5307f151609be67fbc8",
+    "semantic_hash": "7728c25e9475e5307f151609be67fbc8"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\ai-os-team-playbook.html": {
+    "mtime": 1793615493.8326092,
+    "ast_hash": "6a6b6c4207b1acf1d3e2dd86ec5ebcb7",
+    "semantic_hash": "6a6b6c4207b1acf1d3e2dd86ec5ebcb7"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\claude-code-protocol\\CHANGELOG.md": {
+    "mtime": 1793615493.8376114,
+    "ast_hash": "614a0ca90550f7e66863b83bde34b121",
+    "semantic_hash": "614a0ca90550f7e66863b83bde34b121"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\claude-code-protocol\\SKILL.md": {
+    "mtime": 1793615493.8376114,
+    "ast_hash": "36950bd7bc51a4e8831d5462d3736b7c",
+    "semantic_hash": "36950bd7bc51a4e8831d5462d3736b7c"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\CHANGELOG.md": {
+    "mtime": 1793615493.838611,
+    "ast_hash": "8c30983a51f338a58958f4743d101868",
+    "semantic_hash": "8c30983a51f338a58958f4743d101868"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\SKILL.md": {
+    "mtime": 1793615493.838611,
+    "ast_hash": "6e5034d5e2f4ea91aabb78861973dc98",
+    "semantic_hash": "6e5034d5e2f4ea91aabb78861973dc98"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\ai-dev-best-practices.md": {
+    "mtime": 1793615493.8396108,
+    "ast_hash": "97a9fd89941012b8a01d3e68a6088d72",
+    "semantic_hash": "97a9fd89941012b8a01d3e68a6088d72"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\claude-code-setup-guide.md": {
+    "mtime": 1793615493.8396108,
+    "ast_hash": "811ae8eb7dc6501da8e4e2dbe2cddfbf",
+    "semantic_hash": "811ae8eb7dc6501da8e4e2dbe2cddfbf"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\claude-md-template.md": {
+    "mtime": 1793615493.8406107,
+    "ast_hash": "99e4ac4f3f859642ec6642c5f23f30d3",
+    "semantic_hash": "99e4ac4f3f859642ec6642c5f23f30d3"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\deployment-guide.md": {
+    "mtime": 1793615493.8406107,
+    "ast_hash": "942da93bc36cd718a62f9344f0348e74",
+    "semantic_hash": "942da93bc36cd718a62f9344f0348e74"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\devops-infrastructure.md": {
+    "mtime": 1793615493.8416126,
+    "ast_hash": "79bb0145b7f089e8b46f3944c177c096",
+    "semantic_hash": "79bb0145b7f089e8b46f3944c177c096"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\discovery-questions.md": {
+    "mtime": 1793615493.8416126,
+    "ast_hash": "6ce99ca877e80edb89da46f155d51522",
+    "semantic_hash": "6ce99ca877e80edb89da46f155d51522"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\playbook-template.md": {
+    "mtime": 1793615493.8426116,
+    "ast_hash": "931a84f458e0e2b4a9ec0ece317dba80",
+    "semantic_hash": "931a84f458e0e2b4a9ec0ece317dba80"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\project-archetypes.md": {
+    "mtime": 1793615493.8426116,
+    "ast_hash": "c23c61baf081fa0896dfb318f68a6900",
+    "semantic_hash": "c23c61baf081fa0896dfb318f68a6900"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\risk-assessment-template.md": {
+    "mtime": 1793615493.8426116,
+    "ast_hash": "2fc46f049df3341544ba971bc8b3333b",
+    "semantic_hash": "2fc46f049df3341544ba971bc8b3333b"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\runtime-config-templates.md": {
+    "mtime": 1793615493.8436108,
+    "ast_hash": "f9fdc799925b91f41eaf1d02766896df",
+    "semantic_hash": "f9fdc799925b91f41eaf1d02766896df"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\dev-orchestrator\\references\\spec-chunking-guide.md": {
+    "mtime": 1793615493.84461,
+    "ast_hash": "59fa10fbc820b027992e466b2aca1397",
+    "semantic_hash": "59fa10fbc820b027992e466b2aca1397"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\CHANGELOG.md": {
+    "mtime": 1793615493.84461,
+    "ast_hash": "ac1c651a2e3817d0b3323a184b2ad843",
+    "semantic_hash": "ac1c651a2e3817d0b3323a184b2ad843"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\SKILL.md": {
+    "mtime": 1793615493.84461,
+    "ast_hash": "16c637c927f261e858e5c8ce26c43dc5",
+    "semantic_hash": "16c637c927f261e858e5c8ce26c43dc5"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\reference\\color-and-contrast.md": {
+    "mtime": 1793615493.845611,
+    "ast_hash": "7d0e41fe86270d332c6bdb437ffe17fa",
+    "semantic_hash": "7d0e41fe86270d332c6bdb437ffe17fa"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\reference\\interaction-design.md": {
+    "mtime": 1793615493.845611,
+    "ast_hash": "bfee96843b855b5f75981a10d6e6e080",
+    "semantic_hash": "bfee96843b855b5f75981a10d6e6e080"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\reference\\motion-design.md": {
+    "mtime": 1793615493.8466113,
+    "ast_hash": "cf0307b659baf0fcd11fde7e1c50ee85",
+    "semantic_hash": "cf0307b659baf0fcd11fde7e1c50ee85"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\reference\\responsive-design.md": {
+    "mtime": 1793615493.8466113,
+    "ast_hash": "5995caf22028e0b11762201863cf0a18",
+    "semantic_hash": "5995caf22028e0b11762201863cf0a18"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\reference\\spatial-design.md": {
+    "mtime": 1793615493.8466113,
+    "ast_hash": "13a8ee1da7e0da910635c7eeafa35a38",
+    "semantic_hash": "13a8ee1da7e0da910635c7eeafa35a38"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\reference\\typography.md": {
+    "mtime": 1793615493.8476124,
+    "ast_hash": "3378caa1fb08504b9ce4c51cce983e9c",
+    "semantic_hash": "3378caa1fb08504b9ce4c51cce983e9c"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\skills\\team\\frontend-design\\reference\\ux-writing.md": {
+    "mtime": 1793615493.8476124,
+    "ast_hash": "da7762b379e0aac6799e9e96a3f871a9",
+    "semantic_hash": "da7762b379e0aac6799e9e96a3f871a9"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\ai-os-team-guide.pdf": {
+    "mtime": 1793615493.8316078,
+    "ast_hash": "cdfb93f8decda7c5b2c58572c1277016",
+    "semantic_hash": "cdfb93f8decda7c5b2c58572c1277016"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\ai-os-team-playbook.pdf": {
+    "mtime": 1793615493.8356094,
+    "ast_hash": "4847d0e6a2179396ed70d754c8df3c8c",
+    "semantic_hash": "4847d0e6a2179396ed70d754c8df3c8c"
+  }
+}
