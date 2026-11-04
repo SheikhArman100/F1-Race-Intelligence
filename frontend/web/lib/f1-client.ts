@@ -1,0 +1,40 @@
+import api from '@/lib/axios';
+import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult } from '@/types/f1';
+
+export const f1Api = {
+  getSeasons: async (limit = 50, offset = 0) => {
+    const res = await api.get<ApiResponse<Season[]>>(`/seasons?limit=${limit}&offset=${offset}`);
+    return res.data;
+  },
+
+  getCircuits: async (limit = 50, offset = 0) => {
+    const res = await api.get<ApiResponse<Circuit[]>>(`/circuits?limit=${limit}&offset=${offset}`);
+    return res.data;
+  },
+
+  getCircuitById: async (circuitId: string) => {
+    const res = await api.get<{ data: Circuit }>(`/circuits/${circuitId}`);
+    return res.data.data;
+  },
+
+  getDrivers: async (limit = 50, offset = 0) => {
+    const res = await api.get<ApiResponse<Driver[]>>(`/drivers?limit=${limit}&offset=${offset}`);
+    return res.data;
+  },
+
+  getConstructors: async (limit = 50, offset = 0) => {
+    const res = await api.get<ApiResponse<Constructor[]>>(`/constructors?limit=${limit}&offset=${offset}`);
+    return res.data;
+  },
+
+  getSeasonRaces: async (seasonYear: number) => {
+    const res = await api.get<{ data: Race[] }>(`/seasons/${seasonYear}/races`);
+    return res.data.data;
+  },
+
+  getRaceResults: async (seasonYear: number, round: number) => {
+    const res = await api.get<{ data: RaceResult[] }>(`/seasons/${seasonYear}/races/${round}/results`);
+    return res.data.data;
+  },
+};
+
