@@ -8,11 +8,12 @@ import (
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/handler"
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/middleware"
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/response"
+	"github.com/f1-race-intelligence/backend/internal/modules/historical"
 	"github.com/f1-race-intelligence/backend/internal/platform/config"
 	"github.com/f1-race-intelligence/backend/internal/platform/database"
 )
 
-// SetupRouter configures the Gin router with standard middlewares, routes, and health probes.
+// SetupRouter configures the Gin router with standard middlewares, routes, and modules.
 func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 	if cfg.Environment == "production" {
 		gin.SetMode(gin.ReleaseMode)
@@ -43,6 +44,12 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 				"timestamp":   time.Now().UTC().Format(time.RFC3339),
 			})
 		})
+
+		// Register Feature Modules
+		if db != nil {
+			historicalMod := historical.NewModule(db)
+			historicalMod.RegisterRoutes(v1)
+		}
 	}
 
 	// 404 Handler
@@ -52,4 +59,3 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 
 	return router
 }
-
