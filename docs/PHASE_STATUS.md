@@ -16,8 +16,8 @@ This document tracks progress, status, and milestone completion across all phase
 | Phase | Description | Status | Deliverables | Verified Gates | Notes |
 |---|---|---|---|---|---|
 | **Phase 0** | Product and technical foundation | **ACCEPTED** | `docs/PHASE_STATUS.md`<br>`docs/architecture/overview.md`<br>`docs/architecture/technology-decisions.md`<br>`docs/data-sources/overview.md`<br>`README.md` | Gate 0 | Baseline environment inspected, free-tier data terms verified, no-auth & local-first foundation set. |
-| **Phase 1** | Go backend foundation | **READY FOR REVIEW** | Go API structure, health endpoints, config validation, PostgreSQL migrations, Dockerfile | Gate 1, Gate 1.5 | Modular Go API foundation built, pgx pool connected, migrations verified, tests passed, Docker Compose verified. |
-| **Phase 2** | Historical data ingestion | `NOT STARTED` | Jolpica-F1 adapter, ingestion worker, schema models, rate-limiting & idempotency | — | — |
+| **Phase 1** | Go backend foundation | **ACCEPTED** | Go API structure, health endpoints, config validation, PostgreSQL migrations, Dockerfile | Gate 1, Gate 1.5 | Modular Go API foundation built, pgx pool connected, migrations verified, tests passed, Docker Compose verified. |
+| **Phase 2** | Historical data ingestion | **READY FOR REVIEW** | Jolpica-F1 adapter, ingestion worker CLI, relational schema & migrations, idempotency & rate-limiting, coverage report | Gate 1, Gate 1.5 | Implemented Jolpica adapter with polite client rate limiting (4 req/s), idempotent PostgreSQL upserts, automated migration 000002, ingestion audit log. Verified live ingestion of 77 seasons & 78 circuits. |
 | **Phase 3** | Historical Explorer APIs | `NOT STARTED` | `/api/v1` REST endpoints, OpenAPI docs, pagination, filters | — | — |
 | **Phase 4** | Frontend foundation & historical dashboard | `NOT STARTED` | Next.js/TS web app, overview dashboard, season/circuit/driver explorer | — | Completes Milestone R1. |
 
