@@ -1,0 +1,70 @@
+# Phase Status & Tracking
+
+This document tracks progress, status, and milestone completion across all phases of the **F1 Race Intelligence** project as specified in [`F1_Race_Intelligence_Phase_Plan.md`](../F1_Race_Intelligence_Phase_Plan.md).
+
+## Status Legend
+- `NOT STARTED`: Work has not begun.
+- `IN PROGRESS`: Actively under implementation.
+- `BLOCKED`: Work cannot proceed due to external dependency or missing decision.
+- `READY FOR REVIEW`: Phase deliverables and acceptance criteria are met, awaiting user acceptance.
+- `ACCEPTED`: Phase officially reviewed and approved by user. Proceed to next phase.
+
+---
+
+## Milestone R1 — Historical Explorer (Phases 0–4)
+
+| Phase | Description | Status | Deliverables | Verified Gates | Notes |
+|---|---|---|---|---|---|
+| **Phase 0** | Product and technical foundation | **READY FOR REVIEW** | `docs/PHASE_STATUS.md`<br>`docs/architecture/overview.md`<br>`docs/architecture/technology-decisions.md`<br>`docs/data-sources/overview.md`<br>`README.md` | Gate 0 | Baseline environment inspected, free-tier data terms verified, no-auth & local-first foundation set. |
+| **Phase 1** | Go backend foundation | `NOT STARTED` | Go API structure, health endpoints, config validation, PostgreSQL migrations, Dockerfile | — | Blocked pending Phase 0 acceptance. |
+| **Phase 2** | Historical data ingestion | `NOT STARTED` | Jolpica-F1 adapter, ingestion worker, schema models, rate-limiting & idempotency | — | — |
+| **Phase 3** | Historical Explorer APIs | `NOT STARTED` | `/api/v1` REST endpoints, OpenAPI docs, pagination, filters | — | — |
+| **Phase 4** | Frontend foundation & historical dashboard | `NOT STARTED` | Next.js/TS web app, overview dashboard, season/circuit/driver explorer | — | Completes Milestone R1. |
+
+---
+
+## Milestone R2 — Track Intelligence (Phases 5–7)
+
+| Phase | Description | Status | Deliverables | Notes |
+|---|---|---|---|---|
+| **Phase 5** | Circuit Intelligence | `NOT STARTED` | Interactive SVG renderer, versioned circuit layouts, sector/corner/DRS data | Geometry provenance required; no fabricated tracks. |
+| **Phase 6** | Lap and telemetry analytics | `NOT STARTED` | OpenF1 ingestion (2023+), telemetry channels (speed, throttle, brake, gear), lap comparisons | Units and sampling limitations clearly marked. |
+| **Phase 7** | Tyre & pit-stop intelligence | `NOT STARTED` | Compound degradation, stint timelines, pit stop delta analysis | Recorded vs. estimated values kept distinct. |
+
+---
+
+## Milestone R3 — Streaming Foundation (Phases 8–10)
+
+| Phase | Description | Status | Deliverables | Notes |
+|---|---|---|---|---|
+| **Phase 8** | Kafka event infrastructure | `NOT STARTED` | Event envelopes, topics (`f1.session.events`, `f1.telemetry.raw`, etc.), Go consumers/producers | Idempotent consumers and at-least-once semantics. |
+| **Phase 9** | Historical race replay engine | `NOT STARTED` | Replay clock, play/pause/seek, speed multipliers, deterministic state reconstruction | Deterministic replay from recorded data only. |
+| **Phase 10** | Redis & live race state | `NOT STARTED` | Session/driver live state projections, Redis caching & invalidation | Redis is a fast view, not primary source of truth. |
+
+---
+
+## Milestone R4 — Live Experience (Phases 11–12)
+
+| Phase | Description | Status | Deliverables | Notes |
+|---|---|---|---|---|
+| **Phase 11** | WebSocket & live race dashboard | `NOT STARTED` | WS contracts, real-time timing tower, client reconnection & backpressure | Replay streaming to browser works without paid APIs. |
+| **Phase 12** | Optional live provider integration | `NOT STARTED` | Free live provider adapter (OpenF1 community limits), fallback to replay | Defers cleanly if no free live access is available. |
+
+---
+
+## Milestone R5 — Race Intelligence (Phases 13–14)
+
+| Phase | Description | Status | Deliverables | Notes |
+|---|---|---|---|---|
+| **Phase 13** | Advanced race strategy simulator | `NOT STARTED` | Hypothetical strategy simulator, undercut/overcut modeling, uncertainty margins | Explicitly labelled `SIMULATED` / `ESTIMATED`. |
+| **Phase 14** | Championship analytics & predictions | `NOT STARTED` | Historical points rules, clinching permutations, probabilistic projections | Tested against verified historical standings. |
+
+---
+
+## Milestone R6 — Portfolio Release (Phases 15–16)
+
+| Phase | Description | Status | Deliverables | Notes |
+|---|---|---|---|---|
+| **Phase 15** | Observability, performance & reliability | `NOT STARTED` | Prometheus metrics, Grafana dashboards, slow-query profiling, failure drills | Tested resilience across Redis/Kafka/provider outages. |
+| **Phase 16** | Documentation & portfolio release | `NOT STARTED` | Complete architecture & API docs, clean setup guide, CI walkthrough | 100% reproducible locally with zero paid credentials. |
+

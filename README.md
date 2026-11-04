@@ -1,157 +1,70 @@
-# Softograph AI OS — Developer Edition
+# F1 Race Intelligence Platform
 
-A streamlined, developer-only build loop for turning specs, PRDs, and user stories into verified production software using AI coding harnesses (**opencode**, **Antigravity**, or **Claude Code**).
-
----
-
-## 1. Quick Start
-
-### Step 1: Harness Configuration
-Configure your AI coding harness to point to this repository:
-- **opencode** (default & recommended)
-- **Antigravity**
-- **Claude Code**
-
-Detailed setup instructions live in [docs/INSTALL.md](docs/INSTALL.md).
-
-### Step 2: The 3 Core Developer Skills
-Loaded directly from `skills/team/<skill-name>/`:
-
-| Skill | `capabilities` | Purpose | When to reach for it |
-|---|---|---|---|
-| **[`dev-orchestrator`](skills/team/dev-orchestrator)** | `dev.scaffold` | Scaffolds the codebase from specs, breaks tasks into milestones, and organizes the build session. | Project kickoff or major feature architecture. |
-| **[`claude-code-protocol`](skills/team/claude-code-protocol)** | `dev.protocol` | Enforces session discipline, Git push verification, and autonomous agent handoffs (`---AGENT-DONE---`). | Active coding sessions. |
-| **[`frontend-design`](skills/team/frontend-design)** | `code.frontend` | Production-grade UI/component engineering and visual quality standards. | Building UI, dashboards, and client-facing interfaces. |
-
-> **`capabilities` is not decoration.** The planner binds a skill to a plan step by
-> exact match on this key. A skill without it is never dispatched, regardless of how
-> good its description is. `node tools/verify-workflow.mjs` fails the build if any
-> skill is missing one.
-
-### Step 3: Launching a Build
-
-**In Antigravity (Fully Autonomous):**  
-Simply prompt your feature description:
-```text
-Build feature: [describe feature / paste user story or spec]
-```
-Antigravity automatically executes all 6 quality gates end-to-end as defined in [`AGENTS.md`](AGENTS.md).
-
-**In opencode / Claude Code:**  
-Prompt the session to load the orchestrator:
-```text
-Load skill: skills/team/dev-orchestrator
-Here is the spec: [path to spec / PRD]
-Scaffold the project structure and decompose it into a gated milestone plan.
-```
+A high-performance Formula 1 intelligence platform built with **Go**, **PostgreSQL**, **Kafka**, **Redis**, and **Next.js**. The platform provides historical exploration (1950–present), interactive circuit intelligence, telemetry and tyre degradation analytics, and a deterministic historical race replay engine.
 
 ---
 
-## 2. Multi-Agent Development Pipeline
+## Key Principles & Design Rules
 
-Tasks flow across specialized personas coordinated by [`agents-orchestrator`](agents/third-party/agents-orchestrator.md):
-
-```
-Spec / PRD
-   ↓
-Gate 0    — Architecture & Data Access Matrix (engineering-backend-architect)
-Gate 0.5  — Data Migration Planning           (conditional, brownfield only)
-Gate 1    — Feature Implementation            (engineering-senior-developer / engineering-frontend-developer)
-Gate 1.5a — UI & Visual Design                (design-ui-designer)
-Gate 1.5  — Runtime Integration Verification  (testing-integration-tester)
-Gate 2    — Code Simplification & Security    (code-simplifier + security-check)
-Gate 2.75 — Deployment Topology               (deployment-topologist)
-Gate 3    — Demo UX Walkthrough               (testing-demo-walkthrough-validator)
-   ↓
-Verified Code Release
-```
-
-### The Developer Agents
-
-[`agents/MANIFEST.md`](agents/MANIFEST.md) is the **canonical registry** — it maps each gate to its owner and lists the optional roles that are not shipped. Summary:
-
-- **Orchestration & gates:** `agents-orchestrator`, `build-validator`, `code-simplifier`, `security-check`, `verify-app`
-- **Engineering:** `engineering-backend-architect`, `engineering-senior-developer`, `engineering-frontend-developer`, `engineering-rapid-prototyper`, `engineering-security-engineer`, `engineering-ai-engineer`, `engineering-technical-writer`
-- **UI & testing:** `design-ui-designer`, `ux-researcher`, `testing-api-tester`, `testing-integration-tester`
-- **Release & handover:** `deployment-topologist`, `evidence-collector`, `project-shepherd`, `testing-demo-walkthrough-validator`
-
-Some pipeline roles have no agent file in this edition. When a template reaches one
-it **skips and logs the skip** — it never substitutes another agent. See
-[`agents/MANIFEST.md` §5](agents/MANIFEST.md).
+* **Deterministic Historical Replay:** Reconstructs race states slice-by-slice strictly from timestamped recorded events, never random or fabricated telemetry.
+* **Strict Data Provenance:** Every displayed metric carries an explicit taxonomy: `RECORDED`, `DERIVED`, `ESTIMATED`, `PREDICTED`, `SIMULATED`, or `UNAVAILABLE`.
+* **Zero Cost & Local-First:** Runs entirely via local containerized infrastructure (`docker compose`) using free, non-commercial open data (Jolpica-F1, OpenF1 free tier). No paid cloud subscriptions or API keys required.
+* **No Authentication:** No signups, logins, JWTs, or role checks. Direct, instant access to race telemetry and insights.
+* **Clean Architectural Separation:** Standalone Go modular backend and Next.js/TypeScript frontend.
 
 ---
 
-## 3. Autonomous Execution Protocol
+## Tech Stack Overview
 
-During autonomous multi-agent pipelines, every agent session follows
-[`docs/PIPELINE_PROTOCOL.md`](docs/PIPELINE_PROTOCOL.md):
+| Tier | Technology | Purpose |
+|---|---|---|
+| **Backend** | Go 1.26+, Gin, `pgx/v5` | High-throughput REST API, ingestion workers, and replay engine. |
+| **Relational Storage** | PostgreSQL 16 | Canonical source of truth for all historical F1 entities and results. |
+| **Event Streaming** | Apache Kafka | Event bus for high-volume telemetry ingestion and replay clock distribution. |
+| **Live State Cache** | Redis 7 | Ephemeral session projection, leaderboard, and live timing state cache. |
+| **Frontend** | Next.js, React, Tailwind CSS | Modular dashboard, season explorer, telemetry charts, and race control. |
+| **Visualization** | Apache ECharts, Custom SVG | High-frequency telemetry traces and responsive interactive circuit maps. |
+| **Orchestration** | Docker Compose | Reproducible local deployment of all backing services. |
 
-### The Git Model — agents propose, humans execute
+---
 
-**An agent never runs a git command that writes.** No `commit`, no `push`, no
-`checkout`, no `branch`, no `merge`, no PR. It reads git state freely, then hands you
-the commands:
+## Project Structure
 
 ```text
-## Proposed Git Workflow  — not executed, for your review
-
-⚠ Ran on `main`? → branch first. Do not commit here.
-
-Working tree: 12 files changed, +380 −220
-
-Review first:
-  git status --short && git diff --stat && git diff
-
-Then:
-  git checkout -b ai/[project-slug]-[phase]-[YYYY-MM-DD]
-  git add <paths>
-  git commit -m "[component] brief description"
-  git push -u origin ai/[project-slug]-[phase]-[YYYY-MM-DD]
-  gh pr create --title "..." --body "..." --base main
+.
+├── backend/                  # Go modular monolith
+│   ├── cmd/                  # Entry points: api, ingestion-worker, replay-worker, websocket-server
+│   ├── internal/             # Domain logic, application services, adapters, transport
+│   ├── migrations/           # SQL migration files
+│   └── configs/              # Environment-based configuration
+├── frontend/
+│   └── web/                  # Next.js + TypeScript application
+├── infrastructure/           # Docker Compose, Postgres, Kafka, Redis configs
+├── docs/
+│   ├── architecture/         # System architecture and ADRs
+│   ├── data-sources/         # Licensing, rate limits, and provider analysis
+│   └── PHASE_STATUS.md       # Multi-phase execution and milestone tracking
+└── F1_Race_Intelligence_Phase_Plan.md  # Canonical 17-phase master plan
 ```
 
-You read the diff, adjust what you want, and run it. A commit is where work becomes
-history — review has to happen before that, not after.
-
-### The Completion Signal
-
-Every session that writes files ends with:
-
-```text
----AGENT-DONE---
-Agent: [agent name]
-Feature: [feature ID]
-Output: [file paths]
-Status: PASS | PASS (STATIC ONLY) | FAIL | NEEDS-REVIEW
-Self-check: PASS | SELF-CORRECTED ([detail])
-Scope: [touched files]
-Issues: [none | description]
-Next agent: [next agent | GATE | END]
 ---
-```
 
-`PASS (STATIC ONLY)` means verified by reading, not by running — it must name the
-missing toolchain and the unverified criterion.
+## Current Roadmap & Development Status
 
-→ Full protocol: [`docs/PIPELINE_PROTOCOL.md`](docs/PIPELINE_PROTOCOL.md).
-→ Branch and PR rules for you: [`docs/GIT-WORKFLOW.md`](docs/GIT-WORKFLOW.md).
+The project is governed by the 17-phase implementation plan outlined in [`F1_Race_Intelligence_Phase_Plan.md`](F1_Race_Intelligence_Phase_Plan.md).
+
+* **Milestone R1 — Historical Explorer:**
+  * **Phase 0:** Product and technical foundation — **READY FOR REVIEW**
+  * **Phase 1:** Go backend foundation — `NOT STARTED`
+  * **Phase 2:** Historical data ingestion — `NOT STARTED`
+  * **Phase 3:** Historical Explorer APIs — `NOT STARTED`
+  * **Phase 4:** Frontend foundation and historical dashboard — `NOT STARTED`
+* Track real-time progress across all phases in [`docs/PHASE_STATUS.md`](docs/PHASE_STATUS.md).
 
 ---
 
-## 4. Key Developer Documentation
+## Licensing & Data Attribution
 
-- [**AGENTS.md**](AGENTS.md): Core autonomous agent directives; configures Antigravity to run all 6 gates end-to-end.
-- [**Developer Guide**](docs/DEVELOPER-GUIDE.md): Brain-Soul-Body model and custom agent creation.
-- [**Developer Quickstart**](docs/FOR-DEVELOPERS.md): Day-to-day command and skill cheat sheet.
-- [**Pipeline Protocol**](docs/PIPELINE_PROTOCOL.md): Autonomous handoffs, gate thresholds, and error handling.
-- [**Git Workflow**](docs/GIT-WORKFLOW.md): Branching, PR session close, and remote tracking rules.
-- [**Installation Guide**](docs/INSTALL.md): Step-by-step setup for opencode, Antigravity, and Claude Code.
-- [**Project Scaffolding**](docs/NEW_PROJECT_SETUP.md): Step-by-step scaffolding guide for new repositories.
-
----
-
-## 5. Golden Rule
-
-> **Verify from runtime reality, never from model claims.**
-> Always execute integration tests (`Gate 1.5`), verify running services, and report
-> honestly when something could not be verified — before it is committed, not after.
+All external data utilized by this project is strictly for non-commercial educational and research purposes:
+* Historical data courtesy of **Jolpica-F1** (Ergast successor) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+* Telemetry, weather, and session data courtesy of **OpenF1** under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
