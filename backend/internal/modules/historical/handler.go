@@ -24,12 +24,53 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup) {
 	rg.GET("/seasons", h.ListSeasons)
 	rg.GET("/circuits", h.ListCircuits)
 	rg.GET("/circuits/:circuitId", h.GetCircuit)
+	rg.GET("/circuits/:circuitId/layouts", h.ListCircuitLayouts)
+	rg.GET("/layouts/:layoutId", h.GetCircuitLayout)
 	rg.GET("/drivers", h.ListDrivers)
 	rg.GET("/drivers/:driverId", h.GetDriver)
 	rg.GET("/constructors", h.ListConstructors)
 	rg.GET("/seasons/:season/races", h.ListSeasonRaces)
 	rg.GET("/seasons/:season/races/:round/results", h.GetRaceResults)
 }
+
+// ListCircuitLayouts handles GET /circuits/:circuitId/layouts.
+func (h *Handler) ListCircuitLayouts(c *gin.Context) {
+	circuitID := c.Param("circuitId")
+	if circuitID == "" {
+		response.Error(c, http.StatusBadRequest, "INVALID_PARAMETER", "circuitId is required")
+		return
+	}
+
+	layouts, err := h.svc.GetCircuitLayouts(c.Request.Context(), circuitID)
+	if err != nil {
+		response.Error(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed retrieving layouts")
+		return
+	}
+
+	response.Success(c, http.StatusOK, layouts)
+}
+
+// GetCircuitLayout handles GET /layouts/:layoutId.
+func (h *Handler) GetCircuitLayout(c *gin.Context) {
+	layoutID := c.Param("layoutId")
+	if layoutID == "" {
+		response.Error(c, http.StatusBadRequest, "INVALID_PARAMETER", "layoutId is required")
+		return
+	}
+
+	layout, err := h.svc.GetCircuitLayoutByID(c.Request.Context(), layoutID)
+	if err != nil {
+		response.Error(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed retrieving layout")
+		return
+	}
+	if layout == nil {
+		response.Error(c, http.StatusNotFound, "NOT_FOUND", "circuit layout not found")
+		return
+	}
+
+	response.Success(c, http.StatusOK, layout)
+}
+
 
 // ListSeasons handles GET /seasons.
 func (h *Handler) ListSeasons(c *gin.Context) {

@@ -4,7 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { f1Api } from '@/lib/f1-client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Compass, MapPin, ExternalLink } from 'lucide-react';
+import { Compass, MapPin } from 'lucide-react';
+import Link from 'next/link';
 
 export default function CircuitsPage() {
   const { data, isLoading } = useQuery({
@@ -49,16 +50,14 @@ export default function CircuitsPage() {
                   <Badge variant="outline" className="text-[10px] font-mono uppercase">
                     {circuit.circuit_id}
                   </Badge>
-                  {circuit.url && (
-                    <a
-                      href={circuit.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/circuits/${circuit.circuit_id}`}
+                      className="text-xs px-2.5 py-1 rounded bg-primary/10 text-primary hover:bg-primary/20 font-medium transition"
                     >
-                      Details <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
+                      Track Map →
+                    </Link>
+                  </div>
                 </div>
               </CardContent>
             </Card>

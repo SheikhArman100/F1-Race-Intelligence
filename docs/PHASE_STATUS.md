@@ -19,7 +19,7 @@ This document tracks progress, status, and milestone completion across all phase
 | **Phase 1** | Go backend foundation | **ACCEPTED** | Go API structure, health endpoints, config validation, PostgreSQL migrations, Dockerfile | Gate 1, Gate 1.5 | Modular Go API foundation built, pgx pool connected, migrations verified, tests passed, Docker Compose verified. |
 | **Phase 2** | Historical data ingestion | **ACCEPTED** | Jolpica-F1 adapter, ingestion worker CLI, relational schema & migrations, idempotency & rate-limiting, coverage report | Gate 1, Gate 1.5 | Implemented Jolpica adapter with polite client rate limiting (4 req/s), idempotent PostgreSQL upserts, automated migration 000002, ingestion audit log. Verified live ingestion of 77 seasons & 78 circuits. |
 | **Phase 3** | Historical Explorer APIs | **ACCEPTED** | `/api/v1` REST endpoints, ReaderRepository, ExplorerService, OpenAPI specification, pagination & validation | Gate 1, Gate 1.5 | Exposed `/api/v1/seasons`, `/api/v1/circuits`, `/api/v1/circuits/:circuitId`, `/api/v1/drivers`, `/api/v1/constructors`, `/api/v1/seasons/:season/races`, `/api/v1/seasons/:season/races/:round/results`. Verified live HTTP queries against PostgreSQL. |
-| **Phase 4** | Frontend foundation & historical dashboard | **READY FOR REVIEW** | Next.js 15.5 app in `frontend/web`, Metronic 9 layout, TanStack Query client, Overview, Seasons & Circuits views | Gate 1, Gate 1.5a, Gate 1.5 | Successfully integrated starter template, connected typed API client (`f1-client.ts`), configured dark theme, customized sidebar navigation, and verified clean production build (`npm run build`). Completes Milestone R1. |
+| **Phase 4** | Frontend foundation & historical dashboard | **ACCEPTED** | Next.js 15.5 app in `frontend/web`, Metronic 9 layout, TanStack Query client, Overview, Seasons & Circuits views | Gate 1, Gate 1.5a, Gate 1.5 | Successfully integrated starter template, connected typed API client (`f1-client.ts`), configured dark theme, customized sidebar navigation, and verified clean production build (`npm run build`). Completes Milestone R1. |
 
 ---
 
@@ -27,7 +27,7 @@ This document tracks progress, status, and milestone completion across all phase
 
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
-| **Phase 5** | Circuit Intelligence | `NOT STARTED` | Interactive SVG renderer, versioned circuit layouts, sector/corner/DRS data | Geometry provenance required; no fabricated tracks. |
+| **Phase 5** | Circuit Intelligence | **READY FOR REVIEW** | Migration `000003_create_circuit_layouts_schema.up.sql`, `CircuitLayout` models, layout endpoints (`/circuits/:circuitId/layouts`, `/layouts/:layoutId`), and `InteractiveCircuit` Next.js SVG renderer | Seeded verified layouts for Monza and Silverstone with turns, sectors & DRS zones; interactive zoom/pan/filter canvas verified via Next.js production build. |
 | **Phase 6** | Lap and telemetry analytics | `NOT STARTED` | OpenF1 ingestion (2023+), telemetry channels (speed, throttle, brake, gear), lap comparisons | Units and sampling limitations clearly marked. |
 | **Phase 7** | Tyre & pit-stop intelligence | `NOT STARTED` | Compound degradation, stint timelines, pit stop delta analysis | Recorded vs. estimated values kept distinct. |
 

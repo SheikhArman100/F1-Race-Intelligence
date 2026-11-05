@@ -71,7 +71,93 @@ func (r *Repository) GetCircuits(ctx context.Context, limit, offset int) ([]Circ
 	return circuits, total, nil
 }
 
-// GetCircuitByID retrieves a single circuit by ID.
+// GetCircuitLayouts retrieves all available versioned layouts for a circuit.
+func (r *Repository) GetCircuitLayouts(ctx context.Context, circuitID string) ([]CircuitLayout, error) {
+	sql := `
+	SELECT layout_id, circuit_id, version_name, first_year, last_year, track_length_meters,
+	       corners_count, drs_zones_count, svg_viewbox, track_path_svg, pit_lane_path_svg,
+	       provenance, source_attribution
+	FROM circuit_layouts
+	WHERE circuit_id = $1
+	ORDER BY first_year DESC NULLS LAST`
+
+	rows, err := r.pool.Query(ctx, sql, circuitID)
+	if err != nil {
+		return nil, fmt.Errorf("failed querying circuit layouts for %s: %w", circuitID, err)
+	}
+	defer rows.Close()
+
+	var layouts []CircuitLayout
+	for rows.Next() {
+		var l CircuitLayout
+		var pit *string
+		var prov string
+		err := rows.Scan(
+			&l.LayoutID, &l.CircuitID, &l.VersionName, &l.FirstYear, &l.LastYear, &l.TrackLengthMeters,
+			&l.CornersCount, &l.DRSZonesCount, &l.SVGViewbox, &l.TrackPathSVG, &pit,
+			&prov, &l.SourceAttribution,
+		)
+		if err != nil {
+			return nil, fmt.Errorf("failed scanning layout: %w", err)
+		}
+		l.PitLanePathSVG = pit
+		l.Provenance = DataClassification(prov)
+		layouts = append(layouts, l)
+	}
+
+	return layouts, nil
+}
+
+// GetCircuitLayoutByID retrieves a specific layout with all of its track markers.
+func (r *Repository) GetCircuitLayoutByID(ctx context.Context, layoutID string) (*CircuitLayout, error) {
+	sql := `
+	SELECT layout_id, circuit_id, version_name, first_year, last_year, track_length_meters,
+	       corners_count, drs_zones_count, svg_viewbox, track_path_svg, pit_lane_path_svg,
+	       provenance, source_attribution
+	FROM circuit_layouts
+	WHERE layout_id = $1`
+
+	var l CircuitLayout
+	var pit *string
+	var prov string
+	err := r.pool.QueryRow(ctx, sql, layoutID).Scan(
+		&l.LayoutID, &l.CircuitID, &l.VersionName, &l.FirstYear, &l.LastYear, &l.TrackLengthMeters,
+		&l.CornersCount, &l.DRSZonesCount, &l.SVGViewbox, &l.TrackPathSVG, &pit,
+		&prov, &l.SourceAttribution,
+	)
+	if err != nil {
+		if err == pgx.ErrNoRows {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("failed querying layout %s: %w", layoutID, err)
+	}
+	l.PitLanePathSVG = pit
+	l.Provenance = DataClassification(prov)
+
+	// Fetch Points
+	pSQL := `
+	SELECT id, layout_id, point_type, number, name, sector, x, y
+	FROM circuit_points
+	WHERE layout_id = $1
+	ORDER BY number ASC NULLS LAST, id ASC`
+
+	pRows, err := r.pool.Query(ctx, pSQL, layoutID)
+	if err == nil {
+		defer pRows.Close()
+		for pRows.Next() {
+			var p CircuitPoint
+			var num, sec *int
+			if scanErr := pRows.Scan(&p.ID, &p.LayoutID, &p.PointType, &num, &p.Name, &sec, &p.X, &p.Y); scanErr == nil {
+				p.Number = num
+				p.Sector = sec
+				l.Points = append(l.Points, p)
+			}
+		}
+	}
+
+	return &l, nil
+}
+
 func (r *Repository) GetCircuitByID(ctx context.Context, circuitID string) (*Circuit, error) {
 	var c Circuit
 	sql := "SELECT circuit_id, name, locality, country, lat, lng, url FROM circuits WHERE circuit_id = $1"

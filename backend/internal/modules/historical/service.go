@@ -36,6 +36,16 @@ func (s *Service) GetCircuits(ctx context.Context, limit, offset int) ([]Circuit
 	return s.repo.GetCircuits(ctx, limit, offset)
 }
 
+// GetCircuitLayouts returns all versioned layouts for a circuit.
+func (s *Service) GetCircuitLayouts(ctx context.Context, circuitID string) ([]CircuitLayout, error) {
+	return s.repo.GetCircuitLayouts(ctx, circuitID)
+}
+
+// GetCircuitLayoutByID returns detailed layout geometry including corners, DRS, and sectors.
+func (s *Service) GetCircuitLayoutByID(ctx context.Context, layoutID string) (*CircuitLayout, error) {
+	return s.repo.GetCircuitLayoutByID(ctx, layoutID)
+}
+
 // GetCircuitByID returns a single circuit by its slug.
 func (s *Service) GetCircuitByID(ctx context.Context, circuitID string) (*Circuit, error) {
 	return s.repo.GetCircuitByID(ctx, circuitID)

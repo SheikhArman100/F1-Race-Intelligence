@@ -67,6 +67,35 @@ export interface RaceResult {
   constructor?: Constructor;
 }
 
+export interface CircuitPoint {
+  id?: number;
+  layout_id: string;
+  point_type: 'CORNER' | 'SECTOR_SPLIT' | 'DRS_ACTIVATION' | 'START_FINISH' | 'SPEED_TRAP';
+  number?: number;
+  name: string;
+  sector?: number;
+  x: number;
+  y: number;
+  metadata?: Record<string, any>;
+}
+
+export interface CircuitLayout {
+  layout_id: string;
+  circuit_id: string;
+  version_name: string;
+  first_year?: number;
+  last_year?: number;
+  track_length_meters: number;
+  corners_count: number;
+  drs_zones_count: number;
+  svg_viewbox: string;
+  track_path_svg: string;
+  pit_lane_path_svg?: string;
+  provenance: string;
+  source_attribution: string;
+  points?: CircuitPoint[];
+}
+
 export interface PaginationMeta {
   total: number;
   limit: number;

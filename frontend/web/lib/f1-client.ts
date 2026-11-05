@@ -1,5 +1,5 @@
 import api from '@/lib/axios';
-import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult } from '@/types/f1';
+import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout } from '@/types/f1';
 
 export const f1Api = {
   getSeasons: async (limit = 50, offset = 0) => {
@@ -14,6 +14,16 @@ export const f1Api = {
 
   getCircuitById: async (circuitId: string) => {
     const res = await api.get<{ data: Circuit }>(`/circuits/${circuitId}`);
+    return res.data.data;
+  },
+
+  getCircuitLayouts: async (circuitId: string) => {
+    const res = await api.get<{ data: CircuitLayout[] }>(`/circuits/${circuitId}/layouts`);
+    return res.data.data;
+  },
+
+  getCircuitLayoutById: async (layoutId: string) => {
+    const res = await api.get<{ data: CircuitLayout }>(`/layouts/${layoutId}`);
     return res.data.data;
   },
 
