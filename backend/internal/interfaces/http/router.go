@@ -9,11 +9,13 @@ import (
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/middleware"
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/response"
 	"github.com/f1-race-intelligence/backend/internal/modules/historical"
+	"github.com/f1-race-intelligence/backend/internal/modules/replay"
 	"github.com/f1-race-intelligence/backend/internal/modules/strategy"
 	"github.com/f1-race-intelligence/backend/internal/modules/streaming"
 	"github.com/f1-race-intelligence/backend/internal/modules/telemetry"
 	"github.com/f1-race-intelligence/backend/internal/platform/config"
 	"github.com/f1-race-intelligence/backend/internal/platform/database"
+	"github.com/f1-race-intelligence/backend/internal/platform/kafka"
 )
 
 // SetupRouter configures the Gin router with standard middlewares, routes, and modules.
@@ -62,6 +64,13 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 
 			streamingMod := streaming.NewModule(cfg.KafkaBrokers)
 			streamingMod.RegisterRoutes(v1)
+
+			var kp *kafka.Producer
+			if cfg.KafkaBrokers != "" {
+				kp = kafka.NewProducer(cfg.KafkaBrokers)
+			}
+			replayMod := replay.NewModule(db.Pool, kp)
+			replayMod.RegisterRoutes(v1)
 		}
 	}
 

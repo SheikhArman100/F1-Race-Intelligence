@@ -38,8 +38,8 @@ This document tracks progress, status, and milestone completion across all phase
 
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
-| **Phase 8** | Kafka event infrastructure | `NOT STARTED` | Event envelopes, topics (`f1.session.events`, `f1.telemetry.raw`, etc.), Go consumers/producers | Idempotent consumers and at-least-once semantics. |
-| **Phase 9** | Historical race replay engine | `NOT STARTED` | Replay clock, play/pause/seek, speed multipliers, deterministic state reconstruction | Deterministic replay from recorded data only. |
+| **Phase 8** | Kafka event infrastructure | **ACCEPTED** | Apache Kafka in KRaft mode in `backend/docker-compose.yml`, Go `kafka` package (envelope, producer, deduplicating consumer), `streaming` module (`/streaming/topics`, `/streaming/test-event`), and `/streaming` UI dashboard | Verified KRaft broker, provisioned all 7 standard streaming topics (3 partitions each), validated idempotent envelope publishing and clean Next.js build. |
+| **Phase 9** | Historical race replay engine | **READY FOR REVIEW** | Migration `000006_create_replay_events_schema.up.sql`, Go `replay` module (`engine.go`, `handler.go`, `module.go`), REST control APIs (`/sessions`, `/state`, `/play`, `/pause`, `/seek`, `/reset`, `/speed`), unit test suite, and `/replay` UI dashboard page | Deterministic time-travel replay clock; reconstructed state slices for Monza 2024 at exact timestamps; broadcast replay tick envelopes to Kafka `f1.replay.events`; verified live API, tests, and clean frontend build. |
 | **Phase 10** | Redis & live race state | `NOT STARTED` | Session/driver live state projections, Redis caching & invalidation | Redis is a fast view, not primary source of truth. |
 
 ---

@@ -1,5 +1,5 @@
 import api from '@/lib/axios';
-import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout, Lap, TelemetryPoint, TelemetryComparison, StrategyOverview, StreamingTopic, EventEnvelope } from '@/types/f1';
+import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout, Lap, TelemetryPoint, TelemetryComparison, StrategyOverview, StreamingTopic, EventEnvelope, ReplaySession, ReplaySnapshot } from '@/types/f1';
 
 export const f1Api = {
   getSeasons: async (limit = 50, offset = 0) => {
@@ -74,6 +74,41 @@ export const f1Api = {
 
   publishTestEvent: async () => {
     const res = await api.post<{ data: EventEnvelope }>(`/streaming/test-event`, {});
+    return res.data.data;
+  },
+
+  getReplaySessions: async () => {
+    const res = await api.get<{ data: ReplaySession[] }>(`/replay/sessions`);
+    return res.data.data;
+  },
+
+  getReplayState: async () => {
+    const res = await api.get<{ data: ReplaySnapshot }>(`/replay/state`);
+    return res.data.data;
+  },
+
+  playReplay: async (speed = 1.0) => {
+    const res = await api.post<{ data: ReplaySnapshot }>(`/replay/play`, { speed });
+    return res.data.data;
+  },
+
+  pauseReplay: async () => {
+    const res = await api.post<{ data: ReplaySnapshot }>(`/replay/pause`, {});
+    return res.data.data;
+  },
+
+  seekReplay: async (seconds: number) => {
+    const res = await api.post<{ data: ReplaySnapshot }>(`/replay/seek?seconds=${seconds}`, {});
+    return res.data.data;
+  },
+
+  resetReplay: async () => {
+    const res = await api.post<{ data: ReplaySnapshot }>(`/replay/reset`, {});
+    return res.data.data;
+  },
+
+  setReplaySpeed: async (multiplier: number) => {
+    const res = await api.post<{ data: ReplaySnapshot }>(`/replay/speed?multiplier=${multiplier}`, {});
     return res.data.data;
   },
 };

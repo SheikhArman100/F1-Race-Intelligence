@@ -182,6 +182,48 @@ export interface StreamingTopic {
   status: string;
 }
 
+export interface ReplaySession {
+  id: string;
+  session_key: number;
+  race_id: string;
+  name: string;
+  circuit_id: string;
+  total_laps: number;
+  start_time: string;
+  end_time: string;
+  duration_seconds: number;
+  provenance: string;
+}
+
+export interface ReplayDriverState {
+  id: number;
+  session_key: number;
+  elapsed_seconds: number;
+  event_timestamp: string;
+  event_type: string;
+  driver_number: number;
+  driver_code: string;
+  position: number;
+  lap_number: number;
+  gap_to_leader_seconds: number;
+  interval_seconds: number;
+  speed_kmh: number;
+  compound: string;
+  flag: string;
+  provenance: string;
+}
+
+export interface ReplaySnapshot {
+  session_key: number;
+  elapsed_seconds: number;
+  timestamp: string;
+  state: 'STOPPED' | 'PLAYING' | 'PAUSED';
+  speed: number;
+  flag: string;
+  drivers: ReplayDriverState[];
+  provenance: string;
+}
+
 export interface EventEnvelope<T = any> {
   event_id: string;
   event_type: string;
