@@ -1,5 +1,5 @@
 import api from '@/lib/axios';
-import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout, Lap, TelemetryPoint, TelemetryComparison, StrategyOverview } from '@/types/f1';
+import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout, Lap, TelemetryPoint, TelemetryComparison, StrategyOverview, StreamingTopic, EventEnvelope } from '@/types/f1';
 
 export const f1Api = {
   getSeasons: async (limit = 50, offset = 0) => {
@@ -64,6 +64,16 @@ export const f1Api = {
 
   getSessionStrategy: async (sessionKey: number) => {
     const res = await api.get<{ data: StrategyOverview }>(`/sessions/${sessionKey}/strategy`);
+    return res.data.data;
+  },
+
+  getStreamingTopics: async () => {
+    const res = await api.get<{ data: StreamingTopic[] }>(`/streaming/topics`);
+    return res.data.data;
+  },
+
+  publishTestEvent: async () => {
+    const res = await api.post<{ data: EventEnvelope }>(`/streaming/test-event`, {});
     return res.data.data;
   },
 };

@@ -10,6 +10,7 @@ import (
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/response"
 	"github.com/f1-race-intelligence/backend/internal/modules/historical"
 	"github.com/f1-race-intelligence/backend/internal/modules/strategy"
+	"github.com/f1-race-intelligence/backend/internal/modules/streaming"
 	"github.com/f1-race-intelligence/backend/internal/modules/telemetry"
 	"github.com/f1-race-intelligence/backend/internal/platform/config"
 	"github.com/f1-race-intelligence/backend/internal/platform/database"
@@ -58,6 +59,9 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 
 			strategyMod := strategy.NewModule(db)
 			strategyMod.RegisterRoutes(v1)
+
+			streamingMod := streaming.NewModule(cfg.KafkaBrokers)
+			streamingMod.RegisterRoutes(v1)
 		}
 	}
 

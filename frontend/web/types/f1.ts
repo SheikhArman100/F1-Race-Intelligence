@@ -176,6 +176,23 @@ export interface StrategyOverview {
   pit_stops: PitStop[];
 }
 
+export interface StreamingTopic {
+  name: string;
+  partitions: number;
+  status: string;
+}
+
+export interface EventEnvelope<T = any> {
+  event_id: string;
+  event_type: string;
+  version: string;
+  session_key: number;
+  timestamp: string;
+  partition_key: string;
+  data_provenance: string;
+  payload: T;
+}
+
 export interface PaginationMeta {
   total: number;
   limit: number;

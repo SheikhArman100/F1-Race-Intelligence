@@ -18,6 +18,7 @@ type Config struct {
 	DBConnLifetime time.Duration
 	ServerTimeout  time.Duration
 	FrontendURL    string
+	KafkaBrokers   string
 }
 
 // Load loads and validates configuration from environment variables with sensible defaults.
@@ -26,6 +27,7 @@ func Load() (*Config, error) {
 	port := getEnv("PORT", "8080")
 	logLevel := getEnv("LOG_LEVEL", "info")
 	frontendURL := getEnv("FRONTEND_URL", "http://localhost:3000,http://localhost:3010")
+	kafkaBrokers := getEnv("KAFKA_BROKERS", "localhost:9092")
 
 	dbHost := getEnv("DB_HOST", "localhost")
 	dbPort := getEnv("DB_PORT", "5432")
@@ -59,6 +61,7 @@ func Load() (*Config, error) {
 		DBConnLifetime: 30 * time.Minute,
 		ServerTimeout:  15 * time.Second,
 		FrontendURL:    frontendURL,
+		KafkaBrokers:   kafkaBrokers,
 	}
 
 	return cfg, nil

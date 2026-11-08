@@ -36,7 +36,7 @@ const railItems: NavRailItem[] = [
     id: 'intelligence',
     icon: Zap,
     tooltip: 'Race Intelligence',
-    paths: ['/telemetry', '/strategy', '/replay', '/standings'],
+    paths: ['/telemetry', '/strategy', '/streaming', '/replay', '/standings'],
   },
   {
     id: 'eras',
