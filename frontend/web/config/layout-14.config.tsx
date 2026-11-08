@@ -13,6 +13,7 @@ import {
   BarChart3,
   BarChart2,
   Cpu,
+  Radio,
 } from "lucide-react";
 
 export const MENU_SIDEBAR_MAIN: MenuConfig = [
@@ -63,6 +64,11 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
         title: 'Live Timing / Replay',
         path: '/replay',
         icon: Flag,
+      },
+      {
+        title: 'Live Timing Tower (Phase 11)',
+        path: '/live',
+        icon: Radio,
       },
       {
         title: 'Live State & Redis (Phase 10)',

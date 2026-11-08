@@ -12,6 +12,7 @@ import (
 
 	"github.com/f1-race-intelligence/backend/internal/platform/cache"
 	"github.com/f1-race-intelligence/backend/internal/platform/kafka"
+	"github.com/f1-race-intelligence/backend/internal/platform/ws"
 )
 
 // PlaybackState indicates current clock status.
@@ -74,6 +75,7 @@ type ReplayEngine struct {
 	db             *pgxpool.Pool
 	kafkaProducer  *kafka.Producer
 	redisCache     *cache.RedisClient
+	wsHub          *ws.Hub
 	sessionKey     int
 	elapsedSeconds int
 	maxSeconds     int
@@ -82,18 +84,41 @@ type ReplayEngine struct {
 	stopCh         chan struct{}
 }
 
-// NewReplayEngine initializes the engine with optional Kafka producer and Redis cache.
-func NewReplayEngine(db *pgxpool.Pool, kp *kafka.Producer, rc *cache.RedisClient) *ReplayEngine {
-	return &ReplayEngine{
+// NewReplayEngine initializes the engine with optional Kafka producer, Redis cache, and WebSocket Hub.
+func NewReplayEngine(db *pgxpool.Pool, kp *kafka.Producer, rc *cache.RedisClient, hub *ws.Hub) *ReplayEngine {
+	engine := &ReplayEngine{
 		db:             db,
 		kafkaProducer:  kp,
 		redisCache:     rc,
+		wsHub:          hub,
 		sessionKey:     9159, // Monza 2024
 		elapsedSeconds: 0,
 		maxSeconds:     5100, // Duration of Monza race
 		playbackSpeed:  1.0,
 		state:          StateStopped,
 	}
+
+	if hub != nil {
+		hub.SetControlHandler(func(sessionKey int, action string, seconds int, speed float64) error {
+			ctx := context.Background()
+			switch action {
+			case "PLAY":
+				return engine.Play(speed)
+			case "PAUSE":
+				engine.Pause()
+				return nil
+			case "SEEK":
+				_, err := engine.Seek(ctx, seconds)
+				return err
+			case "RESET":
+				_, err := engine.Reset(ctx)
+				return err
+			}
+			return nil
+		})
+	}
+
+	return engine
 }
 
 // GetSessions lists all available replay sessions from the database.
@@ -285,6 +310,9 @@ func (e *ReplayEngine) Seek(ctx context.Context, targetSeconds int) (*ReplaySnap
 				})
 			}
 		}
+		if e.wsHub != nil {
+			e.wsHub.BroadcastTick(e.sessionKey, snap)
+		}
 	}
 
 	return snap, nil
@@ -383,6 +411,9 @@ func (e *ReplayEngine) runClock(stopCh <-chan struct{}) {
 							LastEventType:      d.EventType,
 						})
 					}
+				}
+				if e.wsHub != nil {
+					e.wsHub.BroadcastTick(e.sessionKey, snap)
 				}
 			}
 			cancel()

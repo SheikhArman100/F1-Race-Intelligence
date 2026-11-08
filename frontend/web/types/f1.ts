@@ -289,3 +289,43 @@ export interface ApiResponse<T> {
   pagination?: PaginationMeta;
 }
 
+export type WSMessageType =
+  | 'SUBSCRIBE'
+  | 'UNSUBSCRIBE'
+  | 'PING'
+  | 'PONG'
+  | 'REPLAY_TICK'
+  | 'CONTROL'
+  | 'ERROR';
+
+export interface WSMessage<T = any> {
+  type: WSMessageType;
+  session_key?: number;
+  payload?: T;
+  timestamp: string;
+}
+
+export interface WSTickDriver {
+  driver_number: number;
+  driver_code: string;
+  position: number;
+  gap_to_leader: number;
+  interval: number;
+  lap: number;
+  speed: number;
+  compound: string;
+  s1_seconds?: number;
+  s2_seconds?: number;
+  s3_seconds?: number;
+  in_pit?: boolean;
+}
+
+export interface WSTickSnapshot {
+  session_key: number;
+  elapsed_seconds: number;
+  utc_time: string;
+  flag: string;
+  lap_number: number;
+  drivers: WSTickDriver[];
+}
+

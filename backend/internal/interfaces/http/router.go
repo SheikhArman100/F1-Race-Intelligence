@@ -18,6 +18,7 @@ import (
 	"github.com/f1-race-intelligence/backend/internal/platform/config"
 	"github.com/f1-race-intelligence/backend/internal/platform/database"
 	"github.com/f1-race-intelligence/backend/internal/platform/kafka"
+	"github.com/f1-race-intelligence/backend/internal/platform/ws"
 )
 
 // SetupRouter configures the Gin router with standard middlewares, routes, and modules.
@@ -77,11 +78,20 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 				rc = cache.NewRedisClient(cfg.RedisAddr, cfg.RedisPassword, cfg.RedisDB)
 			}
 
-			replayMod := replay.NewModule(db.Pool, kp, rc)
+			// Initialize WebSocket Hub
+			wsHub := ws.NewHub()
+			go wsHub.Run()
+
+			replayMod := replay.NewModule(db.Pool, kp, rc, wsHub)
 			replayMod.RegisterRoutes(v1)
 
 			liveMod := live.NewModule(rc)
 			liveMod.RegisterRoutes(v1)
+
+			// WebSocket Route for live replay & telemetry streaming
+			v1.GET("/ws/live", func(c *gin.Context) {
+				wsHub.HandleWS(c.Writer, c.Request)
+			})
 		}
 	}
 
