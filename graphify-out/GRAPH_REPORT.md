@@ -1,16 +1,16 @@
-# Graph Report - F1-Race-Intelligence  (2026-11-04)
+# Graph Report - F1-Race-Intelligence  (2026-11-05)
 
 ## Corpus Check
-- 217 files · ~139,654 words
+- 230 files · ~146,005 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2386 nodes · 3159 edges · 167 communities (148 shown, 19 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.8)
+- 2459 nodes · 3293 edges · 179 communities (161 shown, 18 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 37 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `76369662`
+- Built from commit: `1f5a35e9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -175,35 +175,47 @@
 - [[_COMMUNITY_Community 162|Community 162]]
 - [[_COMMUNITY_Community 163|Community 163]]
 - [[_COMMUNITY_Community 164|Community 164]]
+- [[_COMMUNITY_Community 167|Community 167]]
+- [[_COMMUNITY_Community 168|Community 168]]
+- [[_COMMUNITY_Community 169|Community 169]]
+- [[_COMMUNITY_Community 170|Community 170]]
+- [[_COMMUNITY_Community 171|Community 171]]
+- [[_COMMUNITY_Community 172|Community 172]]
+- [[_COMMUNITY_Community 173|Community 173]]
+- [[_COMMUNITY_Community 174|Community 174]]
+- [[_COMMUNITY_Community 175|Community 175]]
+- [[_COMMUNITY_Community 176|Community 176]]
+- [[_COMMUNITY_Community 177|Community 177]]
+- [[_COMMUNITY_Community 178|Community 178]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 331 edges
 2. `useDataGrid()` - 25 edges
-3. `Development phases` - 18 edges
-4. `Button()` - 17 edges
+3. `Button()` - 18 edges
+4. `Development phases` - 18 edges
 5. `compilerOptions` - 17 edges
 6. `CLAUDE.md — Softograph AI Operating System` - 17 edges
 7. `Claude Code Orchestrator` - 17 edges
-8. `SetupRouter()` - 14 edges
-9. `AgentsOrchestrator Agent Personality` - 14 edges
-10. `5. Pipeline Templates` - 14 edges
+8. `Badge()` - 16 edges
+9. `Handler` - 15 edges
+10. `Success()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `main()` --calls--> `Load()`  [INFERRED]
+  backend/cmd/api/main.go → backend/internal/platform/config/config.go
 - `main()` --calls--> `SetupRouter()`  [INFERRED]
   backend/cmd/api/main.go → backend/internal/interfaces/http/router.go
-- `main()` --calls--> `NewClient()`  [INFERRED]
-  backend/cmd/ingestion-worker/main.go → backend/internal/infrastructure/adapters/jolpica/client.go
-- `SetupRouter()` --calls--> `NewModule()`  [INFERRED]
-  backend/internal/interfaces/http/router.go → backend/internal/modules/historical/module.go
-- `NewModule()` --calls--> `NewHandler()`  [INFERRED]
-  backend/internal/modules/historical/module.go → backend/internal/modules/historical/handler.go
-- `RootLayout()` --calls--> `cn()`  [EXTRACTED]
-  frontend/web/app/layout.tsx → frontend/web/lib/utils.ts
+- `main()` --calls--> `Setup()`  [INFERRED]
+  backend/cmd/api/main.go → backend/internal/platform/logger/logger.go
+- `main()` --calls--> `Load()`  [INFERRED]
+  backend/cmd/ingestion-worker/main.go → backend/internal/platform/config/config.go
+- `main()` --calls--> `ConnectPool()`  [INFERRED]
+  backend/cmd/ingestion-worker/main.go → backend/internal/platform/database/database.go
 
 ## Import Cycles
 - None detected.
 
-## Communities (167 total, 19 thin omitted)
+## Communities (179 total, 18 thin omitted)
 
 ### Community 0 - "Frontend Design & UI Architecture"
 Cohesion: 0.05
@@ -526,16 +538,16 @@ Cohesion: 0.67
 Nodes (3): Skill Activation Phrases, Skill → Agent Handoff Protocol, Skill Bindings
 
 ### Community 86 - "Community 86"
-Cohesion: 0.05
-Nodes (51): SidebarCommunities(), SidebarPrimaryMenu(), SidebarPrimary(), SidebarResourcesMenu(), SidebarSearch(), SidebarSecondary(), Sidebar(), SidebarWorkspacesMenu() (+43 more)
+Cohesion: 0.06
+Nodes (47): SidebarCommunities(), SidebarPrimaryMenu(), SidebarResourcesMenu(), SidebarSecondary(), SidebarWorkspacesMenu(), ToolbarMenuMobile(), ToolbarMenu(), ToolbarBreadcrumbs() (+39 more)
 
 ### Community 87 - "Community 87"
-Cohesion: 0.05
-Nodes (39): Circuit, Constructor, Context, Driver, Duration, Race, RaceResult, Season (+31 more)
+Cohesion: 0.10
+Nodes (17): Context, Pool, Context, Context, RouterGroup, Service, Context, RouterGroup (+9 more)
 
 ### Community 88 - "Community 88"
 Cohesion: 0.06
-Nodes (40): cn(), DrawerContent(), DrawerDescription(), DrawerFooter(), DrawerHeader(), DrawerOverlay(), DrawerTitle(), InputOTP() (+32 more)
+Nodes (39): cn(), DrawerContent(), DrawerDescription(), DrawerFooter(), DrawerHeader(), DrawerOverlay(), DrawerTitle(), Menubar() (+31 more)
 
 ### Community 89 - "Community 89"
 Cohesion: 0.04
@@ -547,31 +559,31 @@ Nodes (35): Checkbox(), checkboxVariants, DataGridColumnHeader(), ColumnMeta, Da
 
 ### Community 91 - "Community 91"
 Cohesion: 0.05
-Nodes (30): Campaign, CampaignStep, CountingNumber(), CountingNumberProps, GithubButton(), GithubButtonProps, githubButtonVariants, GradientBackground() (+22 more)
+Nodes (26): Campaign, CampaignStep, CountingNumber(), CountingNumberProps, GradientBackground(), GradientBackgroundProps, GridBackground(), GridBackgroundProps (+18 more)
 
 ### Community 92 - "Community 92"
-Cohesion: 0.10
-Nodes (28): api, f1Api, ApiResponse, Circuit, Constructor, Driver, PaginationMeta, Race (+20 more)
+Cohesion: 0.07
+Nodes (45): InteractiveCircuit(), InteractiveCircuitProps, api, f1Api, DRIVERS, TelemetryChart(), TelemetryChartProps, ApiResponse (+37 more)
 
 ### Community 93 - "Community 93"
 Cohesion: 0.06
 Nodes (34): AI coding-agent instructions, API surface proposal, Data-source strategy, Database and events, Development phases, Engineering standards, F1 Race Intelligence --- Phase-by-Phase Development Plan, First instruction to the coding agent (+26 more)
 
 ### Community 94 - "Community 94"
-Cohesion: 0.09
-Nodes (23): main(), Context, Context, Repository, Duration, T, Context, Duration (+15 more)
+Cohesion: 0.33
+Nodes (5): Context, Repository, Client, NewIngestionService(), IngestionService
 
 ### Community 95 - "Community 95"
-Cohesion: 0.09
-Nodes (25): ButtonArrowProps, Command(), CommandCheck(), CommandDialog(), CommandDialogProps, CommandEmpty(), CommandGroup(), CommandInput() (+17 more)
+Cohesion: 0.08
+Nodes (26): ButtonArrowProps, Command(), CommandCheck(), CommandDialog(), CommandDialogProps, CommandEmpty(), CommandGroup(), CommandInput() (+18 more)
 
 ### Community 96 - "Community 96"
 Cohesion: 0.07
 Nodes (29): ColumnContext, dropAnimationConfig, ItemContext, Kanban(), KanbanBoard(), KanbanBoardProps, KanbanColumn(), KanbanColumnContent() (+21 more)
 
 ### Community 97 - "Community 97"
-Cohesion: 0.11
-Nodes (17): Pool, Repository, RouterGroup, Service, Circuit, Constructor, Context, Driver (+9 more)
+Cohesion: 0.10
+Nodes (19): Handler, Pool, Repository, RouterGroup, Service, Circuit, CircuitLayout, Constructor (+11 more)
 
 ### Community 98 - "Community 98"
 Cohesion: 0.12
@@ -598,8 +610,8 @@ Cohesion: 0.17
 Nodes (10): Circuit, Constructor, Context, Driver, Pool, Race, RaceResult, Season (+2 more)
 
 ### Community 105 - "Community 105"
-Cohesion: 0.18
-Nodes (10): Circuit, Constructor, Context, Driver, Pool, Race, RaceResult, Season (+2 more)
+Cohesion: 0.16
+Nodes (11): Circuit, CircuitLayout, Constructor, Context, Driver, Pool, Race, RaceResult (+3 more)
 
 ### Community 106 - "Community 106"
 Cohesion: 0.11
@@ -610,8 +622,8 @@ Cohesion: 0.11
 Nodes (18): devDependencies, autoprefixer, eslint, eslint-config-next, eslint-config-prettier, eslint-plugin-react, eslint-plugin-react-hooks, postcss (+10 more)
 
 ### Community 108 - "Community 108"
-Cohesion: 0.12
-Nodes (11): Menubar(), MenubarCheckboxItem(), MenubarContent(), MenubarItem(), MenubarLabel(), MenubarRadioItem(), MenubarSeparator(), MenubarShortcut() (+3 more)
+Cohesion: 0.23
+Nodes (10): Circuit, Constructor, Context, Driver, Race, RaceResult, Season, Time (+2 more)
 
 ### Community 109 - "Community 109"
 Cohesion: 0.12
@@ -630,8 +642,8 @@ Cohesion: 0.16
 Nodes (10): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogTitle() (+2 more)
 
 ### Community 113 - "Community 113"
-Cohesion: 0.21
-Nodes (13): DateField(), DateInput(), DateInputProps, DateSegment(), TimeField(), Input(), InputAddon(), inputAddonVariants (+5 more)
+Cohesion: 0.19
+Nodes (14): SidebarSearch(), DateField(), DateInput(), DateInputProps, DateSegment(), TimeField(), Input(), InputAddon() (+6 more)
 
 ### Community 114 - "Community 114"
 Cohesion: 0.20
@@ -642,8 +654,8 @@ Cohesion: 0.19
 Nodes (13): Carousel(), CarouselApi, CarouselContent(), CarouselContext, CarouselContextProps, CarouselItem(), CarouselNext(), CarouselOptions (+5 more)
 
 ### Community 116 - "Community 116"
-Cohesion: 0.19
-Nodes (10): inter, metadata, RootLayout(), Toaster(), ToasterProps, Tooltip(), TooltipContent(), TooltipProvider() (+2 more)
+Cohesion: 0.29
+Nodes (6): inter, metadata, RootLayout(), Toaster(), ToasterProps, TooltipProvider()
 
 ### Community 117 - "Community 117"
 Cohesion: 0.23
@@ -666,8 +678,8 @@ Cohesion: 0.29
 Nodes (10): Time, Circuit, Constructor, ConstructorStanding, DataClassification, Driver, DriverStanding, Race (+2 more)
 
 ### Community 122 - "Community 122"
-Cohesion: 0.40
-Nodes (8): menuItems, Avatar(), AvatarFallback(), AvatarImage(), AvatarIndicator(), AvatarStatus(), avatarStatusVariants, DropdownMenuSeparator()
+Cohesion: 0.26
+Nodes (12): menuItems, Avatar(), AvatarFallback(), AvatarImage(), AvatarIndicator(), AvatarStatus(), avatarStatusVariants, DropdownMenuSeparator() (+4 more)
 
 ### Community 123 - "Community 123"
 Cohesion: 0.25
@@ -682,8 +694,8 @@ Cohesion: 0.18
 Nodes (10): name, private, scripts, build, build:staging, dev, format, lint (+2 more)
 
 ### Community 126 - "Community 126"
-Cohesion: 0.42
-Nodes (7): useLayout(), HeaderBreadcrumbs(), Header(), HeaderLogo(), HeaderToolbar(), Wrapper(), toAbsoluteUrl()
+Cohesion: 0.31
+Nodes (9): useLayout(), HeaderBreadcrumbs(), Header(), HeaderLogo(), HeaderToolbar(), SidebarPrimary(), Sidebar(), Wrapper() (+1 more)
 
 ### Community 127 - "Community 127"
 Cohesion: 0.29
@@ -730,8 +742,8 @@ Cohesion: 0.25
 Nodes (7): 1.1 Jolpica-F1 (Successor to Ergast API), 1.2 OpenF1 API, 1.3 Open Circuit Geometry Sources, 1. Primary Data Providers, 2. Coverage Matrix & Data Availability Boundaries, 3. Provenance & Attribution Requirements, Data Source Strategy, Terms & Licensing Analysis
 
 ### Community 139 - "Community 139"
-Cohesion: 0.29
-Nodes (7): BadgeButton(), BadgeButtonProps, badgeButtonVariants, BadgeDot(), BadgeDotProps, BadgeProps, badgeVariants
+Cohesion: 0.21
+Nodes (12): Pool, T, Config, Engine, HandlerFunc, SetupRouter(), TestAPIInfoEndpoint(), TestLivezEndpoint() (+4 more)
 
 ### Community 140 - "Community 140"
 Cohesion: 0.32
@@ -758,8 +770,12 @@ Cohesion: 0.40
 Nodes (4): AnimationVariant, cursorVariants, TypingText(), TypingTextProps
 
 ### Community 148 - "Community 148"
-Cohesion: 0.50
-Nodes (3): GridBackground(), GridBackgroundProps, GridSize
+Cohesion: 0.29
+Nodes (7): Context, Lap, Repository, TelemetryPoint, Service, NewService(), TelemetryComparison
+
+### Community 149 - "Community 149"
+Cohesion: 0.22
+Nodes (9): NavigationMenu(), NavigationMenuContent(), NavigationMenuIndicator(), NavigationMenuItem(), NavigationMenuLink(), NavigationMenuList(), NavigationMenuTrigger(), navigationMenuTriggerStyle (+1 more)
 
 ### Community 152 - "Community 152"
 Cohesion: 0.67
@@ -769,22 +785,70 @@ Nodes (3): 3. Tests, review-code.md, start-feature.md
 Cohesion: 0.67
 Nodes (3): Create feature branch, Current Focus, end-session.md
 
+### Community 167 - "Community 167"
+Cohesion: 0.32
+Nodes (5): main(), Context, Duration, ConnectPool(), Pool
+
+### Community 168 - "Community 168"
+Cohesion: 0.29
+Nodes (6): Context, main(), printReport(), IngestionService, Logger, Setup()
+
+### Community 169 - "Community 169"
+Cohesion: 0.29
+Nodes (7): Handler, Pool, Repository, RouterGroup, Service, Module, NewModule()
+
+### Community 170 - "Community 170"
+Cohesion: 0.36
+Nodes (6): Context, Lap, Pool, TelemetryPoint, Repository, NewRepository()
+
+### Community 171 - "Community 171"
+Cohesion: 0.39
+Nodes (7): Duration, T, Config, getEnv(), Load(), TestConfigCustomValues(), TestConfigLoadDefaults()
+
+### Community 172 - "Community 172"
+Cohesion: 0.47
+Nodes (5): Duration, T, NewClient(), TestFetchCircuits(), TestFetchSeasons()
+
+### Community 173 - "Community 173"
+Cohesion: 0.33
+Nodes (5): containerVariants, itemVariants, RevealVariant, TextReveal(), TextRevealProps
+
+### Community 174 - "Community 174"
+Cohesion: 0.60
+Nodes (4): Time, Lap, TelemetryComparison, TelemetryPoint
+
+### Community 175 - "Community 175"
+Cohesion: 0.40
+Nodes (3): InputOTP(), InputOTPGroup(), InputOTPSlot()
+
+### Community 176 - "Community 176"
+Cohesion: 0.67
+Nodes (3): T, intPtr(), TestTelemetryComparisonLogic()
+
+### Community 177 - "Community 177"
+Cohesion: 0.67
+Nodes (3): DataClassification, CircuitLayout, CircuitPoint
+
+### Community 178 - "Community 178"
+Cohesion: 0.67
+Nodes (3): GithubButton(), GithubButtonProps, githubButtonVariants
+
 ## Knowledge Gaps
-- **1287 isolated node(s):** `Context`, `IngestionService`, `Time`, `Time`, `Response` (+1282 more)
+- **1302 isolated node(s):** `Context`, `IngestionService`, `Time`, `Time`, `Response` (+1297 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `Community 88` to `Community 128`, `Community 129`, `Community 134`, `Community 139`, `Community 140`, `Community 142`, `Community 146`, `Community 147`, `Community 148`, `Community 149`, `Community 86`, `Community 90`, `Community 91`, `Community 92`, `Community 95`, `Community 96`, `Community 98`, `Community 99`, `Community 102`, `Community 103`, `Community 108`, `Community 110`, `Community 111`, `Community 112`, `Community 113`, `Community 114`, `Community 115`, `Community 116`, `Community 118`, `Community 119`, `Community 122`, `Community 123`, `Community 124`, `Community 126`, `Community 127`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
-- **Why does `TooltipContent()` connect `Community 116` to `Community 88`, `Community 122`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **Why does `dependencies` connect `Community 89` to `Community 125`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
+- **Why does `cn()` connect `Community 88` to `Community 128`, `Community 129`, `Community 134`, `Community 140`, `Community 142`, `Community 146`, `Community 147`, `Community 149`, `Community 173`, `Community 175`, `Community 178`, `Community 86`, `Community 90`, `Community 91`, `Community 92`, `Community 95`, `Community 96`, `Community 98`, `Community 99`, `Community 102`, `Community 103`, `Community 110`, `Community 111`, `Community 112`, `Community 113`, `Community 114`, `Community 115`, `Community 116`, `Community 118`, `Community 119`, `Community 122`, `Community 123`, `Community 124`, `Community 126`, `Community 127`?**
+  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+- **Why does `SetupRouter()` connect `Community 139` to `Community 97`, `Community 87`, `Community 167`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `Badge()` connect `Community 92` to `Community 113`, `Community 86`, `Community 88`, `Community 122`, `Community 95`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **What connects `Context`, `IngestionService`, `Time` to the rest of the system?**
-  _1287 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1302 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Frontend Design & UI Architecture` be split into smaller, more focused modules?**
   _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._
 - **Should `References Ai Dev Best` be split into smaller, more focused modules?**

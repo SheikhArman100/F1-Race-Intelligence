@@ -27,8 +27,8 @@ This document tracks progress, status, and milestone completion across all phase
 
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
-| **Phase 5** | Circuit Intelligence | **READY FOR REVIEW** | Migration `000003_create_circuit_layouts_schema.up.sql`, `CircuitLayout` models, layout endpoints (`/circuits/:circuitId/layouts`, `/layouts/:layoutId`), and `InteractiveCircuit` Next.js SVG renderer | Seeded verified layouts for Monza and Silverstone with turns, sectors & DRS zones; interactive zoom/pan/filter canvas verified via Next.js production build. |
-| **Phase 6** | Lap and telemetry analytics | `NOT STARTED` | OpenF1 ingestion (2023+), telemetry channels (speed, throttle, brake, gear), lap comparisons | Units and sampling limitations clearly marked. |
+| **Phase 5** | Circuit Intelligence | **ACCEPTED** | Migration `000003_create_circuit_layouts_schema.up.sql`, `CircuitLayout` models, layout endpoints (`/circuits/:circuitId/layouts`, `/layouts/:layoutId`), and `InteractiveCircuit` Next.js SVG renderer | Seeded verified layouts for Monza and Silverstone with turns, sectors & DRS zones; interactive zoom/pan/filter canvas verified via Next.js production build. |
+| **Phase 6** | Lap and telemetry analytics | **READY FOR REVIEW** | Migration `000004_create_telemetry_and_laps_schema.up.sql`, `telemetry` module (repo, service, handler), `/sessions/:sessionKey/drivers/:driverNumber/laps`, `/telemetry`, and `/compare` endpoints, `TelemetryChart` Recharts component, and `/telemetry` page | Seeded Monza 2024 Lap 12 telemetry traces for Carlos Sainz (#55) and Max Verstappen (#1); multi-driver telemetry overlay and speed delta trace verified via Go test & Next.js production build. |
 | **Phase 7** | Tyre & pit-stop intelligence | `NOT STARTED` | Compound degradation, stint timelines, pit stop delta analysis | Recorded vs. estimated values kept distinct. |
 
 ---

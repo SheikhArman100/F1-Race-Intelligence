@@ -96,6 +96,50 @@ export interface CircuitLayout {
   points?: CircuitPoint[];
 }
 
+export interface Lap {
+  id?: number;
+  session_key: number;
+  race_id: string;
+  driver_number: number;
+  lap_number: number;
+  lap_duration?: number;
+  date_start?: string;
+  duration_sector_1?: number;
+  duration_sector_2?: number;
+  duration_sector_3?: number;
+  is_pit_out_lap: boolean;
+  stint: number;
+  provenance: string;
+}
+
+export interface TelemetryPoint {
+  id?: number;
+  session_key: number;
+  driver_number: number;
+  lap_number?: number;
+  recorded_at: string;
+  speed: number;
+  rpm: number;
+  gear: number;
+  throttle: number;
+  brake: number;
+  drs: number;
+  distance_meters?: number;
+  provenance: string;
+}
+
+export interface TelemetryComparison {
+  session_key: number;
+  lap_number: number;
+  driver1_number: number;
+  driver2_number: number;
+  driver1_telemetry: TelemetryPoint[];
+  driver2_telemetry: TelemetryPoint[];
+  max_speed_driver1: number;
+  max_speed_driver2: number;
+  delta_speed_avg: number;
+}
+
 export interface PaginationMeta {
   total: number;
   limit: number;

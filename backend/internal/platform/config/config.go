@@ -17,6 +17,7 @@ type Config struct {
 	DBMinConns     int32
 	DBConnLifetime time.Duration
 	ServerTimeout  time.Duration
+	FrontendURL    string
 }
 
 // Load loads and validates configuration from environment variables with sensible defaults.
@@ -24,6 +25,7 @@ func Load() (*Config, error) {
 	env := getEnv("APP_ENV", "development")
 	port := getEnv("PORT", "8080")
 	logLevel := getEnv("LOG_LEVEL", "info")
+	frontendURL := getEnv("FRONTEND_URL", "http://localhost:3000,http://localhost:3010")
 
 	dbHost := getEnv("DB_HOST", "localhost")
 	dbPort := getEnv("DB_PORT", "5432")
@@ -56,6 +58,7 @@ func Load() (*Config, error) {
 		DBMinConns:     int32(minConns),
 		DBConnLifetime: 30 * time.Minute,
 		ServerTimeout:  15 * time.Second,
+		FrontendURL:    frontendURL,
 	}
 
 	return cfg, nil

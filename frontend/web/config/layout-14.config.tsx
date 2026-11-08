@@ -50,6 +50,11 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
     title: 'Race Intelligence',
     children: [
       {
+        title: 'Lap & Telemetry (Phase 6)',
+        path: '/telemetry',
+        icon: Activity,
+      },
+      {
         title: 'Live Timing / Replay',
         path: '/replay',
         icon: Flag,

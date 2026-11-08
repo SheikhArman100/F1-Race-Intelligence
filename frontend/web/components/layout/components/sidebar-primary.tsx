@@ -1,129 +1,110 @@
-import { useEffect, useState } from 'react';
-import { toAbsoluteUrl } from '@/lib/helpers';
+'use client';
+
+import { useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { useLayoutStore } from '@/stores/layoutStore';
+import { useLayoutStore, PrimaryNavSection } from '@/stores/layoutStore';
 import {
-  BarChart3,
-  Bell,
-  CheckSquare,
-  FolderCode,
-  Mails,
-  NotepadText,
-  ScrollText,
-  Settings,
-  ShieldUser,
-  UserCircle,
-  Users,
-  User,
-  Clock,
-  Shield,
-  Building2,
-  LogOut,
-  Download,
-  ExternalLink,
+  Compass,
   Zap,
-  Target,
+  Clock,
+  BookOpen,
 } from 'lucide-react';
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  AvatarIndicator,
-  AvatarStatus,
-} from '@/components/ui/avatar';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Badge } from '@/components/ui/badge';
 import { usePathname } from 'next/navigation';
-import Link from 'next/link';
 
-const menuItems = [
+interface NavRailItem {
+  id: PrimaryNavSection;
+  icon: typeof Compass;
+  tooltip: string;
+  paths: string[];
+}
+
+const railItems: NavRailItem[] = [
   {
-    icon: UserCircle,
-    tooltip: 'Profile',
-    path: '#',
-    rootPath: '#',
+    id: 'historical',
+    icon: Compass,
+    tooltip: 'Historical Explorer',
+    paths: ['/', '/seasons', '/circuits', '/drivers', '/constructors'],
   },
   {
-    icon: BarChart3,
-    tooltip: 'Dashboard',
-    path: '/',
-    rootPath: '/'
+    id: 'intelligence',
+    icon: Zap,
+    tooltip: 'Race Intelligence',
+    paths: ['/telemetry', '/replay', '/standings'],
   },
   {
-    icon: Settings,
-    tooltip: 'Account',
-    path: '#',
-    rootPath: '#',
+    id: 'eras',
+    icon: Clock,
+    tooltip: 'Eras & Archive',
+    paths: ['/eras'],
+  },
+  {
+    id: 'resources',
+    icon: BookOpen,
+    tooltip: 'Documentation & Sources',
+    paths: ['/docs'],
   },
 ];
 
 export function SidebarPrimary() {
   const pathname = usePathname();
-  const [selectedMenuItem, setSelectedMenuItem] = useState(menuItems[1]);
+  const selectedPrimaryItem = useLayoutStore((state) => state.selectedPrimaryItem);
   const setSelectedPrimaryItem = useLayoutStore((state) => state.setSelectedPrimaryItem);
 
+  // Sync active primary rail icon based on the current URL
   useEffect(() => {
-    menuItems.forEach((item) => {
-      if (
-        item.rootPath === pathname ||
-        (item.rootPath && pathname.includes(item.rootPath))
-      ) {
-        setSelectedMenuItem(item);
-        setSelectedPrimaryItem(item.tooltip);
-      }
-    });
+    if (pathname.startsWith('/telemetry') || pathname.startsWith('/replay') || pathname.startsWith('/standings')) {
+      setSelectedPrimaryItem('intelligence');
+    } else if (pathname.includes('era=')) {
+      setSelectedPrimaryItem('eras');
+    } else if (pathname.startsWith('/docs')) {
+      setSelectedPrimaryItem('resources');
+    } else if (pathname === '/' || pathname.startsWith('/seasons') || pathname.startsWith('/circuits') || pathname.startsWith('/drivers') || pathname.startsWith('/constructors')) {
+      setSelectedPrimaryItem('historical');
+    }
   }, [pathname, setSelectedPrimaryItem]);
 
   return (
-    <div className="flex flex-col items-center justify-center shrink-0 px-2.5 py-2.5 gap-5 lg:w-(--sidebar-collapsed-width) border-e border-input bg-muted">
-      {/* Navigation */}
-      <ScrollArea className="grow w-full h-[calc(100vh-13rem)] lg:h-[calc(100vh-5.5rem)]">
-        <div className="grow gap-1 shrink-0 flex items-center flex-col">
-          {menuItems.map((item, index) => (
-            <Tooltip key={index}>
-              <TooltipTrigger asChild>
-                <Button
-                  asChild
-                  variant="ghost"
-                  mode="icon"
-                  {...(item === selectedMenuItem
-                    ? { 'data-state': 'open' }
-                    : {})}
-                  className={cn(
-                    'shrink-0 rounded-md size-9',
-                    'data-[state=open]:bg-primary data-[state=open]:text-primary-foreground',
-                    'hover:text-foreground',
-                  )}
-                >
-                  <Link href={item.path}>
-                    <item.icon className="size-4.5!" />
-                  </Link>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="right">{item.tooltip}</TooltipContent>
-            </Tooltip>
-          ))}
+    <div className="flex flex-col items-center justify-between shrink-0 px-2 py-4 w-[60px] border-e border-border bg-muted/40">
+      {/* Navigation Rail Icons */}
+      <ScrollArea className="grow w-full">
+        <div className="flex flex-col items-center gap-2">
+          {railItems.map((item) => {
+            const isActive = selectedPrimaryItem === item.id;
+            const Icon = item.icon;
+
+            return (
+              <Tooltip key={item.id}>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    mode="icon"
+                    onClick={() => setSelectedPrimaryItem(item.id)}
+                    className={cn(
+                      'size-10 rounded-xl transition-all duration-200',
+                      isActive
+                        ? 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                    )}
+                    aria-label={item.tooltip}
+                  >
+                    <Icon className="size-5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="right" className="text-xs font-medium">
+                  {item.tooltip}
+                </TooltipContent>
+              </Tooltip>
+            );
+          })}
         </div>
       </ScrollArea>
-
-      {/* Footer */}
-      
     </div>
   );
 }

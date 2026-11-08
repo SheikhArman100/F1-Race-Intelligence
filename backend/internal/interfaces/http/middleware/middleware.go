@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"log/slog"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -19,6 +20,36 @@ func RequestID() gin.HandlerFunc {
 		}
 		c.Header(HeaderRequestID, reqID)
 		c.Set(HeaderRequestID, reqID)
+		c.Next()
+	}
+}
+
+// CORS enables cross-origin resource sharing restricted to allowed frontend origins.
+func CORS(allowedOriginsStr string) gin.HandlerFunc {
+	origins := strings.Split(allowedOriginsStr, ",")
+	allowedMap := make(map[string]bool)
+	for _, o := range origins {
+		trimmed := strings.TrimSpace(o)
+		if trimmed != "" {
+			allowedMap[trimmed] = true
+		}
+	}
+
+	return func(c *gin.Context) {
+		origin := c.Request.Header.Get("Origin")
+		if origin != "" && (allowedMap[origin] || allowedOriginsStr == "*") {
+			c.Writer.Header().Set("Access-Control-Allow-Origin", origin)
+			c.Writer.Header().Set("Access-Control-Allow-Credentials", "true")
+			c.Writer.Header().Set("Access-Control-Allow-Headers", "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With, X-Request-ID")
+			c.Writer.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS, GET, PUT, DELETE, PATCH")
+			c.Writer.Header().Set("Vary", "Origin")
+		}
+
+		if c.Request.Method == "OPTIONS" {
+			c.AbortWithStatus(204)
+			return
+		}
+
 		c.Next()
 	}
 }
@@ -73,4 +104,3 @@ func Recovery() gin.HandlerFunc {
 		c.Next()
 	}
 }
-

@@ -1,11 +1,13 @@
 import { create } from 'zustand';
 
+export type PrimaryNavSection = 'historical' | 'intelligence' | 'eras' | 'resources';
+
 interface LayoutState {
-  selectedPrimaryItem: string;
-  setSelectedPrimaryItem: (item: string) => void;
+  selectedPrimaryItem: PrimaryNavSection;
+  setSelectedPrimaryItem: (item: PrimaryNavSection) => void;
 }
 
 export const useLayoutStore = create<LayoutState>((set) => ({
-  selectedPrimaryItem: 'Dashboard', // Default to Dashboard
+  selectedPrimaryItem: 'historical',
   setSelectedPrimaryItem: (item) => set({ selectedPrimaryItem: item }),
 }));
