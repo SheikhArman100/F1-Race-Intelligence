@@ -1,5 +1,5 @@
 import api from '@/lib/axios';
-import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout, Lap, TelemetryPoint, TelemetryComparison } from '@/types/f1';
+import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout, Lap, TelemetryPoint, TelemetryComparison, StrategyOverview } from '@/types/f1';
 
 export const f1Api = {
   getSeasons: async (limit = 50, offset = 0) => {
@@ -59,6 +59,11 @@ export const f1Api = {
 
   compareLapTelemetry: async (sessionKey: number, lapNumber: number, driver1: number, driver2: number) => {
     const res = await api.get<{ data: TelemetryComparison }>(`/sessions/${sessionKey}/laps/${lapNumber}/compare?driver1=${driver1}&driver2=${driver2}`);
+    return res.data.data;
+  },
+
+  getSessionStrategy: async (sessionKey: number) => {
+    const res = await api.get<{ data: StrategyOverview }>(`/sessions/${sessionKey}/strategy`);
     return res.data.data;
   },
 };

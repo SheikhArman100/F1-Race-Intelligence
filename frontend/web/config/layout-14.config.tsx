@@ -55,6 +55,11 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
         icon: Activity,
       },
       {
+        title: 'Tyre & Pit Strategy (Phase 7)',
+        path: '/strategy',
+        icon: Cpu,
+      },
+      {
         title: 'Live Timing / Replay',
         path: '/replay',
         icon: Flag,

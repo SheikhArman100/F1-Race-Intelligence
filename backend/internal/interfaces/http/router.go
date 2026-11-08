@@ -9,6 +9,7 @@ import (
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/middleware"
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/response"
 	"github.com/f1-race-intelligence/backend/internal/modules/historical"
+	"github.com/f1-race-intelligence/backend/internal/modules/strategy"
 	"github.com/f1-race-intelligence/backend/internal/modules/telemetry"
 	"github.com/f1-race-intelligence/backend/internal/platform/config"
 	"github.com/f1-race-intelligence/backend/internal/platform/database"
@@ -54,6 +55,9 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 
 			telemetryMod := telemetry.NewModule(db)
 			telemetryMod.RegisterRoutes(v1)
+
+			strategyMod := strategy.NewModule(db)
+			strategyMod.RegisterRoutes(v1)
 		}
 	}
 

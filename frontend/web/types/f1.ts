@@ -140,6 +140,42 @@ export interface TelemetryComparison {
   delta_speed_avg: number;
 }
 
+export interface PitStop {
+  id?: number;
+  session_key: number;
+  race_id: string;
+  driver_number: number;
+  lap_number: number;
+  stop_number: number;
+  pit_lane_duration_seconds?: number;
+  stop_duration_seconds?: number;
+  recorded_at?: string;
+  provenance: string;
+}
+
+export interface DriverStint {
+  id?: number;
+  session_key: number;
+  race_id: string;
+  driver_number: number;
+  stint_number: number;
+  compound: 'SOFT' | 'MEDIUM' | 'HARD' | 'INTERMEDIATE' | 'WET';
+  is_new_set: boolean;
+  start_lap: number;
+  end_lap?: number;
+  total_laps?: number;
+  avg_lap_time_seconds?: number;
+  degradation_slope?: number;
+  provenance: string;
+}
+
+export interface StrategyOverview {
+  session_key: number;
+  race_id: string;
+  stints: DriverStint[];
+  pit_stops: PitStop[];
+}
+
 export interface PaginationMeta {
   total: number;
   limit: number;
