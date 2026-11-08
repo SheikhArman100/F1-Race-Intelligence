@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/f1-race-intelligence/backend/internal/platform/cache"
 	"github.com/f1-race-intelligence/backend/internal/platform/kafka"
 )
 
@@ -14,8 +15,8 @@ type Module struct {
 }
 
 // NewModule initializes the replay engine and handler.
-func NewModule(db *pgxpool.Pool, kp *kafka.Producer) *Module {
-	engine := NewReplayEngine(db, kp)
+func NewModule(db *pgxpool.Pool, kp *kafka.Producer, rc *cache.RedisClient) *Module {
+	engine := NewReplayEngine(db, kp, rc)
 	handler := NewHandler(engine)
 	return &Module{
 		Engine:  engine,

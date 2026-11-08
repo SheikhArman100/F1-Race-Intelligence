@@ -224,6 +224,49 @@ export interface ReplaySnapshot {
   provenance: string;
 }
 
+export interface LiveSessionProjection {
+  session_key: number;
+  elapsed_seconds: number;
+  race_timestamp: string;
+  state: string;
+  speed: number;
+  flag: string;
+  tracked_cars: number;
+  updated_at: string;
+  is_stale: boolean;
+}
+
+export interface LiveDriverProjection {
+  session_key: number;
+  driver_number: number;
+  driver_code: string;
+  position: number;
+  lap_number: number;
+  gap_to_leader_seconds: number;
+  interval_seconds: number;
+  speed_kmh: number;
+  compound: string;
+  flag: string;
+  last_event_type: string;
+  updated_at: string;
+  is_stale: boolean;
+}
+
+export interface LiveStateResponse {
+  session: LiveSessionProjection;
+  drivers: LiveDriverProjection[];
+  cached: boolean;
+  is_stale: boolean;
+}
+
+export interface CacheMetrics {
+  status: string;
+  hits: number;
+  misses: number;
+  total_keys: number;
+  memory_bytes: number;
+}
+
 export interface EventEnvelope<T = any> {
   event_id: string;
   event_type: string;

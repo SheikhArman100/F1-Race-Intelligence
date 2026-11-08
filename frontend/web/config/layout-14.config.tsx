@@ -65,6 +65,16 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
         icon: Flag,
       },
       {
+        title: 'Live State & Redis (Phase 10)',
+        path: '/live-state',
+        icon: Cpu,
+      },
+      {
+        title: 'Kafka Streaming (Phase 8)',
+        path: '/streaming',
+        icon: Activity,
+      },
+      {
         title: 'Championship Standings',
         path: '/standings',
         icon: Trophy,

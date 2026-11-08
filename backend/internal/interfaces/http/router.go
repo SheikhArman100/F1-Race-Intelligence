@@ -9,10 +9,12 @@ import (
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/middleware"
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/response"
 	"github.com/f1-race-intelligence/backend/internal/modules/historical"
+	"github.com/f1-race-intelligence/backend/internal/modules/live"
 	"github.com/f1-race-intelligence/backend/internal/modules/replay"
 	"github.com/f1-race-intelligence/backend/internal/modules/strategy"
 	"github.com/f1-race-intelligence/backend/internal/modules/streaming"
 	"github.com/f1-race-intelligence/backend/internal/modules/telemetry"
+	"github.com/f1-race-intelligence/backend/internal/platform/cache"
 	"github.com/f1-race-intelligence/backend/internal/platform/config"
 	"github.com/f1-race-intelligence/backend/internal/platform/database"
 	"github.com/f1-race-intelligence/backend/internal/platform/kafka"
@@ -69,8 +71,17 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 			if cfg.KafkaBrokers != "" {
 				kp = kafka.NewProducer(cfg.KafkaBrokers)
 			}
-			replayMod := replay.NewModule(db.Pool, kp)
+
+			var rc *cache.RedisClient
+			if cfg.RedisAddr != "" {
+				rc = cache.NewRedisClient(cfg.RedisAddr, cfg.RedisPassword, cfg.RedisDB)
+			}
+
+			replayMod := replay.NewModule(db.Pool, kp, rc)
 			replayMod.RegisterRoutes(v1)
+
+			liveMod := live.NewModule(rc)
+			liveMod.RegisterRoutes(v1)
 		}
 	}
 

@@ -10,6 +10,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/f1-race-intelligence/backend/internal/platform/cache"
 	"github.com/f1-race-intelligence/backend/internal/platform/kafka"
 )
 
@@ -72,6 +73,7 @@ type ReplayEngine struct {
 	mu             sync.RWMutex
 	db             *pgxpool.Pool
 	kafkaProducer  *kafka.Producer
+	redisCache     *cache.RedisClient
 	sessionKey     int
 	elapsedSeconds int
 	maxSeconds     int
@@ -80,11 +82,12 @@ type ReplayEngine struct {
 	stopCh         chan struct{}
 }
 
-// NewReplayEngine initializes the engine.
-func NewReplayEngine(db *pgxpool.Pool, kp *kafka.Producer) *ReplayEngine {
+// NewReplayEngine initializes the engine with optional Kafka producer and Redis cache.
+func NewReplayEngine(db *pgxpool.Pool, kp *kafka.Producer, rc *cache.RedisClient) *ReplayEngine {
 	return &ReplayEngine{
 		db:             db,
 		kafkaProducer:  kp,
+		redisCache:     rc,
 		sessionKey:     9159, // Monza 2024
 		elapsedSeconds: 0,
 		maxSeconds:     5100, // Duration of Monza race
@@ -247,11 +250,40 @@ func (e *ReplayEngine) Seek(ctx context.Context, targetSeconds int) (*ReplaySnap
 		return nil, err
 	}
 
-	// Publish seek tick to Kafka f1.replay.events
-	if e.kafkaProducer != nil {
-		env, envErr := kafka.NewEnvelope("replay.seek", e.sessionKey, "CLOCK", "RECORDED", snap)
-		if envErr == nil {
-			_ = e.kafkaProducer.Publish(ctx, kafka.TopicReplayEvents, env)
+	// Publish seek tick to Kafka f1.replay.events & update Redis fast cache
+	if snap != nil {
+		if e.kafkaProducer != nil {
+			env, envErr := kafka.NewEnvelope("replay.seek", e.sessionKey, "CLOCK", "RECORDED", snap)
+			if envErr == nil {
+				_ = e.kafkaProducer.Publish(ctx, kafka.TopicReplayEvents, env)
+			}
+		}
+
+		if e.redisCache != nil {
+			_ = e.redisCache.SetSessionProjection(ctx, &cache.SessionProjection{
+				SessionKey:     snap.SessionKey,
+				ElapsedSeconds: snap.ElapsedSeconds,
+				RaceTimestamp:  snap.Timestamp,
+				State:          string(snap.State),
+				Speed:          snap.Speed,
+				Flag:           snap.Flag,
+				TrackedCars:    len(snap.Drivers),
+			})
+			for _, d := range snap.Drivers {
+				_ = e.redisCache.SetDriverProjection(ctx, &cache.DriverProjection{
+					SessionKey:         d.SessionKey,
+					DriverNumber:       d.DriverNumber,
+					DriverCode:         d.DriverCode,
+					Position:           d.Position,
+					LapNumber:          d.LapNumber,
+					GapToLeaderSeconds: d.GapToLeaderSeconds,
+					IntervalSeconds:    d.IntervalSeconds,
+					SpeedKMH:           d.SpeedKMH,
+					Compound:           d.Compound,
+					Flag:               d.Flag,
+					LastEventType:      d.EventType,
+				})
+			}
 		}
 	}
 
@@ -315,13 +347,42 @@ func (e *ReplayEngine) runClock(stopCh <-chan struct{}) {
 			curElapsed := e.elapsedSeconds
 			e.mu.Unlock()
 
-			// Broadcast tick to Kafka
+			// Broadcast tick to Kafka & update Redis fast cache projection
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 			snap, err := e.GetSnapshot(ctx, e.sessionKey, curElapsed)
-			if err == nil && e.kafkaProducer != nil {
-				env, envErr := kafka.NewEnvelope("replay.tick", e.sessionKey, "CLOCK", "RECORDED", snap)
-				if envErr == nil {
-					_ = e.kafkaProducer.Publish(ctx, kafka.TopicReplayEvents, env)
+			if err == nil {
+				if e.kafkaProducer != nil {
+					env, envErr := kafka.NewEnvelope("replay.tick", e.sessionKey, "CLOCK", "RECORDED", snap)
+					if envErr == nil {
+						_ = e.kafkaProducer.Publish(ctx, kafka.TopicReplayEvents, env)
+					}
+				}
+
+				if e.redisCache != nil {
+					_ = e.redisCache.SetSessionProjection(ctx, &cache.SessionProjection{
+						SessionKey:     snap.SessionKey,
+						ElapsedSeconds: snap.ElapsedSeconds,
+						RaceTimestamp:  snap.Timestamp,
+						State:          string(snap.State),
+						Speed:          snap.Speed,
+						Flag:           snap.Flag,
+						TrackedCars:    len(snap.Drivers),
+					})
+					for _, d := range snap.Drivers {
+						_ = e.redisCache.SetDriverProjection(ctx, &cache.DriverProjection{
+							SessionKey:         d.SessionKey,
+							DriverNumber:       d.DriverNumber,
+							DriverCode:         d.DriverCode,
+							Position:           d.Position,
+							LapNumber:          d.LapNumber,
+							GapToLeaderSeconds: d.GapToLeaderSeconds,
+							IntervalSeconds:    d.IntervalSeconds,
+							SpeedKMH:           d.SpeedKMH,
+							Compound:           d.Compound,
+							Flag:               d.Flag,
+							LastEventType:      d.EventType,
+						})
+					}
 				}
 			}
 			cancel()

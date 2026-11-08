@@ -19,6 +19,9 @@ type Config struct {
 	ServerTimeout  time.Duration
 	FrontendURL    string
 	KafkaBrokers   string
+	RedisAddr      string
+	RedisPassword  string
+	RedisDB        int
 }
 
 // Load loads and validates configuration from environment variables with sensible defaults.
@@ -28,6 +31,9 @@ func Load() (*Config, error) {
 	logLevel := getEnv("LOG_LEVEL", "info")
 	frontendURL := getEnv("FRONTEND_URL", "http://localhost:3000,http://localhost:3010")
 	kafkaBrokers := getEnv("KAFKA_BROKERS", "localhost:9092")
+	redisAddr := getEnv("REDIS_ADDR", "localhost:6379")
+	redisPassword := getEnv("REDIS_PASSWORD", "")
+	redisDB, _ := strconv.Atoi(getEnv("REDIS_DB", "0"))
 
 	dbHost := getEnv("DB_HOST", "localhost")
 	dbPort := getEnv("DB_PORT", "5432")
@@ -62,6 +68,9 @@ func Load() (*Config, error) {
 		ServerTimeout:  15 * time.Second,
 		FrontendURL:    frontendURL,
 		KafkaBrokers:   kafkaBrokers,
+		RedisAddr:      redisAddr,
+		RedisPassword:  redisPassword,
+		RedisDB:        redisDB,
 	}
 
 	return cfg, nil

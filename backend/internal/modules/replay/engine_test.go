@@ -9,7 +9,7 @@ import (
 )
 
 func TestReplayEngineControls(t *testing.T) {
-	engine := NewReplayEngine(nil, nil)
+	engine := NewReplayEngine(nil, nil, nil)
 
 	assert.Equal(t, StateStopped, engine.state)
 	assert.Equal(t, 1.0, engine.playbackSpeed)

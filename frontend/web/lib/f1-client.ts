@@ -1,5 +1,5 @@
 import api from '@/lib/axios';
-import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout, Lap, TelemetryPoint, TelemetryComparison, StrategyOverview, StreamingTopic, EventEnvelope, ReplaySession, ReplaySnapshot } from '@/types/f1';
+import { ApiResponse, Season, Circuit, Driver, Constructor, Race, RaceResult, CircuitLayout, Lap, TelemetryPoint, TelemetryComparison, StrategyOverview, StreamingTopic, EventEnvelope, ReplaySession, ReplaySnapshot, LiveStateResponse, CacheMetrics } from '@/types/f1';
 
 export const f1Api = {
   getSeasons: async (limit = 50, offset = 0) => {
@@ -109,6 +109,21 @@ export const f1Api = {
 
   setReplaySpeed: async (multiplier: number) => {
     const res = await api.post<{ data: ReplaySnapshot }>(`/replay/speed?multiplier=${multiplier}`, {});
+    return res.data.data;
+  },
+
+  getLiveState: async (sessionKey: number) => {
+    const res = await api.get<{ data: LiveStateResponse }>(`/live/sessions/${sessionKey}/state`);
+    return res.data.data;
+  },
+
+  getCacheMetrics: async () => {
+    const res = await api.get<{ data: CacheMetrics }>(`/live/metrics`);
+    return res.data.data;
+  },
+
+  invalidateLiveCache: async (sessionKey: number) => {
+    const res = await api.post<{ data: { session_key: number; invalidated: boolean } }>(`/live/sessions/${sessionKey}/invalidate`, {});
     return res.data.data;
   },
 };
