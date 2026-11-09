@@ -8,6 +8,7 @@ import (
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/handler"
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/middleware"
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/response"
+	"github.com/f1-race-intelligence/backend/internal/modules/analytics"
 	"github.com/f1-race-intelligence/backend/internal/modules/historical"
 	"github.com/f1-race-intelligence/backend/internal/modules/live"
 	"github.com/f1-race-intelligence/backend/internal/modules/replay"
@@ -87,6 +88,9 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 
 			liveMod := live.NewModule(rc)
 			liveMod.RegisterRoutes(v1)
+
+			analyticsMod := analytics.NewModule()
+			analyticsMod.RegisterRoutes(v1)
 
 			// WebSocket Route for live replay & telemetry streaming
 			v1.GET("/ws/live", func(c *gin.Context) {

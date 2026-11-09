@@ -149,5 +149,10 @@ export const f1Api = {
     });
     return res.data.data;
   },
+
+  getSeasonStandings: async (year: number) => {
+    const res = await api.get<{ data: any }>(`/analytics/seasons/${year}/standings`);
+    return res.data.data;
+  },
 };
 

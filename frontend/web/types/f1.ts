@@ -400,3 +400,53 @@ export interface SimulationComparison {
   delta_seconds: number;
 }
 
+export interface DriverStandingItem {
+  position: number;
+  driver_id: string;
+  driver_code: string;
+  given_name: string;
+  family_name: string;
+  constructor_id: string;
+  constructor_name: string;
+  points: number;
+  wins: number;
+  podiums: number;
+  data_provenance: string;
+}
+
+export interface ConstructorStandingItem {
+  position: number;
+  constructor_id: string;
+  name: string;
+  nationality: string;
+  points: number;
+  wins: number;
+  data_provenance: string;
+}
+
+export interface TitleClinchScenario {
+  leader_driver_code: string;
+  leader_points: number;
+  challenger_code: string;
+  challenger_points: number;
+  current_gap: number;
+  remaining_races: number;
+  remaining_sprints: number;
+  max_points_available: number;
+  is_clenched: boolean;
+  earliest_clinch_round?: number;
+  clinch_condition: string;
+  assumptions: string[];
+  data_provenance: string;
+}
+
+export interface SeasonChampionshipResponse {
+  season_year: number;
+  applicable_points_rule: string;
+  completed_races: number;
+  total_calendar_races: number;
+  driver_standings: DriverStandingItem[];
+  constructor_standings: ConstructorStandingItem[];
+  title_clinch_scenario?: TitleClinchScenario;
+}
+

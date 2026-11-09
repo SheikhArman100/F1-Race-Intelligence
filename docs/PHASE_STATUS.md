@@ -58,7 +58,7 @@ This document tracks progress, status, and milestone completion across all phase
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
 | **Phase 13** | Advanced race strategy simulator | **ACCEPTED** | Go `simulator.go`, `simulator_models.go`, `simulator_test.go`, `/api/v1/sessions/:sessionKey/strategy/simulate` & `/compare` endpoints, and `/simulator` Next.js interactive what-if comparison dashboard | Deterministic lap-by-lap tyre degradation physics (Soft/Medium/Hard non-linear models); pit-loss accounting; safety-car delta modeling; explicit `SIMULATED / ESTIMATED` provenance; zero modifications to historical DB tables. |
-| **Phase 14** | Championship analytics & predictions | `NOT STARTED` | Historical points rules, clinching permutations, probabilistic projections | Tested against verified historical standings. |
+| **Phase 14** | Championship analytics & predictions | **ACCEPTED** | Go `points_rules.go`, `service.go`, `handler.go`, `/api/v1/analytics/seasons/:year/standings` & `/points-rules` endpoints, and `/standings` championship progression & title clinch dashboard | Historical era points systems (1950–2024); drivers & constructors standings; mathematical clinch permutations & earliest clinch round calculation; explicit `ESTIMATED / PROJECTED` provenance. Completes Milestone R5. |
 
 ---
 
