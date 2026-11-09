@@ -51,12 +51,12 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
     title: 'Race Intelligence',
     children: [
       {
-        title: 'Lap & Telemetry (Phase 6)',
+        title: 'Lap & Telemetry (P6)',
         path: '/telemetry',
         icon: Activity,
       },
       {
-        title: 'Tyre & Pit Strategy (Phase 7)',
+        title: 'Tyre & Strategy (P7)',
         path: '/strategy',
         icon: Cpu,
       },
@@ -66,22 +66,27 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
         icon: Flag,
       },
       {
-        title: 'Live Timing Tower (Phase 11)',
+        title: 'Live Timing Tower (P11)',
         path: '/live',
         icon: Radio,
       },
       {
-        title: 'Live State & Redis (Phase 10)',
+        title: 'Live Provider Feed (P12)',
+        path: '/live-provider',
+        icon: Radio,
+      },
+      {
+        title: 'Live State & Redis (P10)',
         path: '/live-state',
         icon: Cpu,
       },
       {
-        title: 'Kafka Streaming (Phase 8)',
+        title: 'Kafka Streaming (P8)',
         path: '/streaming',
         icon: Activity,
       },
       {
-        title: 'Championship Standings',
+        title: 'Standings',
         path: '/standings',
         icon: Trophy,
       },

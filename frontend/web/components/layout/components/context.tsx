@@ -9,8 +9,8 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 const HEADER_HEIGHT = "60px";
-const SIDEBAR_WIDTH = "300px";
-const SIDEBAR_COLLAPSED_WIDTH = "60px";
+const SIDEBAR_WIDTH = "340px";
+const SIDEBAR_COLLAPSED_WIDTH = "64px";
 const TOOLBAR_HEIGHT = "54px";
 
 // Define the shape of the layout state

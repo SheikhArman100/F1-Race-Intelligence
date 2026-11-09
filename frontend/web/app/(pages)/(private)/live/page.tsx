@@ -40,7 +40,7 @@ const DEFAULT_DRIVERS: WSTickDriver[] = [
 ];
 
 export default function LiveDashboardPage() {
-  const [sessionKey, setSessionKey] = useState<number>(DEFAULT_SESSION_KEY);
+  const [sessionKey] = useState<number>(DEFAULT_SESSION_KEY);
   const [connectionStatus, setConnectionStatus] = useState<'CONNECTED' | 'CONNECTING' | 'DISCONNECTED'>('CONNECTING');
   const [wsMessagesReceived, setWsMessagesReceived] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
@@ -198,35 +198,35 @@ export default function LiveDashboardPage() {
   const getCompoundBadge = (compound: string) => {
     switch (compound?.toUpperCase()) {
       case 'SOFT':
-        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-red-600/20 text-red-400 border border-red-500/30">SOFT</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/60 dark:text-red-400 dark:border-red-800">SOFT</span>;
       case 'HARD':
-        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-200/20 text-slate-300 border border-slate-400/30">HARD</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-zinc-100 text-zinc-800 border border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700">HARD</span>;
       case 'INTERMEDIATE':
-        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-600/20 text-emerald-400 border border-emerald-500/30">INTER</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800">INTER</span>;
       case 'WET':
-        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-blue-600/20 text-blue-400 border border-blue-500/30">WET</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-400 dark:border-blue-800">WET</span>;
       default:
-        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">MEDIUM</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-800">MEDIUM</span>;
     }
   };
 
   const activeDriverObj = drivers.find((d) => d.driver_code === selectedDriver) || drivers[0];
 
   return (
-    <div className="flex flex-col gap-6 p-6 max-w-[1600px] mx-auto min-h-screen text-slate-100">
+    <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-border">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-              <Radio className="w-6 h-6 text-red-500 animate-pulse" />
+            <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+              <Radio className="w-6 h-6 text-red-600 animate-pulse" />
               Live Race Dashboard & Timing Tower
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800">
               Phase 11: WebSocket
             </span>
           </div>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Real-time telemetry stream via bi-directional WebSocket hub with auto-reconnect and timing tower projection.
           </p>
         </div>
@@ -237,16 +237,16 @@ export default function LiveDashboardPage() {
           <div
             className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold ${
               connectionStatus === 'CONNECTED'
-                ? 'bg-emerald-950/40 text-emerald-400 border-emerald-600/40'
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
                 : connectionStatus === 'CONNECTING'
-                ? 'bg-amber-950/40 text-amber-400 border-amber-600/40 animate-pulse'
-                : 'bg-red-950/40 text-red-400 border-red-600/40'
+                ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800 animate-pulse'
+                : 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 border-red-200 dark:border-red-800'
             }`}
           >
             {connectionStatus === 'CONNECTED' ? (
-              <Wifi className="w-3.5 h-3.5 text-emerald-400" />
+              <Wifi className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <WifiOff className="w-3.5 h-3.5 text-amber-400" />
+              <WifiOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             )}
             <span>WS: {connectionStatus}</span>
             <span className="text-[10px] opacity-75">({wsMessagesReceived} pkts)</span>
@@ -254,21 +254,21 @@ export default function LiveDashboardPage() {
 
           {/* Stale Warning Indicator */}
           {isStale && (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-950/40 text-amber-300 text-xs font-semibold">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-semibold">
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               <span>STALE STREAM (&gt;10s)</span>
             </div>
           )}
 
           {/* Flag Status */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-semibold">
-            <Flag className={`w-3.5 h-3.5 ${flagStatus === 'GREEN' ? 'text-emerald-400' : 'text-amber-400'}`} />
-            <span>FLAG:</span>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-card text-card-foreground text-xs font-semibold shadow-xs">
+            <Flag className={`w-3.5 h-3.5 ${flagStatus === 'GREEN' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`} />
+            <span className="text-muted-foreground">FLAG:</span>
             <span
               className={
                 flagStatus === 'GREEN'
-                  ? 'text-emerald-400 font-bold'
-                  : 'text-amber-400 font-bold'
+                  ? 'text-emerald-700 dark:text-emerald-400 font-bold'
+                  : 'text-amber-700 dark:text-amber-400 font-bold'
               }
             >
               {flagStatus}
@@ -276,21 +276,21 @@ export default function LiveDashboardPage() {
           </div>
 
           {/* Provenance */}
-          <div className="px-3 py-1.5 rounded-lg border border-cyan-800/40 bg-cyan-950/30 text-cyan-300 text-xs font-mono">
+          <div className="px-3 py-1.5 rounded-lg border border-cyan-200 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/30 text-cyan-800 dark:text-cyan-300 text-xs font-mono">
             Provenance: RECORDED / DERIVED
           </div>
         </div>
       </div>
 
       {/* Control Deck & Timeline */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 p-4 rounded-xl border border-slate-800 bg-slate-900/80 backdrop-blur shadow-lg">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 p-5 rounded-xl border border-border bg-card text-card-foreground shadow-xs">
         <div className="flex items-center gap-3">
           <button
             onClick={handlePlayPause}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition shadow ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition cursor-pointer shadow-xs ${
               isPlaying
-                ? 'bg-amber-600 hover:bg-amber-500 text-white'
-                : 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                ? 'bg-amber-500 hover:bg-amber-600 text-white'
+                : 'bg-emerald-600 hover:bg-emerald-700 text-white'
             }`}
           >
             {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
@@ -298,7 +298,7 @@ export default function LiveDashboardPage() {
           </button>
           <button
             onClick={handleReset}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-sm font-medium transition"
+            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary hover:bg-secondary/80 border border-border text-secondary-foreground text-sm font-medium transition cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
             Reset
@@ -307,17 +307,17 @@ export default function LiveDashboardPage() {
 
         {/* Speed selectors */}
         <div className="flex items-center gap-1.5 justify-center">
-          <span className="text-xs text-slate-400 mr-1 flex items-center gap-1">
-            <Zap className="w-3.5 h-3.5 text-amber-400" /> Rate:
+          <span className="text-xs text-muted-foreground mr-1 flex items-center gap-1">
+            <Zap className="w-3.5 h-3.5 text-amber-500" /> Rate:
           </span>
           {[0.5, 1, 2, 5, 10].map((spd) => (
             <button
               key={spd}
               onClick={() => handleSpeedChange(spd)}
-              className={`px-2.5 py-1 rounded text-xs font-bold transition ${
+              className={`px-2.5 py-1 rounded text-xs font-bold transition cursor-pointer ${
                 speedMultiplier === spd
-                  ? 'bg-red-600 text-white shadow-sm'
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
+                  ? 'bg-red-600 text-white shadow-xs'
+                  : 'bg-muted hover:bg-muted/80 text-muted-foreground border border-border'
               }`}
             >
               {spd}x
@@ -326,19 +326,19 @@ export default function LiveDashboardPage() {
         </div>
 
         {/* Race clock & lap */}
-        <div className="flex items-center justify-center gap-6 col-span-1 lg:col-span-2">
+        <div className="flex items-center justify-center gap-8 col-span-1 lg:col-span-2">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-slate-400" />
-            <div className="text-xs text-slate-400">RACE ELAPSED:</div>
-            <div className="text-base font-mono font-bold text-white tracking-wider">
+            <Clock className="w-4 h-4 text-muted-foreground" />
+            <div className="text-xs text-muted-foreground uppercase font-bold">Race Elapsed:</div>
+            <div className="text-base font-mono font-bold text-foreground tracking-wider">
               {formatElapsed(raceElapsed)}
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-slate-400" />
-            <div className="text-xs text-slate-400">LAP:</div>
-            <div className="text-base font-mono font-bold text-amber-400">
-              {lapNumber} <span className="text-xs text-slate-500 font-normal">/ 53</span>
+            <Layers className="w-4 h-4 text-muted-foreground" />
+            <div className="text-xs text-muted-foreground uppercase font-bold">Lap:</div>
+            <div className="text-base font-mono font-bold text-amber-600 dark:text-amber-400">
+              {lapNumber} <span className="text-xs text-muted-foreground font-normal">/ 53</span>
             </div>
           </div>
         </div>
@@ -347,22 +347,22 @@ export default function LiveDashboardPage() {
       {/* Main Grid: Timing Tower & Telemetry Card */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Left 2 Cols: Timing Tower Table */}
-        <div className="xl:col-span-2 rounded-xl border border-slate-800 bg-slate-900/90 shadow-xl overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
+        <div className="xl:col-span-2 rounded-xl border border-border bg-card text-card-foreground shadow-xs overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-border flex items-center justify-between bg-muted/30">
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-red-500" />
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+              <Activity className="w-4 h-4 text-red-600" />
+              <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                 Official Timing Tower
               </h2>
             </div>
-            <div className="text-xs text-slate-400 font-mono">
+            <div className="text-xs text-muted-foreground font-mono">
               Session #{sessionKey} · Autodromo Nazionale Monza
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 uppercase text-[11px] font-semibold tracking-wider">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[11px] font-semibold tracking-wider font-mono">
                 <tr>
                   <th className="py-3 px-3 text-center">Pos</th>
                   <th className="py-3 px-3">Driver</th>
@@ -376,16 +376,16 @@ export default function LiveDashboardPage() {
                   <th className="py-3 px-3 text-center">Pit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 font-mono">
-                {drivers.map((d, index) => {
+              <tbody className="divide-y divide-border font-mono">
+                {drivers.map((d) => {
                   const isLeader = d.position === 1;
                   const isSelected = d.driver_code === selectedDriver;
                   return (
                     <tr
                       key={d.driver_number}
                       onClick={() => setSelectedDriver(d.driver_code)}
-                      className={`cursor-pointer transition hover:bg-slate-800/50 ${
-                        isSelected ? 'bg-red-950/20 border-l-4 border-l-red-500' : ''
+                      className={`cursor-pointer transition hover:bg-muted/40 ${
+                        isSelected ? 'bg-red-50/70 dark:bg-red-950/20 border-l-4 border-l-red-600' : ''
                       }`}
                     >
                       {/* Position */}
@@ -393,10 +393,10 @@ export default function LiveDashboardPage() {
                         <span
                           className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs ${
                             isLeader
-                              ? 'bg-amber-500 text-slate-950 font-black'
+                              ? 'bg-amber-400 text-amber-950 font-black'
                               : d.position <= 3
-                              ? 'bg-slate-800 text-amber-300 border border-amber-500/30'
-                              : 'text-slate-300'
+                              ? 'bg-muted text-foreground border border-amber-300 dark:border-amber-700'
+                              : 'text-foreground'
                           }`}
                         >
                           {d.position}
@@ -406,19 +406,19 @@ export default function LiveDashboardPage() {
                       {/* Driver */}
                       <td className="py-2.5 px-3 font-sans">
                         <div className="flex items-center gap-2">
-                          <span className="text-red-400 font-mono font-bold text-xs">
+                          <span className="text-red-600 font-mono font-bold text-xs">
                             #{d.driver_number}
                           </span>
-                          <span className="font-bold text-white tracking-wide">
+                          <span className="font-bold text-foreground tracking-wide">
                             {d.driver_code}
                           </span>
                         </div>
                       </td>
 
                       {/* Interval */}
-                      <td className="py-2.5 px-3 text-right font-medium text-slate-300">
+                      <td className="py-2.5 px-3 text-right font-medium text-muted-foreground">
                         {isLeader ? (
-                          <span className="text-slate-500">--</span>
+                          <span className="text-muted-foreground/60">--</span>
                         ) : (
                           `+${d.interval.toFixed(3)}s`
                         )}
@@ -427,31 +427,31 @@ export default function LiveDashboardPage() {
                       {/* Gap To Leader */}
                       <td className="py-2.5 px-3 text-right font-semibold">
                         {isLeader ? (
-                          <span className="text-emerald-400 font-bold">LEADER</span>
+                          <span className="text-emerald-600 dark:text-emerald-400 font-bold">LEADER</span>
                         ) : (
-                          <span className="text-slate-300">+{d.gap_to_leader.toFixed(3)}s</span>
+                          <span className="text-foreground">+{d.gap_to_leader.toFixed(3)}s</span>
                         )}
                       </td>
 
                       {/* Sector 1 */}
-                      <td className="py-2.5 px-3 text-center text-slate-300">
+                      <td className="py-2.5 px-3 text-center text-muted-foreground">
                         {d.s1_seconds ? `${d.s1_seconds.toFixed(3)}` : '27.912'}
                       </td>
 
                       {/* Sector 2 */}
-                      <td className="py-2.5 px-3 text-center text-slate-300">
+                      <td className="py-2.5 px-3 text-center text-muted-foreground">
                         {d.s2_seconds ? `${d.s2_seconds.toFixed(3)}` : '28.140'}
                       </td>
 
                       {/* Sector 3 */}
-                      <td className="py-2.5 px-3 text-center text-slate-300">
+                      <td className="py-2.5 px-3 text-center text-muted-foreground">
                         {d.s3_seconds ? `${d.s3_seconds.toFixed(3)}` : '26.602'}
                       </td>
 
                       {/* Speed Trap */}
-                      <td className="py-2.5 px-3 text-right text-slate-200">
+                      <td className="py-2.5 px-3 text-right text-foreground">
                         <span className="font-bold">{d.speed}</span>{' '}
-                        <span className="text-[10px] text-slate-500">km/h</span>
+                        <span className="text-[10px] text-muted-foreground">km/h</span>
                       </td>
 
                       {/* Tyre */}
@@ -462,11 +462,11 @@ export default function LiveDashboardPage() {
                       {/* Pit status */}
                       <td className="py-2.5 px-3 text-center">
                         {d.in_pit ? (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700 animate-pulse">
                             PIT
                           </span>
                         ) : (
-                          <span className="text-slate-600 text-xs">TRACK</span>
+                          <span className="text-muted-foreground text-xs">TRACK</span>
                         )}
                       </td>
                     </tr>
@@ -480,59 +480,59 @@ export default function LiveDashboardPage() {
         {/* Right Col: Driver Live Telemetry HUD & Track Map */}
         <div className="flex flex-col gap-4">
           {/* Active Car Telemetry HUD */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-5 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="rounded-xl border border-border bg-card text-card-foreground p-5 shadow-xs">
+            <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
               <div className="flex items-center gap-2">
-                <Gauge className="w-5 h-5 text-red-500" />
-                <h3 className="font-bold text-white text-sm uppercase">Car Telemetry HUD</h3>
+                <Gauge className="w-5 h-5 text-red-600" />
+                <h3 className="font-bold text-foreground text-sm uppercase">Car Telemetry HUD</h3>
               </div>
-              <span className="text-xs font-mono font-bold text-red-400">
+              <span className="text-xs font-mono font-bold text-red-600">
                 #{activeDriverObj.driver_number} {activeDriverObj.driver_code}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800/80">
-                <div className="text-[11px] text-slate-400 font-sans">Current Speed</div>
-                <div className="text-2xl font-black font-mono text-white mt-1">
+              <div className="p-3.5 rounded-lg bg-muted/40 border border-border">
+                <div className="text-[11px] text-muted-foreground font-sans">Current Speed</div>
+                <div className="text-2xl font-black font-mono text-foreground mt-1">
                   {activeDriverObj.speed}{' '}
-                  <span className="text-xs font-normal text-slate-400">km/h</span>
+                  <span className="text-xs font-normal text-muted-foreground">km/h</span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800/80">
-                <div className="text-[11px] text-slate-400 font-sans">Running Position</div>
-                <div className="text-2xl font-black font-mono text-amber-400 mt-1">
+              <div className="p-3.5 rounded-lg bg-muted/40 border border-border">
+                <div className="text-[11px] text-muted-foreground font-sans">Running Position</div>
+                <div className="text-2xl font-black font-mono text-amber-600 dark:text-amber-400 mt-1">
                   P{activeDriverObj.position}
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800/80">
-                <div className="text-[11px] text-slate-400 font-sans">Delta to Leader</div>
-                <div className="text-lg font-mono font-bold text-slate-200 mt-1">
+              <div className="p-3.5 rounded-lg bg-muted/40 border border-border">
+                <div className="text-[11px] text-muted-foreground font-sans">Delta to Leader</div>
+                <div className="text-lg font-mono font-bold text-foreground mt-1">
                   {activeDriverObj.position === 1 ? 'LEADER' : `+${activeDriverObj.gap_to_leader.toFixed(3)}s`}
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800/80">
-                <div className="text-[11px] text-slate-400 font-sans">Fitted Tyre</div>
+              <div className="p-3.5 rounded-lg bg-muted/40 border border-border">
+                <div className="text-[11px] text-muted-foreground font-sans">Fitted Tyre</div>
                 <div className="mt-2">{getCompoundBadge(activeDriverObj.compound)}</div>
               </div>
             </div>
 
             {/* Micro Sectors Delta Bar */}
-            <div className="mt-4 pt-3 border-t border-slate-800">
-              <div className="text-[11px] text-slate-400 mb-2 font-medium">Sector Delta Distribution</div>
+            <div className="mt-4 pt-3 border-t border-border">
+              <div className="text-[11px] text-muted-foreground mb-2 font-medium">Sector Delta Distribution</div>
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                <div className="p-2 rounded bg-emerald-950/30 border border-emerald-500/30 text-emerald-400">
+                <div className="p-2 rounded bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400">
                   <span className="text-[10px] block opacity-75">S1</span>
                   <span className="font-mono font-bold">27.912</span>
                 </div>
-                <div className="p-2 rounded bg-amber-950/30 border border-amber-500/30 text-amber-300">
+                <div className="p-2 rounded bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300">
                   <span className="text-[10px] block opacity-75">S2</span>
                   <span className="font-mono font-bold">28.140</span>
                 </div>
-                <div className="p-2 rounded bg-purple-950/30 border border-purple-500/30 text-purple-300">
+                <div className="p-2 rounded bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300">
                   <span className="text-[10px] block opacity-75">S3 (PB)</span>
                   <span className="font-mono font-bold">26.602</span>
                 </div>
@@ -541,49 +541,50 @@ export default function LiveDashboardPage() {
           </div>
 
           {/* Circuit Radar Mini-Map */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-5 shadow-xl flex-1 flex flex-col">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-              <span className="font-bold text-white text-sm uppercase">Track Sector Map</span>
-              <span className="text-xs text-slate-400 font-mono">Speed Trap: Rettifilo</span>
+          <div className="rounded-xl border border-border bg-card text-card-foreground p-5 shadow-xs flex-1 flex flex-col">
+            <div className="flex items-center justify-between border-b border-border pb-3 mb-3">
+              <span className="font-bold text-foreground text-sm uppercase">Track Sector Map</span>
+              <span className="text-xs text-muted-foreground font-mono">Speed Trap: Rettifilo</span>
             </div>
 
-            <div className="relative flex-1 min-h-[220px] rounded-lg bg-slate-950/80 border border-slate-800 flex items-center justify-center p-4">
+            <div className="relative flex-1 min-h-[220px] rounded-lg bg-muted/30 border border-border flex items-center justify-center p-4">
               <svg viewBox="0 0 500 300" className="w-full h-full max-h-[200px]">
                 {/* Circuit Track Path */}
                 <path
                   d="M 100 240 L 400 240 Q 450 240 450 200 L 450 140 Q 450 100 400 100 L 250 100 Q 230 100 210 80 L 190 60 Q 170 50 150 70 L 120 100 Q 100 120 100 160 Z"
                   fill="none"
-                  stroke="#334155"
+                  stroke="#cbd5e1"
                   strokeWidth="10"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  className="dark:stroke-slate-700"
                 />
                 <path
                   d="M 100 240 L 400 240 Q 450 240 450 200 L 450 140 Q 450 100 400 100 L 250 100 Q 230 100 210 80 L 190 60 Q 170 50 150 70 L 120 100 Q 100 120 100 160 Z"
                   fill="none"
-                  stroke="#ef4444"
+                  stroke="#dc2626"
                   strokeWidth="2"
                   strokeDasharray="8 6"
                 />
                 {/* Simulated Driver Markers */}
-                <circle cx="280" cy="240" r="6" fill="#eab308" className="animate-ping" />
-                <circle cx="280" cy="240" r="5" fill="#eab308" />
-                <text x="280" y="225" fill="#eab308" fontSize="10" fontWeight="bold" textAnchor="middle">
+                <circle cx="280" cy="240" r="6" fill="#d97706" className="animate-ping" />
+                <circle cx="280" cy="240" r="5" fill="#d97706" />
+                <text x="280" y="225" fill="#d97706" fontSize="10" fontWeight="bold" textAnchor="middle">
                   #81 PIA
                 </text>
 
-                <circle cx="230" cy="240" r="5" fill="#ef4444" />
-                <text x="230" y="260" fill="#ef4444" fontSize="9" textAnchor="middle">
+                <circle cx="230" cy="240" r="5" fill="#dc2626" />
+                <text x="230" y="260" fill="#dc2626" fontSize="9" textAnchor="middle">
                   #16 LEC
                 </text>
 
-                <circle cx="430" cy="180" r="5" fill="#f97316" />
-                <text x="400" y="180" fill="#f97316" fontSize="9" textAnchor="end">
+                <circle cx="430" cy="180" r="5" fill="#ea580c" />
+                <text x="400" y="180" fill="#ea580c" fontSize="9" textAnchor="end">
                   #4 NOR
                 </text>
 
-                <circle cx="160" cy="70" r="5" fill="#3b82f6" />
-                <text x="160" y="55" fill="#3b82f6" fontSize="9" textAnchor="middle">
+                <circle cx="160" cy="70" r="5" fill="#2563eb" />
+                <text x="160" y="55" fill="#2563eb" fontSize="9" textAnchor="middle">
                   #1 VER
                 </text>
               </svg>
@@ -594,4 +595,3 @@ export default function LiveDashboardPage() {
     </div>
   );
 }
-

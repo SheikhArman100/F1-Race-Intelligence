@@ -329,3 +329,25 @@ export interface WSTickSnapshot {
   drivers: WSTickDriver[];
 }
 
+export interface ProviderStatus {
+  provider_name: string;
+  is_healthy: boolean;
+  latency_ms: number;
+  last_checked_at: string;
+  terms: string;
+  rate_limit_tier: string;
+  error_message?: string;
+}
+
+export interface LiveRaceControlMessage {
+  meeting_key: number;
+  session_key: number;
+  date: string;
+  driver_number?: number | null;
+  lap_number: number;
+  category: string;
+  flag?: string | null;
+  scope?: string | null;
+  message: string;
+}
+

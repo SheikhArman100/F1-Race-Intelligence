@@ -22,7 +22,9 @@ func NewModule(rc *cache.RedisClient) *Module {
 func (m *Module) RegisterRoutes(r *gin.RouterGroup) {
 	live := r.Group("/live")
 	{
+		live.GET("/provider/status", m.Handler.GetProviderStatus)
 		live.GET("/sessions/:sessionKey/state", m.Handler.GetSessionLiveState)
+		live.GET("/sessions/:sessionKey/race-control", m.Handler.GetLiveRaceControlEvents)
 		live.POST("/sessions/:sessionKey/invalidate", m.Handler.InvalidateSession)
 		live.GET("/metrics", m.Handler.GetCacheMetrics)
 	}

@@ -126,5 +126,15 @@ export const f1Api = {
     const res = await api.post<{ data: { session_key: number; invalidated: boolean } }>(`/live/sessions/${sessionKey}/invalidate`, {});
     return res.data.data;
   },
+
+  getLiveProviderStatus: async () => {
+    const res = await api.get<{ data: any }>(`/live/provider/status`);
+    return res.data.data;
+  },
+
+  getLiveRaceControl: async (sessionKey: number) => {
+    const res = await api.get<{ data: any }>(`/live/sessions/${sessionKey}/race-control`);
+    return res.data.data;
+  },
 };
 

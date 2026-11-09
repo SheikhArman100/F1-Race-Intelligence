@@ -19,8 +19,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <LayoutProvider
       style={{
-        '--sidebar-width': '300px',
-        '--sidebar-collapsed-width': '60px',
+        '--sidebar-width': '340px',
+        '--sidebar-collapsed-width': '64px',
         '--sidebar-header-height': '54px',
         '--header-height': '60px',
         '--header-height-mobile': '60px',

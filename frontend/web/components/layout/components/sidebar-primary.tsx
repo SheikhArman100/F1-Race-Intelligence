@@ -59,19 +59,34 @@ export function SidebarPrimary() {
 
   // Sync active primary rail icon based on the current URL
   useEffect(() => {
-    if (pathname.startsWith('/telemetry') || pathname.startsWith('/replay') || pathname.startsWith('/standings')) {
+    if (
+      pathname.startsWith('/telemetry') ||
+      pathname.startsWith('/strategy') ||
+      pathname.startsWith('/replay') ||
+      pathname.startsWith('/live') ||
+      pathname.startsWith('/live-provider') ||
+      pathname.startsWith('/live-state') ||
+      pathname.startsWith('/streaming') ||
+      pathname.startsWith('/standings')
+    ) {
       setSelectedPrimaryItem('intelligence');
     } else if (pathname.includes('era=')) {
       setSelectedPrimaryItem('eras');
     } else if (pathname.startsWith('/docs')) {
       setSelectedPrimaryItem('resources');
-    } else if (pathname === '/' || pathname.startsWith('/seasons') || pathname.startsWith('/circuits') || pathname.startsWith('/drivers') || pathname.startsWith('/constructors')) {
+    } else if (
+      pathname === '/' ||
+      pathname.startsWith('/seasons') ||
+      pathname.startsWith('/circuits') ||
+      pathname.startsWith('/drivers') ||
+      pathname.startsWith('/constructors')
+    ) {
       setSelectedPrimaryItem('historical');
     }
   }, [pathname, setSelectedPrimaryItem]);
 
   return (
-    <div className="flex flex-col items-center justify-between shrink-0 px-2 py-4 w-[60px] border-e border-border bg-muted/40">
+    <div className="flex flex-col items-center justify-between shrink-0 px-2 py-4 w-[64px] border-e border-border bg-muted/40">
       {/* Navigation Rail Icons */}
       <ScrollArea className="grow w-full">
         <div className="flex flex-col items-center gap-2">
