@@ -14,6 +14,7 @@ import {
   BarChart2,
   Cpu,
   Radio,
+  Sliders,
 } from "lucide-react";
 
 export const MENU_SIDEBAR_MAIN: MenuConfig = [
@@ -59,6 +60,11 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
         title: 'Tyre & Strategy (P7)',
         path: '/strategy',
         icon: Cpu,
+      },
+      {
+        title: 'Strategy Simulator (P13)',
+        path: '/simulator',
+        icon: Sliders,
       },
       {
         title: 'Live Timing / Replay',

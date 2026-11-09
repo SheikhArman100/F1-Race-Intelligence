@@ -40,7 +40,7 @@ This document tracks progress, status, and milestone completion across all phase
 |---|---|---|---|---|
 | **Phase 8** | Kafka event infrastructure | **ACCEPTED** | Apache Kafka in KRaft mode in `backend/docker-compose.yml`, Go `kafka` package (envelope, producer, deduplicating consumer), `streaming` module (`/streaming/topics`, `/streaming/test-event`), and `/streaming` UI dashboard | Verified KRaft broker, provisioned all 7 standard streaming topics (3 partitions each), validated idempotent envelope publishing and clean Next.js build. |
 | **Phase 9** | Historical race replay engine | **ACCEPTED** | Migration `000006_create_replay_events_schema.up.sql`, Go `replay` module (`engine.go`, `handler.go`, `module.go`), REST control APIs (`/sessions`, `/state`, `/play`, `/pause`, `/seek`, `/reset`, `/speed`), unit test suite, and `/replay` UI dashboard page | Deterministic time-travel replay clock; reconstructed state slices for Monza 2024 at exact timestamps; broadcast replay tick envelopes to Kafka `f1.replay.events`; verified live API, tests, and clean frontend build. |
-| **Phase 10** | Redis & live race state | **READY FOR REVIEW** | Redis 7 container in `backend/docker-compose.yml`, Go `cache` platform (`redis.go`, `redis_test.go`), Go `live` module (`/live/sessions/:sessionKey/state`, `/live/metrics`, `/live/sessions/:sessionKey/invalidate`), replay-to-redis live projector, and `/live-state` UI dashboard | In-memory projections for sessions and drivers, TTL & staleness detection (>15s), graceful degradation on Redis disconnection, deterministic population from replay, completes Milestone R3. |
+| **Phase 10** | Redis & live race state | **ACCEPTED** | Redis 7 container in `backend/docker-compose.yml`, Go `cache` platform (`redis.go`, `redis_test.go`), Go `live` module (`/live/sessions/:sessionKey/state`, `/live/metrics`, `/live/sessions/:sessionKey/invalidate`), replay-to-redis live projector, and `/live-state` UI dashboard | In-memory projections for sessions and drivers, TTL & staleness detection (>15s), graceful degradation on Redis disconnection, deterministic population from replay, completes Milestone R3. |
 
 ---
 
@@ -48,8 +48,8 @@ This document tracks progress, status, and milestone completion across all phase
 
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
-| **Phase 11** | WebSocket & live race dashboard | `NOT STARTED` | WS contracts, real-time timing tower, client reconnection & backpressure | Replay streaming to browser works without paid APIs. |
-| **Phase 12** | Optional live provider integration | `NOT STARTED` | Free live provider adapter (OpenF1 community limits), fallback to replay | Defers cleanly if no free live access is available. |
+| **Phase 11** | WebSocket & live race dashboard | **ACCEPTED** | Go `ws` platform package (`contract.go`, `hub.go`, `hub_test.go`), `/api/v1/ws/live` streaming endpoint, bidirectional replay control via WS, and Live Timing Tower UI at `/live` with radar track map & telemetry HUD | Sub-second real-time streaming direct to browser, ping/pong heartbeats, backpressure channel buffering, client auto-reconnection, and stale-data detector (>10s). |
+| **Phase 12** | Optional live provider integration | **ACCEPTED** | Isolated OpenF1 provider adapter (`openf1_adapter.go`, `openf1_adapter_test.go`), latency & health check endpoint (`/api/v1/live/provider/status`), live race control endpoint (`/api/v1/live/sessions/:sessionKey/race-control`), and `/live-provider` feed dashboard | Free public community live stream with zero paid API keys or credit card requirements; tags data with `LIVE_EXTERNAL` provenance; strict 8s timeout with fallback preserving internal replay. Completes Milestone R4. |
 
 ---
 
@@ -57,7 +57,7 @@ This document tracks progress, status, and milestone completion across all phase
 
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
-| **Phase 13** | Advanced race strategy simulator | `NOT STARTED` | Hypothetical strategy simulator, undercut/overcut modeling, uncertainty margins | Explicitly labelled `SIMULATED` / `ESTIMATED`. |
+| **Phase 13** | Advanced race strategy simulator | **ACCEPTED** | Go `simulator.go`, `simulator_models.go`, `simulator_test.go`, `/api/v1/sessions/:sessionKey/strategy/simulate` & `/compare` endpoints, and `/simulator` Next.js interactive what-if comparison dashboard | Deterministic lap-by-lap tyre degradation physics (Soft/Medium/Hard non-linear models); pit-loss accounting; safety-car delta modeling; explicit `SIMULATED / ESTIMATED` provenance; zero modifications to historical DB tables. |
 | **Phase 14** | Championship analytics & predictions | `NOT STARTED` | Historical points rules, clinching permutations, probabilistic projections | Tested against verified historical standings. |
 
 ---

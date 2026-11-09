@@ -351,3 +351,52 @@ export interface LiveRaceControlMessage {
   message: string;
 }
 
+export interface StintPlan {
+  compound: string;
+  laps: number;
+}
+
+export interface SimulationRequest {
+  session_key: number;
+  driver_number: number;
+  total_race_laps: number;
+  baseline_lap_seconds: number;
+  pit_lane_loss_seconds: number;
+  safety_car_lap?: number;
+  safety_car_duration?: number;
+  stints: StintPlan[];
+}
+
+export interface SimLapResult {
+  lap_number: number;
+  stint_number: number;
+  compound: string;
+  tyre_age: number;
+  lap_time_seconds: number;
+  total_elapsed_seconds: number;
+  is_pit_lap: boolean;
+  pit_loss_seconds?: number;
+  is_safety_car: boolean;
+}
+
+export interface SimulationSummary {
+  strategy_name: string;
+  total_race_time_seconds: number;
+  total_pit_stops: number;
+  total_pit_loss_seconds: number;
+  avg_lap_time_seconds: number;
+  delta_to_baseline_seconds: number;
+  assumptions: string[];
+  data_provenance: string;
+  laps: SimLapResult[];
+}
+
+export interface SimulationComparison {
+  session_key: number;
+  driver_number: number;
+  baseline: SimulationSummary;
+  hypothetical: SimulationSummary;
+  verdict: string;
+  delta_seconds: number;
+}
+

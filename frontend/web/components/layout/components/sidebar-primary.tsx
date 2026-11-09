@@ -62,6 +62,7 @@ export function SidebarPrimary() {
     if (
       pathname.startsWith('/telemetry') ||
       pathname.startsWith('/strategy') ||
+      pathname.startsWith('/simulator') ||
       pathname.startsWith('/replay') ||
       pathname.startsWith('/live') ||
       pathname.startsWith('/live-provider') ||

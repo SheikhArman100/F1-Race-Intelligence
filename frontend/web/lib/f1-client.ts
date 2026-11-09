@@ -136,5 +136,18 @@ export const f1Api = {
     const res = await api.get<{ data: any }>(`/live/sessions/${sessionKey}/race-control`);
     return res.data.data;
   },
+
+  simulateStrategy: async (sessionKey: number, req: any) => {
+    const res = await api.post<{ data: any }>(`/sessions/${sessionKey}/strategy/simulate`, req);
+    return res.data.data;
+  },
+
+  compareStrategy: async (sessionKey: number, baseline: any, hypothetical: any) => {
+    const res = await api.post<{ data: any }>(`/sessions/${sessionKey}/strategy/compare`, {
+      baseline,
+      hypothetical,
+    });
+    return res.data.data;
+  },
 };
 
