@@ -92,6 +92,11 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
         icon: Activity,
       },
       {
+        title: 'Observability (P15)',
+        path: '/observability',
+        icon: Activity,
+      },
+      {
         title: 'Standings',
         path: '/standings',
         icon: Trophy,

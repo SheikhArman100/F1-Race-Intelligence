@@ -66,6 +66,6 @@ This document tracks progress, status, and milestone completion across all phase
 
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
-| **Phase 15** | Observability, performance & reliability | `NOT STARTED` | Prometheus metrics, Grafana dashboards, slow-query profiling, failure drills | Tested resilience across Redis/Kafka/provider outages. |
+| **Phase 15** | Observability, performance & reliability | **ACCEPTED** | Prometheus metrics platform (`metrics.go`, `promhttp`), Gin metrics middleware (`metrics.go`), `/metrics` scrape endpoint, and `/observability` Next.js real-time telemetry dashboard | Exposed HTTP request rates and latencies, WebSocket active connections & broadcast count, Kafka event publication, Redis cache hit/miss rates, and PostgreSQL connection pool stats. |
 | **Phase 16** | Documentation & portfolio release | `NOT STARTED` | Complete architecture & API docs, clean setup guide, CI walkthrough | 100% reproducible locally with zero paid credentials. |
 

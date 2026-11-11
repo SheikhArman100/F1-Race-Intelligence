@@ -68,6 +68,7 @@ export function SidebarPrimary() {
       pathname.startsWith('/live-provider') ||
       pathname.startsWith('/live-state') ||
       pathname.startsWith('/streaming') ||
+      pathname.startsWith('/observability') ||
       pathname.startsWith('/standings')
     ) {
       setSelectedPrimaryItem('intelligence');

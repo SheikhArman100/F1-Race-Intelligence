@@ -10,6 +10,7 @@ import (
 	"github.com/f1-race-intelligence/backend/internal/interfaces/http/response"
 	"github.com/f1-race-intelligence/backend/internal/modules/analytics"
 	"github.com/f1-race-intelligence/backend/internal/modules/historical"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/f1-race-intelligence/backend/internal/modules/live"
 	"github.com/f1-race-intelligence/backend/internal/modules/replay"
 	"github.com/f1-race-intelligence/backend/internal/modules/strategy"
@@ -36,12 +37,14 @@ func SetupRouter(cfg *config.Config, db *database.Pool) *gin.Engine {
 	router.Use(middleware.CORS(cfg.FrontendURL))
 	router.Use(middleware.RequestID())
 	router.Use(middleware.StructuredLogger())
+	router.Use(middleware.PrometheusMetrics())
 	router.Use(middleware.Recovery())
 
-	// Health Probes
+	// Health Probes & Metrics Exporter
 	healthHandler := handler.NewHealthHandler(db)
 	router.GET("/livez", healthHandler.Live)
 	router.GET("/readyz", healthHandler.Ready)
+	router.GET("/metrics", gin.WrapH(promhttp.Handler()))
 
 	// API v1 Group
 	v1 := router.Group("/api/v1")
