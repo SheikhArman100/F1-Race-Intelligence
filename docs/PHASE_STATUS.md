@@ -67,5 +67,5 @@ This document tracks progress, status, and milestone completion across all phase
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
 | **Phase 15** | Observability, performance & reliability | **ACCEPTED** | Prometheus metrics platform (`metrics.go`, `promhttp`), Gin metrics middleware (`metrics.go`), `/metrics` scrape endpoint, and `/observability` Next.js real-time telemetry dashboard | Exposed HTTP request rates and latencies, WebSocket active connections & broadcast count, Kafka event publication, Redis cache hit/miss rates, and PostgreSQL connection pool stats. |
-| **Phase 16** | Documentation & portfolio release | `NOT STARTED` | Complete architecture & API docs, clean setup guide, CI walkthrough | 100% reproducible locally with zero paid credentials. |
+| **Phase 16** | Documentation & portfolio release | **ACCEPTED** | Complete `README.md` with ASCII architecture & data-flow diagrams, local setup runbook, API catalog, CI workflow (`.github/workflows/ci.yml`), and clean dependency verification | 100% reproducible locally with zero paid credentials; core historical, streaming, simulation, and observability features verified end-to-end. Completes Milestone R6 and master plan. |
 
