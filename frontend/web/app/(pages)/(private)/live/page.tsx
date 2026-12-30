@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { getDriverLivery } from '@/lib/f1-colors';
 import {
   Activity,
   Radio,
@@ -406,7 +407,14 @@ export default function LiveDashboardPage() {
                       {/* Driver */}
                       <td className="py-2.5 px-3 font-sans">
                         <div className="flex items-center gap-2">
-                          <span className="text-red-600 font-mono font-bold text-xs">
+                          <span
+                            className="w-1 h-4 rounded-full shrink-0"
+                            style={{ backgroundColor: getDriverLivery(d.driver_code).hex }}
+                          />
+                          <span
+                            className="font-mono font-bold text-xs"
+                            style={{ color: getDriverLivery(d.driver_code).hex }}
+                          >
                             #{d.driver_number}
                           </span>
                           <span className="font-bold text-foreground tracking-wide">

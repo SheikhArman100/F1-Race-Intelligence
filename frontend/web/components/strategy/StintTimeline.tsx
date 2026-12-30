@@ -3,6 +3,7 @@
 import React from 'react';
 import { DriverStint, PitStop } from '@/types/f1';
 import { Badge } from '@/components/ui/badge';
+import { getDriverLivery } from '@/lib/f1-colors';
 
 interface StintTimelineProps {
   stints: DriverStint[];
@@ -73,16 +74,20 @@ export function StintTimeline({ stints, pitStops, totalRaceLaps = 53 }: StintTim
           const driverStints = stints.filter((s) => s.driver_number === driverNum);
           const driverStops = pitStops.filter((p) => p.driver_number === driverNum);
           const profile = DRIVER_PROFILES[driverNum] || { name: `Driver #${driverNum}`, team: 'F1 Team', teamColor: '#94a3b8' };
+          const livery = getDriverLivery(driverNum);
 
           return (
             <div key={driverNum} className="flex items-center gap-4 py-2 border-b border-border/30 last:border-0">
               {/* Driver info */}
-              <div className="w-28 shrink-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-sm">#{driverNum}</span>
-                  <span className="text-sm font-medium truncate">{profile.name.split(' ').pop()}</span>
+              <div className="w-28 shrink-0 flex items-center gap-2">
+                <span className="w-1 h-7 rounded-full shrink-0" style={{ backgroundColor: livery.hex }} />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-bold text-sm" style={{ color: livery.hex }}>#{driverNum}</span>
+                    <span className="text-sm font-medium truncate">{profile.name.split(' ').pop()}</span>
+                  </div>
+                  <span className="text-[11px] text-muted-foreground truncate block">{profile.team}</span>
                 </div>
-                <span className="text-[11px] text-muted-foreground truncate block">{profile.team}</span>
               </div>
 
               {/* Timeline bar */}

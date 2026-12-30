@@ -14,8 +14,8 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: {
-    template: ' Dashboard',
-    default: '', // a default is required when creating a template
+    template: '%s | F1 Race Intelligence',
+    default: 'F1 Race Intelligence',
   },
 };
 

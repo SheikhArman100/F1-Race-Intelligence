@@ -3,16 +3,16 @@
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { f1Api } from '@/lib/f1-client';
+import { getDriverLivery } from '@/lib/f1-colors';
 import { TelemetryChart } from '@/components/telemetry/TelemetryChart';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Activity, Gauge, Flame, Clock, Compass } from 'lucide-react';
+import { Activity, Flame, Clock } from 'lucide-react';
 
 const DRIVERS = [
-  { number: 55, name: 'Carlos Sainz', team: 'Ferrari', color: '#ef4444' },
-  { number: 1, name: 'Max Verstappen', team: 'Red Bull Racing', color: '#3b82f6' },
-  { number: 16, name: 'Charles Leclerc', team: 'Ferrari', color: '#dc2626' },
-  { number: 4, name: 'Lando Norris', team: 'McLaren', color: '#f97316' },
+  { number: 55, name: 'Carlos Sainz', team: 'Ferrari', color: getDriverLivery(55).hex },
+  { number: 1, name: 'Max Verstappen', team: 'Red Bull Racing', color: getDriverLivery(1).hex },
+  { number: 16, name: 'Charles Leclerc', team: 'Ferrari', color: '#FF5C5C' },
+  { number: 4, name: 'Lando Norris', team: 'McLaren', color: getDriverLivery(4).hex },
 ];
 
 export default function TelemetryPage() {

@@ -15,6 +15,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { f1Api } from '@/lib/f1-client';
+import { getConstructorLivery } from '@/lib/f1-colors';
 import { SeasonChampionshipResponse } from '@/types/f1';
 
 export default function StandingsPage() {
@@ -228,7 +229,16 @@ export default function StandingsPage() {
                       {/* Driver */}
                       <td className="py-3 px-4 font-sans font-bold text-foreground">
                         <div className="flex items-center gap-2">
-                          <span className="text-red-600 font-mono">#{driver.driver_code}</span>
+                          <span
+                            className="w-1 h-4 rounded-full shrink-0"
+                            style={{ backgroundColor: getConstructorLivery(driver.constructor_id).hex }}
+                          />
+                          <span
+                            className="font-mono"
+                            style={{ color: getConstructorLivery(driver.constructor_id).hex }}
+                          >
+                            #{driver.driver_code}
+                          </span>
                           <span>{driver.given_name} {driver.family_name}</span>
                         </div>
                       </td>

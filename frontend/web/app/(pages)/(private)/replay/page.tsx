@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { f1Api } from '@/lib/f1-client';
+import { getDriverLivery } from '@/lib/f1-colors';
 import { ReplaySession, ReplaySnapshot, ReplayDriverState } from '@/types/f1';
 import {
   Play,
@@ -304,7 +305,11 @@ export default function ReplayPage() {
                         </span>
                       </td>
                       <td className="px-6 py-3.5 font-sans font-bold flex items-center gap-2">
-                        <span className="text-red-600">#{d.driver_number}</span>
+                        <span
+                          className="w-1 h-4 rounded-full shrink-0"
+                          style={{ backgroundColor: getDriverLivery(d.driver_code).hex }}
+                        />
+                        <span style={{ color: getDriverLivery(d.driver_code).hex }}>#{d.driver_number}</span>
                         <span className="text-foreground tracking-wide">{d.driver_code}</span>
                       </td>
                       <td className="px-6 py-3.5 text-muted-foreground">L{d.lap_number}</td>

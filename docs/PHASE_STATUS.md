@@ -76,7 +76,7 @@ This document tracks progress, status, and milestone completion across all phase
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
 | **Phase 17** | Quick UI/UX bug fixes & brand cleanup | **READY FOR REVIEW** | Fixed `/standings` points sorting (`analytics/service.go`), replaced `"Thunder AI"` / `@reui` header branding, removed `(P6)`–`(P15)` / `Phase X` tags, fixed `StintTimeline` overflow & `"1 Stop"` pluralization, fixed `/docs/api` breadcrumbs | Verified via `go test ./internal/modules/analytics/...`, `npm run build` (17/17 routes), and live `/standings` HTTP response. |
-| **Phase 18** | Pit-Wall Dark Mode & F1 constructor livery colors | **NOT STARTED** | Header Pit-Wall Dark Mode toggle (`localStorage` persisted), official constructor livery color palette across badges, timing tower, and charts | Tuned for `/live`, `/replay`, and `/telemetry` contrast in both light and dark modes. |
+| **Phase 18** | Pit-Wall Dark Mode & F1 constructor livery colors | **READY FOR REVIEW** | Header Pit-Wall Dark Mode toggle (`next-themes` + `f1-pitwall-theme` in `localStorage`), tuned `.dark` CSS tokens in `globals.css`, and `lib/f1-colors.ts` constructor livery palette applied across `/live`, `/replay`, `/telemetry`, `/strategy`, and `/standings` | Verified via `npm run build` (17/17 routes). |
 
 ---
 

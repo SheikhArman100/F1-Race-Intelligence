@@ -33,19 +33,27 @@ import { useTheme } from "next-themes";
 
 export function HeaderToolbar() {
   const { isMobile } = useLayout();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   
   const handleInputChange = () => {};
+  const isDark = resolvedTheme === 'dark';
   
   const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(isDark ? 'light' : 'dark');
   };
 
   return (
     <nav className="flex items-center gap-2.5">
-      {/* <Button mode="icon" variant="outline"><Coffee /></Button>
-      <Button mode="icon" variant="outline"><MessageSquareCode /></Button> */}
-      <Button mode="icon" variant="outline"><Pin /></Button>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={toggleTheme}
+        title="Toggle Pit-Wall Dark Mode"
+        className="gap-1.5 text-xs font-medium"
+      >
+        {isDark ? <Sun className="size-3.5 text-amber-400" /> : <Moon className="size-3.5" />}
+        <span className="hidden sm:inline">{isDark ? 'Light Mode' : 'Pit-Wall Dark'}</span>
+      </Button>
 
       {/* {!isMobile && (
         <InputWrapper className="w-full lg:w-40">
@@ -110,8 +118,8 @@ export function HeaderToolbar() {
 
           {/* Theme Toggle */}
           <DropdownMenuItem onClick={toggleTheme}>
-            {theme === "light" ? <Moon className="size-4" /> : <Sun className="size-4" />}
-            <span>{theme === "light" ? "Dark mode" : "Light mode"}</span>
+            {isDark ? <Sun className="size-4 text-amber-400" /> : <Moon className="size-4" />}
+            <span>{isDark ? "Light mode" : "Pit-Wall Dark mode"}</span>
           </DropdownMenuItem>
 
           <DropdownMenuSeparator />
