@@ -386,6 +386,60 @@ setup; provenance/limitations are clear; CI results are genuine.
 
 **Milestone R6 --- Portfolio Release: Phases 15--16.**
 
+## Phase 17 --- Quick UI/UX bug fixes and brand cleanup
+
+**Goal:** Resolve visual, sorting, and template-leftover issues found during live frontend verification.
+
+Tasks: - Fix `/standings` driver sorting by points descending (`analytics/service.go`). - Replace template branding (`"Thunder AI Logo"`, `/layout-14`, `@reui`, `" Dashboard"`) with F1 Race Intelligence branding. - Remove internal `(P6)`--`(P15)` and `Phase X` tags from sidebar and page headers. - Fix `StintTimeline` horizontal overflow at 1280px, light-mode `HARD` compound contrast, and `"1 Stop"` pluralization. - Update `/docs/api` breadcrumbs to display `"API Documentation"`.
+
+Acceptance: `/standings` orders all drivers by descending points; zero template leftovers or internal phase tags remain; `/strategy` has no horizontal scrollbar at 1280px; Next.js production build passes.
+
+## Phase 18 --- Pit-Wall Dark Mode and F1 constructor livery colors
+
+**Goal:** Deliver an authentic F1 pit-wall visual theme while preserving light mode clarity.
+
+Tasks: - Add a Pit-Wall Dark Mode toggle in the header persisted in `localStorage`. - Tune dark-mode contrast for `/live`, `/replay`, `/telemetry`, and `/strategy`. - Define an official constructor livery color map (Ferrari, McLaren, Red Bull, Mercedes, Aston Martin, etc.) and apply it consistently to driver badges, timing tower rows, and chart traces.
+
+Acceptance: theme preference persists across navigation; constructor colors render consistently across light and dark modes with accessible contrast.
+
+**Milestone R7 --- UI/UX Polish & Pit-Wall Identity: Phases 17--18.**
+
+## Phase 19 --- Live animated track map and telemetry hover sync
+
+**Goal:** Connect circuit SVG geometry directly to live timing, race replay, and telemetry comparison charts.
+
+Tasks: - Animate active cars moving along the Monza/Silverstone SVG track path on `/live` and `/replay` with team-colored dots, pit-lane indicators, and DRS zone highlights. - Render the circuit SVG alongside the Speed, Throttle, Brake, Gear, RPM, and Delta charts on `/telemetry` with a synchronized vertical hover cursor highlighting the corresponding corner/sector on track.
+
+Acceptance: WebSocket/replay updates animate car markers smoothly; hovering any telemetry sample highlights the matching track position.
+
+## Phase 20 --- Undercut / overcut gap visualizer
+
+**Goal:** Turn Strategy Simulator comparisons into a visual lap-by-lap race delta story.
+
+Tasks: - Add a Lap-by-Lap Race Time & Gap Delta chart below the `/simulator` verdict comparing Baseline vs. Hypothetical strategies. - Highlight the exact undercut/overcut crossover lap, render a shaded Safety Car window band when enabled, and show tyre cliff warning markers when stint age exceeds optimal compound life.
+
+Acceptance: changing compound, stint laps, or Safety Car lap dynamically updates the crossover lap and chart without altering historical DB records.
+
+**Milestone R8 --- Interactive Track & Strategy Visuals: Phases 19--20.**
+
+## Phase 21 --- Circuits search, era filter and mini-SVG silhouettes
+
+**Goal:** Bring `/circuits` discovery up to parity with `/seasons` and surface track geometry upfront.
+
+Tasks: - Add instant search by circuit name, locality, or country on `/circuits`. - Add an Era filter (e.g. 1950s--2020s / Current Calendar). - Render inline mini-SVG track silhouettes on circuit cards where layout geometry exists.
+
+Acceptance: search and era filters narrow the 78 circuits instantaneously; cards link cleanly to `/circuits/[circuitId]`.
+
+## Phase 22 --- Interactive "Try It Out" API playground
+
+**Goal:** Turn `/docs/api` from a static OpenAPI catalog into a live developer sandbox.
+
+Tasks: - Add editable path and query parameter inputs on endpoint cards in `/docs/api`. - Add a **Send Request** runner executing live calls against `http://localhost:8080/api/v1` and displaying formatted JSON, HTTP status badge, and response latency (`ms`).
+
+Acceptance: users can test live endpoints (e.g. `/seasons`, `/seasons/2024/races`, `/circuits/monza/layouts`, `/live/metrics`) directly from `/docs/api`.
+
+**Milestone R9 --- Discovery & API Playground: Phases 21--22.**
+
 # API surface proposal
 
 ``` text
