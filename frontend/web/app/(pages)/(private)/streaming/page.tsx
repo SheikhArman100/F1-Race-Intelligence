@@ -34,9 +34,6 @@ export default function StreamingPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold tracking-tight">Kafka Event Infrastructure</h1>
-            <Badge variant="outline" className="text-xs uppercase bg-primary/10 text-primary border-primary/20">
-              Phase 8 (Milestone R3)
-            </Badge>
           </div>
           <p className="text-sm text-muted-foreground">
             Distributed event streaming backbone powered by Apache Kafka KRaft mode for high-throughput F1 telemetry and race replay events.

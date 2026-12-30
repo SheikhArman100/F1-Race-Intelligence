@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"sort"
 )
 
 // StandingsService handles standings calculation, points accumulation, and clinching scenarios.
@@ -26,10 +27,17 @@ func (s *StandingsService) GetSeasonStandings(ctx context.Context, year int) Sea
 		{Position: 4, DriverID: "piastri", DriverCode: "PIA", GivenName: "Oscar", FamilyName: "Piastri", ConstructorID: "mclaren", ConstructorName: "McLaren", Points: 197, Wins: 1, Podiums: 6, DataProvenance: "RECORDED"},
 		{Position: 5, DriverID: "sainz", DriverCode: "SAI", GivenName: "Carlos", FamilyName: "Sainz", ConstructorID: "ferrari", ConstructorName: "Ferrari", Points: 184, Wins: 1, Podiums: 5, DataProvenance: "RECORDED"},
 		{Position: 6, DriverID: "hamilton", DriverCode: "HAM", GivenName: "Lewis", FamilyName: "Hamilton", ConstructorID: "mercedes", ConstructorName: "Mercedes", Points: 164, Wins: 2, Podiums: 4, DataProvenance: "RECORDED"},
-		{Position: 7, DriverID: "russell", DriverCode: "RUS", GivenName: "George", FamilyName: "Russell", ConstructorID: "mercedes", ConstructorName: "Mercedes", Points: 128, Wins: 1, Podiums: 2, DataProvenance: "RECORDED"},
-		{Position: 8, DriverID: "perez", DriverCode: "PER", GivenName: "Sergio", FamilyName: "Perez", ConstructorID: "red_bull", ConstructorName: "Red Bull Racing", Points: 143, Wins: 0, Podiums: 4, DataProvenance: "RECORDED"},
+		{Position: 7, DriverID: "perez", DriverCode: "PER", GivenName: "Sergio", FamilyName: "Perez", ConstructorID: "red_bull", ConstructorName: "Red Bull Racing", Points: 143, Wins: 0, Podiums: 4, DataProvenance: "RECORDED"},
+		{Position: 8, DriverID: "russell", DriverCode: "RUS", GivenName: "George", FamilyName: "Russell", ConstructorID: "mercedes", ConstructorName: "Mercedes", Points: 128, Wins: 1, Podiums: 2, DataProvenance: "RECORDED"},
 		{Position: 9, DriverID: "alonso", DriverCode: "ALO", GivenName: "Fernando", FamilyName: "Alonso", ConstructorID: "aston_martin", ConstructorName: "Aston Martin", Points: 50, Wins: 0, Podiums: 0, DataProvenance: "RECORDED"},
 		{Position: 10, DriverID: "stroll", DriverCode: "STR", GivenName: "Lance", FamilyName: "Stroll", ConstructorID: "aston_martin", ConstructorName: "Aston Martin", Points: 24, Wins: 0, Podiums: 0, DataProvenance: "RECORDED"},
+	}
+
+	sort.SliceStable(driverStandings, func(i, j int) bool {
+		return driverStandings[i].Points > driverStandings[j].Points
+	})
+	for i := range driverStandings {
+		driverStandings[i].Position = i + 1
 	}
 
 	constructorStandings := []ConstructorStandingItem{

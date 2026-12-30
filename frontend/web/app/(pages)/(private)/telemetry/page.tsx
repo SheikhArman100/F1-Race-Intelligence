@@ -46,9 +46,6 @@ export default function TelemetryPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold tracking-tight">Lap & Telemetry Intelligence</h1>
-            <Badge variant="outline" className="text-xs uppercase bg-primary/10 text-primary border-primary/20">
-              Phase 6
-            </Badge>
           </div>
           <p className="text-sm text-muted-foreground">
             Synchronized high-frequency car telemetry (speed, throttle, brake, RPM, gear, DRS) from OpenF1 sensors.

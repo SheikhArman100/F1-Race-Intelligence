@@ -49,7 +49,7 @@ export default function StandingsPage() {
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
               <Trophy className="w-6 h-6 text-amber-500" />
-              Championship Standings & Predictions (Phase 14)
+              Championship Standings & Predictions
             </h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
               Season {year}

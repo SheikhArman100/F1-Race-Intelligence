@@ -52,17 +52,17 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
     title: 'Race Intelligence',
     children: [
       {
-        title: 'Lap & Telemetry (P6)',
+        title: 'Lap & Telemetry',
         path: '/telemetry',
         icon: Activity,
       },
       {
-        title: 'Tyre & Strategy (P7)',
+        title: 'Tyre & Strategy',
         path: '/strategy',
         icon: Cpu,
       },
       {
-        title: 'Strategy Simulator (P13)',
+        title: 'Strategy Simulator',
         path: '/simulator',
         icon: Sliders,
       },
@@ -72,27 +72,27 @@ export const MENU_SIDEBAR_MAIN: MenuConfig = [
         icon: Flag,
       },
       {
-        title: 'Live Timing Tower (P11)',
+        title: 'Live Timing Tower',
         path: '/live',
         icon: Radio,
       },
       {
-        title: 'Live Provider Feed (P12)',
+        title: 'Live Provider Feed',
         path: '/live-provider',
         icon: Radio,
       },
       {
-        title: 'Live State & Redis (P10)',
+        title: 'Live State & Redis',
         path: '/live-state',
         icon: Cpu,
       },
       {
-        title: 'Kafka Streaming (P8)',
+        title: 'Kafka Streaming',
         path: '/streaming',
         icon: Activity,
       },
       {
-        title: 'Observability (P15)',
+        title: 'Observability',
         path: '/observability',
         icon: Activity,
       },

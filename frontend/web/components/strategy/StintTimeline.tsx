@@ -22,7 +22,7 @@ const DRIVER_PROFILES: Record<number, { name: string; team: string; teamColor: s
 const COMPOUND_COLORS: Record<string, { bg: string; text: string; border: string }> = {
   SOFT: { bg: 'bg-red-500/20 text-red-500', text: 'text-red-500', border: 'border-red-500/40' },
   MEDIUM: { bg: 'bg-yellow-500/20 text-yellow-500', text: 'text-yellow-500', border: 'border-yellow-500/40' },
-  HARD: { bg: 'bg-white/10 text-white', text: 'text-foreground', border: 'border-white/30' },
+  HARD: { bg: 'bg-slate-200/70 text-slate-800 dark:bg-white/10 dark:text-white', text: 'text-slate-800 dark:text-foreground', border: 'border-slate-300 dark:border-white/30' },
   INTERMEDIATE: { bg: 'bg-green-500/20 text-green-500', text: 'text-green-500', border: 'border-green-500/40' },
   WET: { bg: 'bg-blue-500/20 text-blue-500', text: 'text-blue-500', border: 'border-blue-500/40' },
 };
@@ -38,9 +38,6 @@ export function StintTimeline({ stints, pitStops, totalRaceLaps = 53 }: StintTim
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-xl font-bold tracking-tight">Tyre Stint Timeline & Pit Windows</h3>
-            <Badge variant="outline" className="text-xs font-mono uppercase bg-primary/10 text-primary border-primary/20">
-              Phase 7
-            </Badge>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
             Visualizing compound selection, stint lengths, and pit stop windows across the race distance.
@@ -48,10 +45,10 @@ export function StintTimeline({ stints, pitStops, totalRaceLaps = 53 }: StintTim
         </div>
 
         {/* Compound Legend */}
-        <div className="flex items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="text-muted-foreground me-1 font-medium">Compounds:</span>
           {Object.entries(COMPOUND_COLORS).slice(0, 3).map(([name, style]) => (
-            <span key={name} className={`px-2 py-0.5 rounded border ${style.bg} ${style.border} font-semibold`}>
+            <span key={name} className={`px-2 py-0.5 rounded border ${style.bg} ${style.border} font-semibold whitespace-nowrap`}>
               {name[0]} - {name}
             </span>
           ))}
@@ -59,15 +56,15 @@ export function StintTimeline({ stints, pitStops, totalRaceLaps = 53 }: StintTim
       </div>
 
       {/* Axis Laps Indicator */}
-      <div className="space-y-1">
-        <div className="flex justify-between text-xs text-muted-foreground px-32 font-mono">
+      <div className="space-y-1 px-32">
+        <div className="flex justify-between text-xs text-muted-foreground font-mono">
           <span>Lap 1</span>
           <span>Lap {Math.round(totalRaceLaps / 4)}</span>
           <span>Lap {Math.round(totalRaceLaps / 2)}</span>
           <span>Lap {Math.round((totalRaceLaps * 3) / 4)}</span>
           <span>Lap {totalRaceLaps} (Chequered Flag)</span>
         </div>
-        <div className="h-1.5 w-full bg-muted/40 rounded-full mx-32 overflow-hidden" />
+        <div className="h-1.5 w-full bg-muted/40 rounded-full overflow-hidden" />
       </div>
 
       {/* Stint Rows */}
@@ -145,7 +142,10 @@ export function StintTimeline({ stints, pitStops, totalRaceLaps = 53 }: StintTim
               {/* Strategy summary tag */}
               <div className="w-20 shrink-0 text-right">
                 <Badge variant="outline" className="text-[11px] font-mono">
-                  {driverStints.length === 1 ? '1 Stop' : `${driverStints.length - 1} Stops`}
+                  {(() => {
+                    const stops = Math.max(0, driverStints.length - 1);
+                    return `${stops} ${stops === 1 ? 'Stop' : 'Stops'}`;
+                  })()}
                 </Badge>
               </div>
             </div>

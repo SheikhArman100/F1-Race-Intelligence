@@ -223,7 +223,7 @@ export default function LiveDashboardPage() {
               Live Race Dashboard & Timing Tower
             </h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800">
-              Phase 11: WebSocket
+              WebSocket Live
             </span>
           </div>
           <p className="text-sm text-muted-foreground mt-1">

@@ -25,8 +25,8 @@ export function HeaderLogo() {
   // Single team configuration
   const team = {
     icon: Zap,
-    name: " Dashboard",
-    color: "bg-teal-600 text-white"
+    name: "F1 Race Intelligence",
+    color: "bg-red-600 text-white"
   };
 
   // Close sheet when route changes
@@ -40,18 +40,18 @@ export function HeaderLogo() {
       <div className="flex items-center w-full">
         {/* Logo */}
         <div className="flex items-center justify-center shrink-0 border-e border-border w-(--sidebar-collapsed-width) h-(--header-height) bg-muted">
-          <Link href="/layout-14">
+          <Link href="/">
             <Image
               src={toAbsoluteUrl('/media/mini-logo-gray.svg')}
               className="dark:hidden h-[30px]"
-              alt="Thunder AI Logo"
+              alt="F1 Race Intelligence Logo"
               width={100}
               height={30}
             />
             <Image
               src={toAbsoluteUrl('/media/mini-logo-gray-dark.svg')}
               className="hidden dark:block h-[30px]"
-              alt="Thunder AI Logo"
+              alt="F1 Race Intelligence Logo"
               width={100}
               height={30}
             />

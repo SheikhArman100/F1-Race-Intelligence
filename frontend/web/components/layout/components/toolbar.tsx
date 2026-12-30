@@ -1,5 +1,9 @@
 import { Fragment, ReactNode } from 'react';
-import { MENU_SIDEBAR_MAIN } from '@/config/layout-14.config';
+import {
+  MENU_SIDEBAR_MAIN,
+  MENU_SIDEBAR_WORKSPACES,
+  MENU_SIDEBAR_RESOURCES,
+} from '@/config/layout-14.config';
 import { useMenu } from '@/hooks/use-menu';
 import { MenuItem } from '@/config/types';
 import {
@@ -33,16 +37,19 @@ function ToolbarActions({ children }: { children?: ReactNode }) {
 function ToolbarBreadcrumbs() {
   const pathname = usePathname();
   const { getBreadcrumb } = useMenu(pathname);
-  const items: MenuItem[] = getBreadcrumb(MENU_SIDEBAR_MAIN);
+  const items: MenuItem[] = getBreadcrumb([
+    ...MENU_SIDEBAR_MAIN,
+    ...MENU_SIDEBAR_WORKSPACES,
+    ...MENU_SIDEBAR_RESOURCES,
+  ]);
 
   // Fallback breadcrumb for current page
   if (items.length === 0) {
     const getPageTitle = () => {
-      if (pathname === '/campaign') return 'Dashboard';
-      if (pathname === '/') return 'Dashboard';
-      if (pathname === '/ivr') return 'Dashboard';
-      if (pathname === '/whatsapp') return 'Dashboard';
-      return 'Dashboard';
+      if (pathname === '/') return 'Overview';
+      if (pathname.startsWith('/docs/api')) return 'API Documentation';
+      if (pathname.startsWith('/circuits/')) return 'Circuit Layout';
+      return 'F1 Race Intelligence';
     };
 
     return (

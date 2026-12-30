@@ -82,7 +82,7 @@ export default function ObservabilityDashboardPage() {
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
               <Activity className="w-6 h-6 text-emerald-600 animate-pulse" />
-              Observability & Reliability Dashboard (Phase 15)
+              Observability & Reliability Dashboard
             </h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
               Prometheus Metrics

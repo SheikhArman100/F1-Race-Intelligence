@@ -24,9 +24,6 @@ export default function StrategyPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold tracking-tight">Tyre & Pit-Stop Intelligence</h1>
-            <Badge variant="outline" className="text-xs uppercase bg-primary/10 text-primary border-primary/20">
-              Phase 7
-            </Badge>
           </div>
           <p className="text-sm text-muted-foreground">
             Analysis of tyre compound degradation, stint lengths, stationary pit times, and strategic undercut/overcut deltas.

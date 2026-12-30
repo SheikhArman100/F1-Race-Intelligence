@@ -116,7 +116,7 @@ export default function StrategySimulatorPage() {
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
               <Cpu className="w-6 h-6 text-red-600" />
-              Advanced Race Strategy Simulator (Phase 13)
+              Advanced Race Strategy Simulator
             </h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-800">
               Hypothetical Exploration
