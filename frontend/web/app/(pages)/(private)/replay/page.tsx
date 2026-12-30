@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { f1Api } from '@/lib/f1-client';
 import { getDriverLivery } from '@/lib/f1-colors';
+import { AnimatedTrackMap } from '@/components/circuit/AnimatedTrackMap';
 import { ReplaySession, ReplaySnapshot, ReplayDriverState } from '@/types/f1';
 import {
   Play,
@@ -263,6 +264,31 @@ export default function ReplayPage() {
             className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-red-600"
           />
         </div>
+      </div>
+
+      {/* Animated Track Position Map */}
+      <div className="bg-card text-card-foreground border border-border rounded-xl p-5 shadow-sm space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2">
+            <Activity className="w-4 h-4 text-red-600" />
+            Live Replay Track Position (Monza)
+          </h2>
+          <span className="text-xs font-mono text-muted-foreground">
+            t = {formatElapsed(snapshot?.elapsed_seconds ?? 0)}
+          </span>
+        </div>
+        <AnimatedTrackMap
+          layoutId="monza-current"
+          cars={(snapshot?.drivers ?? []).map((d: ReplayDriverState) => ({
+            driverNumber: d.driver_number,
+            driverCode: d.driver_code,
+            position: d.position,
+            progress: (((snapshot?.elapsed_seconds ?? 0) - d.gap_to_leader_seconds) / 82.5) % 1,
+            inPit: d.event_type === 'PIT_STOP',
+            speedKmh: d.speed_kmh,
+            isSelected: d.position === 1,
+          }))}
+        />
       </div>
 
       {/* Driver Standings & State Matrix */}

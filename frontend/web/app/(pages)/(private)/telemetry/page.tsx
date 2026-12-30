@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { f1Api } from '@/lib/f1-client';
 import { getDriverLivery } from '@/lib/f1-colors';
 import { TelemetryChart } from '@/components/telemetry/TelemetryChart';
+import { AnimatedTrackMap } from '@/components/circuit/AnimatedTrackMap';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Activity, Flame, Clock } from 'lucide-react';
 
@@ -20,6 +21,11 @@ export default function TelemetryPage() {
   const [driver1, setDriver1] = useState<number>(55);
   const [driver2, setDriver2] = useState<number>(1);
   const [lapNumber, setLapNumber] = useState<number>(12);
+  const [hoveredSample, setHoveredSample] = useState<{
+    index: number;
+    total: number;
+    speed?: number | null;
+  } | null>(null);
 
   // Fetch comparative telemetry
   const { data: comparison, isLoading, error } = useQuery({
@@ -187,11 +193,40 @@ export default function TelemetryPage() {
           Failed to load telemetry comparison data. Ensure backend is running and database migrations are applied.
         </div>
       ) : comparison ? (
-        <TelemetryChart
-          comparison={comparison}
-          driver1Name={d1Meta?.name}
-          driver2Name={d2Meta?.name}
-        />
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+          <div className="xl:col-span-2">
+            <TelemetryChart
+              comparison={comparison}
+              driver1Name={d1Meta?.name}
+              driver2Name={d2Meta?.name}
+              onHoverSample={setHoveredSample}
+            />
+          </div>
+
+          <div className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-3">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h3 className="font-bold text-sm uppercase tracking-wider">Track Position Sync</h3>
+                <p className="text-xs text-muted-foreground">
+                  Hover any point on the telemetry trace to highlight corner &amp; sector.
+                </p>
+              </div>
+            </div>
+            <AnimatedTrackMap
+              layoutId="monza-current"
+              cursorProgress={
+                hoveredSample
+                  ? hoveredSample.index / Math.max(1, hoveredSample.total - 1)
+                  : null
+              }
+              cursorLabel={
+                hoveredSample?.speed !== null && hoveredSample?.speed !== undefined
+                  ? `${hoveredSample.speed} km/h`
+                  : undefined
+              }
+            />
+          </div>
+        </div>
       ) : null}
     </div>
   );

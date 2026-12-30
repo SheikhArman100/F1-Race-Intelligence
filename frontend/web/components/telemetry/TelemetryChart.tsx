@@ -19,12 +19,14 @@ interface TelemetryChartProps {
   comparison: TelemetryComparison;
   driver1Name?: string;
   driver2Name?: string;
+  onHoverSample?: (sample: { index: number; total: number; speed?: number | null } | null) => void;
 }
 
 export function TelemetryChart({
   comparison,
   driver1Name = 'Driver 1',
   driver2Name = 'Driver 2',
+  onHoverSample,
 }: TelemetryChartProps) {
   const [activeMetric, setActiveMetric] = useState<'speed' | 'throttle' | 'brake' | 'gear' | 'rpm'>('speed');
 
@@ -115,7 +117,22 @@ export function TelemetryChart({
       {/* Main Chart Area */}
       <div className="h-[360px] w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+          <LineChart
+            data={chartData}
+            syncId="telemetry-sync"
+            margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+            onMouseMove={(state: { activeTooltipIndex?: number }) => {
+              const idx = state?.activeTooltipIndex;
+              if (typeof idx === 'number' && idx >= 0 && idx < chartData.length) {
+                onHoverSample?.({
+                  index: idx,
+                  total: chartData.length,
+                  speed: chartData[idx]?.d1_speed,
+                });
+              }
+            }}
+            onMouseLeave={() => onHoverSample?.(null)}
+          >
             <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
             <XAxis dataKey="sampleTime" tick={{ fontSize: 11 }} minTickGap={40} />
             <YAxis
@@ -180,7 +197,22 @@ export function TelemetryChart({
           </div>
           <div className="h-[120px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData} margin={{ top: 5, right: 30, left: 0, bottom: 0 }}>
+              <LineChart
+                data={chartData}
+                syncId="telemetry-sync"
+                margin={{ top: 5, right: 30, left: 0, bottom: 0 }}
+                onMouseMove={(state: { activeTooltipIndex?: number }) => {
+                  const idx = state?.activeTooltipIndex;
+                  if (typeof idx === 'number' && idx >= 0 && idx < chartData.length) {
+                    onHoverSample?.({
+                      index: idx,
+                      total: chartData.length,
+                      speed: chartData[idx]?.d1_speed,
+                    });
+                  }
+                }}
+                onMouseLeave={() => onHoverSample?.(null)}
+              >
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
                 <XAxis dataKey="sampleTime" hide />
                 <YAxis domain={[-30, 30]} tick={{ fontSize: 10 }} />

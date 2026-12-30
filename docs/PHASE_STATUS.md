@@ -84,7 +84,7 @@ This document tracks progress, status, and milestone completion across all phase
 
 | Phase | Description | Status | Deliverables | Notes |
 |---|---|---|---|---|
-| **Phase 19** | Live animated track map & telemetry hover sync | **NOT STARTED** | Animated car dots on Monza/Silverstone SVG track (`/live`, `/replay`), synchronized vertical chart cursor linked to circuit SVG corner/sector highlights (`/telemetry`) | Uses WebSocket position updates and team-colored markers with pit/DRS indicators. |
+| **Phase 19** | Live animated track map & telemetry hover sync | **READY FOR REVIEW** | `AnimatedTrackMap` SVG path-length interpolator (`components/circuit/AnimatedTrackMap.tsx`), live car markers with constructor liveries & pit/DRS indicators on `/live` and `/replay`, and synchronized telemetry hover cursor (`syncId="telemetry-sync"`) highlighting nearest corner/sector on `/telemetry` | Verified via `npm run build` (17/17 routes). |
 | **Phase 20** | Undercut / overcut gap visualizer | **NOT STARTED** | Lap-by-lap race time & gap delta chart in `/simulator` with crossover lap marker, Safety Car window band, and tyre cliff warnings | Dynamically updates when changing compound, stint length, or Safety Car lap. |
 
 ---

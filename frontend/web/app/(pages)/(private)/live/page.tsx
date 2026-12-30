@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { getDriverLivery } from '@/lib/f1-colors';
+import { AnimatedTrackMap } from '@/components/circuit/AnimatedTrackMap';
 import {
   Activity,
   Radio,
@@ -109,7 +110,23 @@ export default function LiveDashboardPage() {
               if (snap.flag) setFlagStatus(snap.flag);
               if (snap.lap_number) setLapNumber(snap.lap_number);
               if (snap.drivers && snap.drivers.length > 0) {
-                setDrivers(snap.drivers);
+                const normalized = snap.drivers.map((raw) => {
+                  const r = raw as WSTickDriver & {
+                    speed_kmh?: number;
+                    gap_to_leader_seconds?: number;
+                    interval_seconds?: number;
+                    lap_number?: number;
+                  };
+                  const rawSpeed = r.speed ?? r.speed_kmh ?? 340;
+                  return {
+                    ...r,
+                    speed: Number.isFinite(rawSpeed) ? rawSpeed : 340,
+                    gap_to_leader: r.gap_to_leader ?? r.gap_to_leader_seconds ?? 0,
+                    interval: r.interval ?? r.interval_seconds ?? 0,
+                    lap: r.lap ?? r.lap_number ?? snap.lap_number ?? 1,
+                  };
+                });
+                setDrivers(normalized);
               }
             }
           } catch (e) {
@@ -162,10 +179,11 @@ export default function LiveDashboardPage() {
       // Small simulated jitter
       setDrivers((prev) =>
         prev.map((d) => {
+          const baseSpeed = Number.isFinite(d.speed) ? d.speed : 340;
           const speedDelta = (Math.random() - 0.5) * 4;
           return {
             ...d,
-            speed: Math.round(Math.min(355, Math.max(330, d.speed + speedDelta))),
+            speed: Math.round(Math.min(355, Math.max(330, baseSpeed + speedDelta))),
           };
         })
       );
@@ -425,10 +443,10 @@ export default function LiveDashboardPage() {
 
                       {/* Interval */}
                       <td className="py-2.5 px-3 text-right font-medium text-muted-foreground">
-                        {isLeader ? (
+                        {isLeader || d.interval == null ? (
                           <span className="text-muted-foreground/60">--</span>
                         ) : (
-                          `+${d.interval.toFixed(3)}s`
+                          `+${Number(d.interval).toFixed(3)}s`
                         )}
                       </td>
 
@@ -437,7 +455,7 @@ export default function LiveDashboardPage() {
                         {isLeader ? (
                           <span className="text-emerald-600 dark:text-emerald-400 font-bold">LEADER</span>
                         ) : (
-                          <span className="text-foreground">+{d.gap_to_leader.toFixed(3)}s</span>
+                          <span className="text-foreground">+{Number(d.gap_to_leader ?? 0).toFixed(3)}s</span>
                         )}
                       </td>
 
@@ -518,7 +536,7 @@ export default function LiveDashboardPage() {
               <div className="p-3.5 rounded-lg bg-muted/40 border border-border">
                 <div className="text-[11px] text-muted-foreground font-sans">Delta to Leader</div>
                 <div className="text-lg font-mono font-bold text-foreground mt-1">
-                  {activeDriverObj.position === 1 ? 'LEADER' : `+${activeDriverObj.gap_to_leader.toFixed(3)}s`}
+                  {activeDriverObj.position === 1 ? 'LEADER' : `+${Number(activeDriverObj.gap_to_leader ?? 0).toFixed(3)}s`}
                 </div>
               </div>
 
@@ -551,52 +569,23 @@ export default function LiveDashboardPage() {
           {/* Circuit Radar Mini-Map */}
           <div className="rounded-xl border border-border bg-card text-card-foreground p-5 shadow-xs flex-1 flex flex-col">
             <div className="flex items-center justify-between border-b border-border pb-3 mb-3">
-              <span className="font-bold text-foreground text-sm uppercase">Track Sector Map</span>
-              <span className="text-xs text-muted-foreground font-mono">Speed Trap: Rettifilo</span>
+              <span className="font-bold text-foreground text-sm uppercase">Live Track Map</span>
+              <span className="text-xs text-muted-foreground font-mono">Monza · {drivers.length} Cars</span>
             </div>
 
-            <div className="relative flex-1 min-h-[220px] rounded-lg bg-muted/30 border border-border flex items-center justify-center p-4">
-              <svg viewBox="0 0 500 300" className="w-full h-full max-h-[200px]">
-                {/* Circuit Track Path */}
-                <path
-                  d="M 100 240 L 400 240 Q 450 240 450 200 L 450 140 Q 450 100 400 100 L 250 100 Q 230 100 210 80 L 190 60 Q 170 50 150 70 L 120 100 Q 100 120 100 160 Z"
-                  fill="none"
-                  stroke="#cbd5e1"
-                  strokeWidth="10"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="dark:stroke-slate-700"
-                />
-                <path
-                  d="M 100 240 L 400 240 Q 450 240 450 200 L 450 140 Q 450 100 400 100 L 250 100 Q 230 100 210 80 L 190 60 Q 170 50 150 70 L 120 100 Q 100 120 100 160 Z"
-                  fill="none"
-                  stroke="#dc2626"
-                  strokeWidth="2"
-                  strokeDasharray="8 6"
-                />
-                {/* Simulated Driver Markers */}
-                <circle cx="280" cy="240" r="6" fill="#d97706" className="animate-ping" />
-                <circle cx="280" cy="240" r="5" fill="#d97706" />
-                <text x="280" y="225" fill="#d97706" fontSize="10" fontWeight="bold" textAnchor="middle">
-                  #81 PIA
-                </text>
-
-                <circle cx="230" cy="240" r="5" fill="#dc2626" />
-                <text x="230" y="260" fill="#dc2626" fontSize="9" textAnchor="middle">
-                  #16 LEC
-                </text>
-
-                <circle cx="430" cy="180" r="5" fill="#ea580c" />
-                <text x="400" y="180" fill="#ea580c" fontSize="9" textAnchor="end">
-                  #4 NOR
-                </text>
-
-                <circle cx="160" cy="70" r="5" fill="#2563eb" />
-                <text x="160" y="55" fill="#2563eb" fontSize="9" textAnchor="middle">
-                  #1 VER
-                </text>
-              </svg>
-            </div>
+            <AnimatedTrackMap
+              layoutId="monza-current"
+              onSelectDriver={setSelectedDriver}
+              cars={drivers.map((d) => ({
+                driverNumber: d.driver_number,
+                driverCode: d.driver_code,
+                position: d.position,
+                progress: ((raceElapsed - (d.gap_to_leader ?? 0)) / 82.5) % 1,
+                inPit: d.in_pit,
+                speedKmh: d.speed,
+                isSelected: d.driver_code === selectedDriver,
+              }))}
+            />
           </div>
         </div>
       </div>
