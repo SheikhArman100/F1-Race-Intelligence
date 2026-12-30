@@ -69,3 +69,31 @@ This document tracks progress, status, and milestone completion across all phase
 | **Phase 15** | Observability, performance & reliability | **ACCEPTED** | Prometheus metrics platform (`metrics.go`, `promhttp`), Gin metrics middleware (`metrics.go`), `/metrics` scrape endpoint, and `/observability` Next.js real-time telemetry dashboard | Exposed HTTP request rates and latencies, WebSocket active connections & broadcast count, Kafka event publication, Redis cache hit/miss rates, and PostgreSQL connection pool stats. |
 | **Phase 16** | Documentation & portfolio release | **ACCEPTED** | Complete `README.md` with ASCII architecture & data-flow diagrams, local setup runbook, API catalog, CI workflow (`.github/workflows/ci.yml`), and clean dependency verification | 100% reproducible locally with zero paid credentials; core historical, streaming, simulation, and observability features verified end-to-end. Completes Milestone R6 and master plan. |
 
+---
+
+## Milestone R7 — UI/UX Polish & Pit-Wall Identity (Phases 17–18)
+
+| Phase | Description | Status | Deliverables | Notes |
+|---|---|---|---|---|
+| **Phase 17** | Quick UI/UX bug fixes & brand cleanup | **READY FOR REVIEW** | Fixed `/standings` points sorting (`analytics/service.go`), replaced `"Thunder AI"` / `@reui` header branding, removed `(P6)`–`(P15)` / `Phase X` tags, fixed `StintTimeline` overflow & `"1 Stop"` pluralization, fixed `/docs/api` breadcrumbs | Verified via `go test ./internal/modules/analytics/...`, `npm run build` (17/17 routes), and live `/standings` HTTP response. |
+| **Phase 18** | Pit-Wall Dark Mode & F1 constructor livery colors | **NOT STARTED** | Header Pit-Wall Dark Mode toggle (`localStorage` persisted), official constructor livery color palette across badges, timing tower, and charts | Tuned for `/live`, `/replay`, and `/telemetry` contrast in both light and dark modes. |
+
+---
+
+## Milestone R8 — Interactive Track & Strategy Visuals (Phases 19–20)
+
+| Phase | Description | Status | Deliverables | Notes |
+|---|---|---|---|---|
+| **Phase 19** | Live animated track map & telemetry hover sync | **NOT STARTED** | Animated car dots on Monza/Silverstone SVG track (`/live`, `/replay`), synchronized vertical chart cursor linked to circuit SVG corner/sector highlights (`/telemetry`) | Uses WebSocket position updates and team-colored markers with pit/DRS indicators. |
+| **Phase 20** | Undercut / overcut gap visualizer | **NOT STARTED** | Lap-by-lap race time & gap delta chart in `/simulator` with crossover lap marker, Safety Car window band, and tyre cliff warnings | Dynamically updates when changing compound, stint length, or Safety Car lap. |
+
+---
+
+## Milestone R9 — Discovery & API Playground (Phases 21–22)
+
+| Phase | Description | Status | Deliverables | Notes |
+|---|---|---|---|---|
+| **Phase 21** | Circuits search, era filter & mini-SVG silhouettes | **NOT STARTED** | Instant search by name/locality/country, era filter (1950s–2020s), and inline mini-SVG track silhouettes on `/circuits` cards | Brings `/circuits` up to parity with `/seasons`. |
+| **Phase 22** | Interactive "Try It Out" API playground | **NOT STARTED** | Editable path/query param inputs and live **Send Request** runner on `/docs/api` displaying formatted JSON, HTTP status, and latency (`ms`) | Executes live calls against `http://localhost:8080/api/v1`. |
+
+
