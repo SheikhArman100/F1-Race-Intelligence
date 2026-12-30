@@ -244,7 +244,10 @@ func (r *Repository) GetConstructors(ctx context.Context, limit, offset int) ([]
 // GetRacesBySeason retrieves the race calendar for a season.
 func (r *Repository) GetRacesBySeason(ctx context.Context, seasonYear int) ([]Race, error) {
 	sql := `
-	SELECT r.race_id, r.season_year, r.round, r.name, r.circuit_id, r.race_date, r.race_time, r.url,
+	SELECT r.race_id, r.season_year, r.round, r.name, r.circuit_id, 
+	       to_char(r.race_date, 'YYYY-MM-DD') as race_date, 
+	       COALESCE(r.race_time::text, '') as race_time, 
+	       r.url,
 	       c.name, c.locality, c.country
 	FROM races r
 	LEFT JOIN circuits c ON r.circuit_id = c.circuit_id
@@ -261,11 +264,13 @@ func (r *Repository) GetRacesBySeason(ctx context.Context, seasonYear int) ([]Ra
 	for rows.Next() {
 		var rc Race
 		var circ Circuit
-		var t *string
-		if err := rows.Scan(&rc.RaceID, &rc.SeasonYear, &rc.Round, &rc.Name, &rc.CircuitID, &rc.RaceDate, &t, &rc.URL, &circ.Name, &circ.Locality, &circ.Country); err != nil {
+		var raceTimeStr string
+		if err := rows.Scan(&rc.RaceID, &rc.SeasonYear, &rc.Round, &rc.Name, &rc.CircuitID, &rc.RaceDate, &raceTimeStr, &rc.URL, &circ.Name, &circ.Locality, &circ.Country); err != nil {
 			return nil, fmt.Errorf("failed scanning race: %w", err)
 		}
-		rc.RaceTime = t
+		if raceTimeStr != "" {
+			rc.RaceTime = &raceTimeStr
+		}
 		circ.CircuitID = rc.CircuitID
 		rc.Circuit = &circ
 		races = append(races, rc)
