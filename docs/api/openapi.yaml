@@ -1,0 +1,418 @@
+openapi: 3.0.3
+info:
+  title: F1 Race Intelligence API
+  version: 1.0.0
+  description: |
+    Production-grade, high-performance Formula 1 intelligence platform REST & WebSocket API.
+    Covers historical seasons (1950–present), interactive circuit layouts, lap telemetry, tyre strategy, deterministic replay, live Redis state, WebSocket streaming, OpenF1 live provider integration, race strategy simulation, championship analytics, and Prometheus metrics.
+
+    ### Architectural Principles:
+    - **No Authentication:** Public, local-first API. No logins, JWTs, or API keys required.
+    - **Uniform Envelopes:** All successful responses wrapped in `{"data": ...}`, errors in `{"error": ...}`.
+    - **Data Classification:** Every data point carries explicit provenance (`RECORDED`, `DERIVED`, `ESTIMATED`, `PREDICTED`, `SIMULATED`, `LIVE_EXTERNAL`, `UNAVAILABLE`).
+
+servers:
+  - url: http://localhost:8080
+    description: Local Development Server
+
+paths:
+  # ----------------------------------------------------
+  # Health Probes & System Observability
+  # ----------------------------------------------------
+  /livez:
+    get:
+      summary: Liveness probe
+      description: Returns 200 OK if the API server process is active.
+      responses:
+        '200':
+          description: Process healthy
+          content:
+            application/json:
+              example:
+                data:
+                  status: UP
+
+  /readyz:
+    get:
+      summary: Readiness probe
+      description: Verifies PostgreSQL connection pool readiness.
+      responses:
+        '200':
+          description: Database connected and ready
+          content:
+            application/json:
+              example:
+                data:
+                  status: READY
+                  database: CONNECTED
+
+  /metrics:
+    get:
+      summary: Prometheus metrics exporter
+      description: Standard OpenMetrics/Prometheus scraper endpoint reporting request latencies, active WS connections, replay ticks, and cache stats.
+      responses:
+        '200':
+          description: Plaintext metrics
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /api/v1/info:
+    get:
+      summary: Application info & environment metadata
+      responses:
+        '200':
+          description: App version and environment
+
+  # ----------------------------------------------------
+  # Historical Explorer (Milestone R1)
+  # ----------------------------------------------------
+  /api/v1/seasons:
+    get:
+      summary: List historical F1 seasons
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of historical seasons (1950–present)
+
+  /api/v1/circuits:
+    get:
+      summary: List all canonical circuits
+      responses:
+        '200':
+          description: Array of circuits with coordinates and locality
+
+  /api/v1/circuits/{circuitId}:
+    get:
+      summary: Get circuit by ID
+      parameters:
+        - name: circuitId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Circuit details
+
+  /api/v1/drivers:
+    get:
+      summary: List historical drivers
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated list of drivers
+
+  /api/v1/constructors:
+    get:
+      summary: List historical constructors
+      responses:
+        '200':
+          description: Constructors list
+
+  /api/v1/seasons/{season}/races:
+    get:
+      summary: List races for a specific season
+      parameters:
+        - name: season
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Race calendar for the season
+
+  /api/v1/seasons/{season}/races/{round}/results:
+    get:
+      summary: Official race classification results
+      parameters:
+        - name: season
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: round
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Finishing positions, points, status, and grid positions
+
+  # ----------------------------------------------------
+  # Track Intelligence (Milestone R2)
+  # ----------------------------------------------------
+  /api/v1/circuits/{circuitId}/layouts:
+    get:
+      summary: Circuit layout geometry & interactive points
+      description: Returns turn numbers, DRS zones, sectors, and track coordinate paths.
+      parameters:
+        - name: circuitId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Vector track paths and sector markers
+
+  /api/v1/sessions/{sessionKey}/drivers/{driverNumber}/laps:
+    get:
+      summary: Lap-by-lap timing and sector breakdown
+      parameters:
+        - name: sessionKey
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: driverNumber
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lap times, sector 1/2/3 durations, and speed trap figures
+
+  /api/v1/sessions/{sessionKey}/telemetry:
+    get:
+      summary: High-frequency telemetry traces
+      parameters:
+        - name: sessionKey
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: driver_number
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: lap_number
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Speed, throttle, brake, gear, and RPM traces
+
+  /api/v1/sessions/{sessionKey}/strategy:
+    get:
+      summary: Tyre stints and pit stop history
+      parameters:
+        - name: sessionKey
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Compounds fitted, stint laps, degradation estimates, and pit durations
+
+  # ----------------------------------------------------
+  # Replay & Event Streaming (Milestone R3)
+  # ----------------------------------------------------
+  /api/v1/replay/sessions:
+    get:
+      summary: List available replay sessions
+      responses:
+        '200':
+          description: List of replay sessions available for deterministic playback
+
+  /api/v1/replay/state:
+    get:
+      summary: Current time-travel replay state
+      responses:
+        '200':
+          description: Replay clock elapsed time, flag, and driver leaderboard slice
+
+  /api/v1/replay/play:
+    post:
+      summary: Start or resume replay playback
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                speed:
+                  type: number
+                  example: 1.0
+      responses:
+        '200':
+          description: Updated replay snapshot
+
+  /api/v1/replay/pause:
+    post:
+      summary: Pause replay clock
+      responses:
+        '200':
+          description: Paused snapshot
+
+  /api/v1/replay/seek:
+    post:
+      summary: Deterministic seek to elapsed race second
+      parameters:
+        - name: seconds
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Reconstructed state at target timestamp
+
+  /api/v1/replay/reset:
+    post:
+      summary: Reset replay to lap 1 / second 0
+      responses:
+        '200':
+          description: Reset snapshot
+
+  /api/v1/streaming/topics:
+    get:
+      summary: List Kafka streaming topics & partition metadata
+      responses:
+        '200':
+          description: Kafka KRaft topic list and partition counts
+
+  /api/v1/live/sessions/{sessionKey}/state:
+    get:
+      summary: Redis live session projection
+      description: In-memory live session state with TTL staleness flags.
+      parameters:
+        - name: sessionKey
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Cached session and driver state
+
+  # ----------------------------------------------------
+  # Live Experience & WebSocket (Milestone R4)
+  # ----------------------------------------------------
+  /api/v1/ws/live:
+    get:
+      summary: Bi-directional WebSocket streaming
+      description: |
+        Upgrades HTTP connection to full-duplex WebSocket stream.
+        - **Inbound frames:** `SUBSCRIBE`, `UNSUBSCRIBE`, `CONTROL`, `PING`.
+        - **Outbound broadcasts:** `REPLAY_TICK`, `PONG`, `ERROR`.
+      responses:
+        '101':
+          description: Switching Protocols to WebSocket
+
+  /api/v1/live/provider/status:
+    get:
+      summary: OpenF1 live provider health & latency
+      responses:
+        '200':
+          description: Provider health, latency ms, and open license terms
+
+  /api/v1/live/sessions/{sessionKey}/race-control:
+    get:
+      summary: Live official FIA race control messages
+      parameters:
+        - name: sessionKey
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Chronological list of steward notifications, flags, and investigations
+
+  # ----------------------------------------------------
+  # Race Intelligence & Predictions (Milestone R5)
+  # ----------------------------------------------------
+  /api/v1/sessions/{sessionKey}/strategy/simulate:
+    post:
+      summary: Run single hypothetical strategy simulation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                total_race_laps:
+                  type: integer
+                  example: 53
+                baseline_lap_seconds:
+                  type: number
+                  example: 84.0
+                pit_lane_loss_seconds:
+                  type: number
+                  example: 24.0
+                stints:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      compound:
+                        type: string
+                        example: "MEDIUM"
+                      laps:
+                        type: integer
+                        example: 20
+      responses:
+        '200':
+          description: Lap-by-lap simulation results and total time
+
+  /api/v1/sessions/{sessionKey}/strategy/compare:
+    post:
+      summary: Compare baseline vs hypothetical strategy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                baseline:
+                  type: object
+                hypothetical:
+                  type: object
+      responses:
+        '200':
+          description: Strategy delta, verdict, and net pit stop differences
+
+  /api/v1/analytics/seasons/{year}/standings:
+    get:
+      summary: Season standings and title clinch permutations
+      parameters:
+        - name: year
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Drivers & Constructors standings with mathematical title clinch scenarios
+
+  /api/v1/analytics/points-rules:
+    get:
+      summary: Historical points scoring systems (1950–2024)
+      responses:
+        '200':
+          description: Points allocation rules across F1 history

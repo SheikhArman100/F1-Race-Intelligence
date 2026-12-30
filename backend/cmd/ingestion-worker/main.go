@@ -19,6 +19,7 @@ import (
 func main() {
 	seasonFlag := flag.Int("season", 0, "Season year to ingest (e.g. 2024). If omitted, only seasons and circuits are ingested.")
 	allFlag := flag.Bool("base", false, "Ingest base entities: all seasons and circuits.")
+	racesFlag := flag.Bool("races", false, "Ingest all historical races across all seasons (1950-present).")
 	reportFlag := flag.Bool("report", false, "Print database coverage report.")
 	flag.Parse()
 
@@ -30,7 +31,7 @@ func main() {
 
 	logger.Setup(cfg.LogLevel)
 
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Minute)
 	defer cancel()
 
 	pool, err := database.ConnectPool(ctx, cfg.DatabaseURL, cfg.DBMaxConns, cfg.DBMinConns, cfg.DBConnLifetime)
@@ -55,7 +56,16 @@ func main() {
 		return
 	}
 
-	if *allFlag || (*seasonFlag == 0 && !*reportFlag) {
+	if *racesFlag {
+		slog.Info("executing all historical races ingestion (1950-present)")
+		if count, err := ingestionSvc.IngestAllRaces(ctx); err != nil {
+			slog.Error("all races ingestion failed", "error", err)
+		} else {
+			slog.Info("successfully ingested all historical races", "count", count)
+		}
+	}
+
+	if *allFlag || (*seasonFlag == 0 && !*reportFlag && !*racesFlag) {
 		slog.Info("executing baseline metadata ingestion (seasons & circuits)")
 		if _, err := ingestionSvc.IngestSeasons(ctx); err != nil {
 			slog.Error("seasons ingestion failed", "error", err)

@@ -93,6 +93,46 @@ func (s *IngestionService) IngestCircuits(ctx context.Context) (int, error) {
 	return totalIngested, nil
 }
 
+// IngestAllRaces imports the complete historical race calendar across all 77+ seasons.
+func (s *IngestionService) IngestAllRaces(ctx context.Context) (int, error) {
+	slog.Info("starting complete historical races ingestion from Jolpica")
+	limit := 100
+	offset := 0
+	totalIngested := 0
+
+	for {
+		races, circuits, total, err := s.jolpicaClient.FetchAllRaces(ctx, limit, offset)
+		if err != nil {
+			_, _ = s.repo.RecordIngestionRun(ctx, "jolpica", "all_races", 0, 0, totalIngested, "FAILED", err.Error())
+			return totalIngested, fmt.Errorf("failed fetching races at offset %d: %w", offset, err)
+		}
+
+		if len(races) == 0 {
+			break
+		}
+
+		if err := s.repo.SaveCircuits(ctx, circuits); err != nil {
+			return totalIngested, fmt.Errorf("failed saving circuits during race ingestion: %w", err)
+		}
+
+		if err := s.repo.SaveRaces(ctx, races); err != nil {
+			return totalIngested, fmt.Errorf("failed saving races: %w", err)
+		}
+
+		totalIngested += len(races)
+		slog.Info("ingested historical race chunk", "chunk", len(races), "total_so_far", totalIngested, "api_total", total)
+
+		offset += limit
+		if offset >= total {
+			break
+		}
+	}
+
+	_, _ = s.repo.RecordIngestionRun(ctx, "jolpica", "all_races", 0, 0, totalIngested, "SUCCESS", "")
+	slog.Info("completed all historical races ingestion", "count", totalIngested)
+	return totalIngested, nil
+}
+
 // IngestSeasonRaceData imports the schedule and race results for a given season.
 func (s *IngestionService) IngestSeasonRaceData(ctx context.Context, seasonYear int) error {
 	slog.Info("starting season race data ingestion", "season", seasonYear)

@@ -168,6 +168,92 @@ func (c *Client) FetchCircuits(ctx context.Context, limit, offset int) ([]domain
 	return circuits, total, nil
 }
 
+// FetchAllRaces retrieves all historical races with pagination.
+func (c *Client) FetchAllRaces(ctx context.Context, limit, offset int) ([]domain.Race, []domain.Circuit, int, error) {
+	endpoint := fmt.Sprintf("races.json?limit=%d&offset=%d", limit, offset)
+	res, err := c.get(ctx, endpoint)
+	if err != nil {
+		return nil, nil, 0, err
+	}
+	defer res.Body.Close()
+
+	var payload struct {
+		MRData struct {
+			Total     string `json:"total"`
+			RaceTable struct {
+				Races []struct {
+					Season   string `json:"season"`
+					Round    string `json:"round"`
+					RaceName string `json:"raceName"`
+					URL      string `json:"url"`
+					Date     string `json:"date"`
+					Time     string `json:"time"`
+					Circuit  struct {
+						CircuitID   string `json:"circuitId"`
+						CircuitName string `json:"circuitName"`
+						URL         string `json:"url"`
+						Location    struct {
+							Lat      string `json:"lat"`
+							Long     string `json:"long"`
+							Locality string `json:"locality"`
+							Country  string `json:"country"`
+						} `json:"Location"`
+					} `json:"Circuit"`
+				} `json:"Races"`
+			} `json:"RaceTable"`
+		} `json:"MRData"`
+	}
+
+	if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+		return nil, nil, 0, fmt.Errorf("failed to decode all races response: %w", err)
+	}
+
+	total, _ := strconv.Atoi(payload.MRData.Total)
+	races := make([]domain.Race, 0, len(payload.MRData.RaceTable.Races))
+	circuits := make([]domain.Circuit, 0, len(payload.MRData.RaceTable.Races))
+
+	for _, r := range payload.MRData.RaceTable.Races {
+		seasonYear, _ := strconv.Atoi(r.Season)
+		rnd, _ := strconv.Atoi(r.Round)
+		raceID := fmt.Sprintf("%d-%d", seasonYear, rnd)
+
+		var timeVal *string
+		if r.Time != "" {
+			t := strings.TrimSuffix(r.Time, "Z")
+			timeVal = &t
+		}
+
+		race := domain.Race{
+			RaceID:     raceID,
+			SeasonYear: seasonYear,
+			Round:      rnd,
+			Name:       r.RaceName,
+			CircuitID:  r.Circuit.CircuitID,
+			RaceDate:   r.Date,
+			RaceTime:   timeVal,
+			URL:        r.URL,
+		}
+		races = append(races, race)
+
+		circuit := domain.Circuit{
+			CircuitID: r.Circuit.CircuitID,
+			Name:      r.Circuit.CircuitName,
+			Locality:  r.Circuit.Location.Locality,
+			Country:   r.Circuit.Location.Country,
+			URL:       r.Circuit.URL,
+		}
+		if lat, err := strconv.ParseFloat(r.Circuit.Location.Lat, 64); err == nil {
+			circuit.Lat = &lat
+		}
+		if lng, err := strconv.ParseFloat(r.Circuit.Location.Long, 64); err == nil {
+			circuit.Lng = &lng
+		}
+		circuits = append(circuits, circuit)
+	}
+
+	return races, circuits, total, nil
+}
+
 // FetchSchedule retrieves race calendar for a season.
 func (c *Client) FetchSchedule(ctx context.Context, seasonYear int) ([]domain.Race, []domain.Circuit, error) {
 	endpoint := fmt.Sprintf("%d.json?limit=100", seasonYear)

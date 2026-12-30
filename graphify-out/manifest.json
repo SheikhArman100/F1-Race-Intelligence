@@ -25,9 +25,9 @@
     "semantic_hash": ""
   },
   "D:\\practice\\F1-Race-Intelligence\\README.md": {
-    "mtime": 1793615493.8016121,
-    "ast_hash": "5ef6fce97b8ace97a9bc9c1f8ca35565",
-    "semantic_hash": "5ef6fce97b8ace97a9bc9c1f8ca35565"
+    "mtime": 1793783852.8733554,
+    "ast_hash": "e2a4fffd9e70e5f1b13094799d2ef694",
+    "semantic_hash": ""
   },
   "D:\\practice\\F1-Race-Intelligence\\agents\\MANIFEST.md": {
     "mtime": 1793615493.8016121,
@@ -323,5 +323,880 @@
     "mtime": 1793615493.8356094,
     "ast_hash": "4847d0e6a2179396ed70d754c8df3c8c",
     "semantic_hash": "4847d0e6a2179396ed70d754c8df3c8c"
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\cmd\\api\\main.go": {
+    "mtime": 1793784239.1240706,
+    "ast_hash": "bc118b647a76b535fc837f3cc62a03e8",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\cmd\\ingestion-worker\\main.go": {
+    "mtime": 1793787183.480572,
+    "ast_hash": "4dedc01e3b39fba302f785a13daa86b4",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\application\\service\\ingestion.go": {
+    "mtime": 1793787276.582738,
+    "ast_hash": "2437eabdc954138a182534e56062bc2b",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\domain\\models.go": {
+    "mtime": 1793787276.841442,
+    "ast_hash": "ae66a58d917c5b27aa1ab14f33ca3f52",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\infrastructure\\adapters\\jolpica\\client.go": {
+    "mtime": 1793787276.9339373,
+    "ast_hash": "5e7fb54a00817dc0220afe21ba22ab3a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\infrastructure\\adapters\\jolpica\\client_test.go": {
+    "mtime": 1793787277.0687485,
+    "ast_hash": "156e59d0a35d4c5147a3b0d4c4894266",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\infrastructure\\persistence\\postgres\\repository.go": {
+    "mtime": 1793787171.643337,
+    "ast_hash": "4d33e222d3e6459f5e55c60c8db3c9ce",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\interfaces\\http\\handler\\health.go": {
+    "mtime": 1793784240.6775916,
+    "ast_hash": "123a136725332c4f3daf479bbdd81426",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\interfaces\\http\\middleware\\middleware.go": {
+    "mtime": 1793784240.7993581,
+    "ast_hash": "fa7f4422d7321c668488a149a084d54d",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\interfaces\\http\\response\\response.go": {
+    "mtime": 1793784240.8083568,
+    "ast_hash": "6dd365ebb2269c7e5142e96281c16ee1",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\interfaces\\http\\router.go": {
+    "mtime": 1793859247.931219,
+    "ast_hash": "51e52c152c303a55fee5c3d2a51ac96a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\interfaces\\http\\router_test.go": {
+    "mtime": 1793784240.9403858,
+    "ast_hash": "74a79df8f37e08dd36b60e7cf9a4db7a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\historical\\handler.go": {
+    "mtime": 1793857592.2047145,
+    "ast_hash": "74c59db70d367c9d4b0df926c95df979",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\historical\\models.go": {
+    "mtime": 1793789492.9126718,
+    "ast_hash": "354691c25171467775dd00efb48a0bd0",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\historical\\module.go": {
+    "mtime": 1793789492.9799254,
+    "ast_hash": "96fd3db206aa0e609448c3aae5f8c22a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\historical\\repository.go": {
+    "mtime": 1793857578.3504796,
+    "ast_hash": "82d14007d7b286435a34fda5f14a0a2d",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\historical\\service.go": {
+    "mtime": 1793857583.7952948,
+    "ast_hash": "66186dc6d84b2219d5ec08704c280d8a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\platform\\config\\config.go": {
+    "mtime": 1793784241.083777,
+    "ast_hash": "4c65a22eeb3c13ed14797b766e274af2",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\platform\\config\\config_test.go": {
+    "mtime": 1793784241.138708,
+    "ast_hash": "4cf3161ab76b3763e719e1f2e448e098",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\platform\\database\\database.go": {
+    "mtime": 1793784241.2513938,
+    "ast_hash": "f393dea2cfbc454b17c1273aa358f66c",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\platform\\logger\\logger.go": {
+    "mtime": 1793784241.597239,
+    "ast_hash": "900448f38d4d0a9b43b826db03d00a47",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\migrations\\000001_create_baseline_schema.up.sql": {
+    "mtime": 1793784241.8537295,
+    "ast_hash": "0fa1c4e6c2e934cea8426597b9acf273",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\migrations\\000002_create_historical_f1_schema.up.sql": {
+    "mtime": 1793787277.231919,
+    "ast_hash": "767c97423b59cefa08679a1dcb6c1946",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\app\\(pages)\\(private)\\(dashboard)\\page.tsx": {
+    "mtime": 1793791005.7084394,
+    "ast_hash": "37bf4ed9d369b76b364f4087ff6e0c56",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\app\\(pages)\\(private)\\circuits\\page.tsx": {
+    "mtime": 1793857791.0221593,
+    "ast_hash": "9ec418e2367797366fd84496ec9fb12f",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\app\\(pages)\\(private)\\layout.tsx": {
+    "mtime": 1793791108.8475046,
+    "ast_hash": "4344ac34321284a385057975458f1f6a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\app\\(pages)\\(private)\\seasons\\page.tsx": {
+    "mtime": 1793791401.7557595,
+    "ast_hash": "89628b40f40b7990afdde97ff9ec04c2",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\app\\(pages)\\layout.tsx": {
+    "mtime": 1765793085.955946,
+    "ast_hash": "d4b4d2c0a663ec4685521e6d087faa50",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\app\\layout.tsx": {
+    "mtime": 1765793032.5883439,
+    "ast_hash": "6b4333f5cb1e41987ff2904ebf8e4828",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components.json": {
+    "mtime": 1765791036.097743,
+    "ast_hash": "507487c160334c022854003567264502",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\icons.tsx": {
+    "mtime": 1765791036.1057432,
+    "ast_hash": "c1d9b33838da25d0a16b6f0effe38864",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\context.tsx": {
+    "mtime": 1765791036.1067438,
+    "ast_hash": "36dcc6e7f532586d310277ba170774e8",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\header-breadcrumbs.tsx": {
+    "mtime": 1765791036.1067438,
+    "ast_hash": "6cd0586c7a64dd93c84d61d93fd5cc6a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\header-logo.tsx": {
+    "mtime": 1765791738.3187282,
+    "ast_hash": "fc4dae0ff1409b2543ba604caff237ed",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\header-toolbar.tsx": {
+    "mtime": 1765791036.1077437,
+    "ast_hash": "ad6ad1f20b1e8e65b6e9cff9394b7736",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\header.tsx": {
+    "mtime": 1765791036.1077437,
+    "ast_hash": "4e13004af37cfdf7cffddaceb9eedea4",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\sidebar-communities.tsx": {
+    "mtime": 1765791036.1087437,
+    "ast_hash": "35e4015390d6547d4ce2e8d4a8a7a86f",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\sidebar-primary-menu.tsx": {
+    "mtime": 1765791036.1097455,
+    "ast_hash": "2b309a62292818497b92d119b1bbe593",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\sidebar-primary.tsx": {
+    "mtime": 1793858898.3589854,
+    "ast_hash": "da0427f8bab43162e52e7a17753ebb90",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\sidebar-resources-menu.tsx": {
+    "mtime": 1765791036.1097455,
+    "ast_hash": "ea57ebdf6b6d43cfad9b01643fb4df47",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\sidebar-search.tsx": {
+    "mtime": 1765791036.1107447,
+    "ast_hash": "b0e9fbeca60bbec010bb654dc1b933c6",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\sidebar-secondary.tsx": {
+    "mtime": 1765791036.1107447,
+    "ast_hash": "26d0902e9e884189601ae785ad185407",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\sidebar-workspaces-menu.tsx": {
+    "mtime": 1765791036.1107447,
+    "ast_hash": "567b3a85c77cef104c32458f87333cff",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\sidebar.tsx": {
+    "mtime": 1765791036.1117435,
+    "ast_hash": "0788d0ead2141c02f3baff05312891ed",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\toolbar-menu-mobile.tsx": {
+    "mtime": 1765791036.1117435,
+    "ast_hash": "eed0a17f8f87d7f912c316215cc89079",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\toolbar-menu.tsx": {
+    "mtime": 1765791036.1117435,
+    "ast_hash": "a69ab047becc40d32cf739989301b996",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\toolbar.tsx": {
+    "mtime": 1765791036.1117435,
+    "ast_hash": "1a1b43e8c8a07d1d363477c66052a63e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\components\\wrapper.tsx": {
+    "mtime": 1765791036.112745,
+    "ast_hash": "9332da08383045cbb1343ff4b99c47bb",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\layout\\index.tsx": {
+    "mtime": 1765791036.112745,
+    "ast_hash": "8462b399c2f4691ad3b98a976623a354",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\screen-loader.tsx": {
+    "mtime": 1765791036.112745,
+    "ast_hash": "082722b064c4eda210224f82d7057dbd",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\accordion-menu.tsx": {
+    "mtime": 1765791036.1137438,
+    "ast_hash": "261cffa83e3ecc2e1c37fc0739e79a50",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\accordion.tsx": {
+    "mtime": 1765791036.1137438,
+    "ast_hash": "bf964670728d7c9a0625132a4d279c13",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\alert-dialog.tsx": {
+    "mtime": 1765791036.1137438,
+    "ast_hash": "81b623cca184cfd730e26e6d8b51f00f",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\alert.tsx": {
+    "mtime": 1765791036.1147435,
+    "ast_hash": "407bc9ac837b8d553d64b9c3e1d6b6eb",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\aspect-ratio.tsx": {
+    "mtime": 1765791036.1147435,
+    "ast_hash": "39498535236f73e8d3395dabf9331444",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\avatar-group.tsx": {
+    "mtime": 1765791036.1157432,
+    "ast_hash": "c419e13781d59357585957298f182972",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\avatar.tsx": {
+    "mtime": 1765791036.1157432,
+    "ast_hash": "5cd361985c3bd5c11daf97490e2ace7e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\badge.tsx": {
+    "mtime": 1765791036.1157432,
+    "ast_hash": "0b9fbe071481d73f8414a39cb93e6f60",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\breadcrumb.tsx": {
+    "mtime": 1765791036.1157432,
+    "ast_hash": "0c63d7e06d101e7b8ec23db45e572421",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\button.tsx": {
+    "mtime": 1765791036.116744,
+    "ast_hash": "437b7b54f9a2e660575e9bbaa2048d6c",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\calendar.tsx": {
+    "mtime": 1765791036.116744,
+    "ast_hash": "3e13194932793ba99765cfc0287ae7e9",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\card.tsx": {
+    "mtime": 1765791036.116744,
+    "ast_hash": "17ffc6018896f23811c02b647bd04859",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\carousel.tsx": {
+    "mtime": 1765791036.1177433,
+    "ast_hash": "3f86aa35f1ab04625f6c186a563019f5",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\chart.tsx": {
+    "mtime": 1765791036.1177433,
+    "ast_hash": "771cb95f8ec89b6e34bbd50fd316413a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\checkbox.tsx": {
+    "mtime": 1765791036.1177433,
+    "ast_hash": "12fbf319fd530b7cb35d34ab1f750858",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\code.tsx": {
+    "mtime": 1765791036.118744,
+    "ast_hash": "b98dcfffd15363cdab24876c441987f4",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\collapsible.tsx": {
+    "mtime": 1765791036.118744,
+    "ast_hash": "e071660237714faae20a1511427f714b",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\command.tsx": {
+    "mtime": 1765791036.1197424,
+    "ast_hash": "8ed561daffa808426b0cad1275a3d9c2",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\context-menu.tsx": {
+    "mtime": 1765791036.1197424,
+    "ast_hash": "d09b039fd202bbd720a0ce056aae3d99",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\counting-number.tsx": {
+    "mtime": 1765791036.1197424,
+    "ast_hash": "34a51cb2a9b5e9e13db940f0d01c3ada",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\data-grid-column-filter.tsx": {
+    "mtime": 1765791036.120743,
+    "ast_hash": "0727cb174a38b44808e1e19137bfd373",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\data-grid-column-header.tsx": {
+    "mtime": 1765791036.120743,
+    "ast_hash": "857a7f8becff7bedd82fd7a48f9eeb20",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\data-grid-column-visibility.tsx": {
+    "mtime": 1765791036.120743,
+    "ast_hash": "533a43aadf0bacf8452538ba901d29a0",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\data-grid-pagination.tsx": {
+    "mtime": 1765791036.1217437,
+    "ast_hash": "7d150921d67bf15147e7c9a1e2b4f877",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\data-grid-table-dnd-rows.tsx": {
+    "mtime": 1765791036.1217437,
+    "ast_hash": "8ea2d65de1a5dbf9e25514d76eeb5775",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\data-grid-table-dnd.tsx": {
+    "mtime": 1765791036.1227424,
+    "ast_hash": "699477f59660abba842f08b5d5cb4fcc",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\data-grid-table.tsx": {
+    "mtime": 1765791036.122743,
+    "ast_hash": "97d56e26f094f622369a07879b4819b6",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\data-grid.tsx": {
+    "mtime": 1765791036.122743,
+    "ast_hash": "e5916fdc911a3d73dc0fb46cb612e85e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\datefield.tsx": {
+    "mtime": 1765791036.1237433,
+    "ast_hash": "8b4898fbb7ceef513873f8fc12fd4cd7",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\dialog.tsx": {
+    "mtime": 1765791036.1237433,
+    "ast_hash": "e0e25d397bfbca0e546d1a17cc37c4b8",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\drawer.tsx": {
+    "mtime": 1765791036.1237433,
+    "ast_hash": "ee8ae2287a209b37186a485bcbcecb7e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\dropdown-menu.tsx": {
+    "mtime": 1765791036.1247432,
+    "ast_hash": "1be2bb066b3a39fd07008002aebb7096",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\file-upload.tsx": {
+    "mtime": 1765791036.1247432,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\form.tsx": {
+    "mtime": 1765791036.1247432,
+    "ast_hash": "82d95fcfa7492a0fd8ed1545c0858bb5",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\github-button.tsx": {
+    "mtime": 1765791036.1257455,
+    "ast_hash": "8343e7afd8628ded6aca9fe686240202",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\gradient-background.tsx": {
+    "mtime": 1765791036.1257455,
+    "ast_hash": "816f9fff9a1a4b2018188175cc481b3b",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\grid-background.tsx": {
+    "mtime": 1765791036.1267445,
+    "ast_hash": "cfbca58760c65231fe471fb260096cb7",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\hover-background.tsx": {
+    "mtime": 1765791036.1267445,
+    "ast_hash": "504746a01d95b70b29094c859335613d",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\hover-card.tsx": {
+    "mtime": 1765791036.1267445,
+    "ast_hash": "40e2faab14bfd0737e11600ff9bce74c",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\input-otp.tsx": {
+    "mtime": 1765791036.127744,
+    "ast_hash": "1d5b40440235312a31ec35f3f811771e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\input.tsx": {
+    "mtime": 1765791036.127744,
+    "ast_hash": "9dcafce8eb6aac7ea3734590089471ca",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\kanban.tsx": {
+    "mtime": 1765791036.127744,
+    "ast_hash": "6221eff674563de5a02ab5b1a017d94e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\kbd.tsx": {
+    "mtime": 1765791036.128744,
+    "ast_hash": "8ca05f232446a1067e3e77ef6239ba23",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\label.tsx": {
+    "mtime": 1765791036.128744,
+    "ast_hash": "cfaa9c753f4669d1e5ab881882659e95",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\marquee.tsx": {
+    "mtime": 1765791036.128744,
+    "ast_hash": "e7402d8bcd4c1e76cdd768b12cbcb3a1",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\menubar.tsx": {
+    "mtime": 1765791036.1297438,
+    "ast_hash": "d61f621061e0066f453692c7b3821eb9",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\navigation-menu.tsx": {
+    "mtime": 1765791036.1297438,
+    "ast_hash": "9d8bdf2cb21d5b42c600e6c1d6137662",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\pagination.tsx": {
+    "mtime": 1765791036.1297438,
+    "ast_hash": "611fc159ebe18cfdad6b9155bf21da80",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\popover.tsx": {
+    "mtime": 1765791036.1297438,
+    "ast_hash": "84844832fa52c292bd63d8014bda5cbc",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\progress.tsx": {
+    "mtime": 1765791036.1307445,
+    "ast_hash": "b50e6d1b41054b2f60ea01772fbad039",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\radio-group.tsx": {
+    "mtime": 1765791036.1307445,
+    "ast_hash": "fdd3b01219f17a1e5b0d624514d0e2ae",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\resizable.tsx": {
+    "mtime": 1765791036.131744,
+    "ast_hash": "278f5c8708629eaba51b94088a2a82de",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\scroll-area.tsx": {
+    "mtime": 1765791036.131744,
+    "ast_hash": "7bc67e2bb6718f29fabbb874b9ee5d63",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\scrollspy.tsx": {
+    "mtime": 1765791036.131744,
+    "ast_hash": "a3d5702ddd48fd23f9b61b1d849ca446",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\select.tsx": {
+    "mtime": 1765791036.1327448,
+    "ast_hash": "0cf2397de592205656574faded6cc53e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\separator.tsx": {
+    "mtime": 1765791036.1327448,
+    "ast_hash": "4dbd6d95f34bc32938f536725bb75681",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\sheet.tsx": {
+    "mtime": 1765791036.1327448,
+    "ast_hash": "719433b98b07501b6996a9d50074584c",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\shimmering-text.tsx": {
+    "mtime": 1765791036.1337442,
+    "ast_hash": "039a9bfbc44d9b52312ccc80e0e87d5d",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\skeleton.tsx": {
+    "mtime": 1765791036.1337442,
+    "ast_hash": "23558f66e1e7bc9920a06413e3338ff8",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\slider.tsx": {
+    "mtime": 1765791036.1337442,
+    "ast_hash": "d73576f27564366c5912b180395cef1e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\sliding-number.tsx": {
+    "mtime": 1765791036.1337442,
+    "ast_hash": "92205c1fc899b5fdada4f85a8bd4c252",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\sonner.tsx": {
+    "mtime": 1765791036.1347442,
+    "ast_hash": "059384fb7eca14eef23d61772a3a76ac",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\sortable.tsx": {
+    "mtime": 1765791036.1347442,
+    "ast_hash": "d323a3d50ae30353caacf00281f9b681",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\stepper.tsx": {
+    "mtime": 1765791036.1357443,
+    "ast_hash": "c0c3cdadfaf412641904264f74fe3919",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\svg-text.tsx": {
+    "mtime": 1765791036.1357443,
+    "ast_hash": "ce88b80ac4c28fd73f92055799bef451",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\switch.tsx": {
+    "mtime": 1765791036.1357443,
+    "ast_hash": "1337020a0e63e5bc33a07aa522d3f5d7",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\table.tsx": {
+    "mtime": 1765791036.1357443,
+    "ast_hash": "4d648fd34942de1eb4cc382bdf683014",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\tabs.tsx": {
+    "mtime": 1765791036.1367445,
+    "ast_hash": "043d8fc02d13b3c30e877b026dbccc55",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\text-reveal.tsx": {
+    "mtime": 1765791036.1367445,
+    "ast_hash": "75fdc840cd236c5a653bbef487966c6e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\textarea.tsx": {
+    "mtime": 1765791036.1367445,
+    "ast_hash": "95b970448a2f69924298274707115a63",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\toggle-group.tsx": {
+    "mtime": 1765791036.137744,
+    "ast_hash": "e466fb7ce81cea8e761ad0ae6e8e7b40",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\toggle.tsx": {
+    "mtime": 1765791036.137744,
+    "ast_hash": "c0a7371c0acd28b44cf027b799fd4cdd",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\tooltip.tsx": {
+    "mtime": 1765791036.138743,
+    "ast_hash": "e055794e700034063dc9c8acdd10afef",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\tree.tsx": {
+    "mtime": 1765791036.1387424,
+    "ast_hash": "a9375580918789cb1ecad2ae74283878",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\typing-text.tsx": {
+    "mtime": 1765791036.138743,
+    "ast_hash": "d10231f46ceb9d72910b0f6a394ce5b8",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\video-text.tsx": {
+    "mtime": 1765791036.1397438,
+    "ast_hash": "2bd5496d20f1a07f4cce369b0a7d9569",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\ui\\word-rotate.tsx": {
+    "mtime": 1765791036.1397438,
+    "ast_hash": "928eb79bc89a3f5f2ae9f32436c40dba",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\config\\layout-14.config.tsx": {
+    "mtime": 1793859472.9405935,
+    "ast_hash": "59fc5f51132cb8a32b23fedefa10325b",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\config\\types.ts": {
+    "mtime": 1765791036.140743,
+    "ast_hash": "499c5d48c573754bd275a84437b71282",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\eslint.config.mjs": {
+    "mtime": 1765791036.1417432,
+    "ast_hash": "4e187559d73c051fec1c37bc86c34b5e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\hooks\\use-body-class.ts": {
+    "mtime": 1765791036.1427464,
+    "ast_hash": "8b1a1fed2753160ca67410f092158831",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\hooks\\use-copy-to-clipboard.ts": {
+    "mtime": 1765791036.1427455,
+    "ast_hash": "e6de497c9c961dc55a2a2e7a806a54dd",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\hooks\\use-menu.ts": {
+    "mtime": 1765791036.143746,
+    "ast_hash": "d3af4f42619cb4b2680f84225f70687e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\hooks\\use-mobile.tsx": {
+    "mtime": 1765791036.143746,
+    "ast_hash": "36c157fbb6f8ce499ad53fe651f2520c",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\hooks\\use-mounted.ts": {
+    "mtime": 1765791036.143746,
+    "ast_hash": "7bdfb6c7684644b562436372ff295513",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\hooks\\use-scroll-position.ts": {
+    "mtime": 1765791036.1447437,
+    "ast_hash": "b6179038f53bc75cdca2e83f7fe38448",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\hooks\\use-slider-input.ts": {
+    "mtime": 1765791036.1447437,
+    "ast_hash": "8159bc14850926ffc9b4dda87ee9287a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\hooks\\use-viewport.ts": {
+    "mtime": 1765791036.1447437,
+    "ast_hash": "0c5446978024cf97f5ca687fa4649f12",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\lib\\axios.ts": {
+    "mtime": 1793791307.788244,
+    "ast_hash": "f1318214efb74a6d57e3c8b7e620ae7b",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\lib\\dom.ts": {
+    "mtime": 1765791036.1457431,
+    "ast_hash": "bc201724ad4805c3a381a41bde66a95e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\lib\\f1-client.ts": {
+    "mtime": 1793859328.2606416,
+    "ast_hash": "4d853dbd38cab071fa2668a5e8cf533e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\lib\\helpers.ts": {
+    "mtime": 1765791036.1457431,
+    "ast_hash": "d47ffeed14ba147660f7ebe0851fa80f",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\lib\\utils.ts": {
+    "mtime": 1765791036.1467423,
+    "ast_hash": "a0d1178db994dd22dc7cde59deab0f6c",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\next-env.d.ts": {
+    "mtime": 1765791036.146743,
+    "ast_hash": "90426577ad8f38459f3e566411c85589",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\next.config.mjs": {
+    "mtime": 1765791036.1477435,
+    "ast_hash": "6a1f4f930df75efcb3a811ef8e10c3ee",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\package.json": {
+    "mtime": 1765792165.78533,
+    "ast_hash": "0b979bcea7825a8935b06bd3ac07fe6a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\provider\\root-provider.tsx": {
+    "mtime": 1765793624.140169,
+    "ast_hash": "1eabfa995d344bf36c74d0a4515e2a47",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\stores\\layoutStore.ts": {
+    "mtime": 1765791036.1547441,
+    "ast_hash": "7fbb6b748d69aaf48bf754f27c2e9752",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\tsconfig.json": {
+    "mtime": 1765791036.1577444,
+    "ast_hash": "7aca68932095673ffc736f9b7c13de37",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\types\\f1.ts": {
+    "mtime": 1793859310.0942197,
+    "ast_hash": "87fae289ce789202c8d085fec40b19b9",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\F1_Race_Intelligence_Phase_Plan.md": {
+    "mtime": 1793618497.0700002,
+    "ast_hash": "33d318ee83e561c38170d956c1848d6a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docker-compose.yml": {
+    "mtime": 1793784820.9971602,
+    "ast_hash": "25b45ee27bb69c4b90755569d0a7ffe1",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\PHASE_STATUS.md": {
+    "mtime": 1793858017.517449,
+    "ast_hash": "a8ddb85a9d73646af69044dc7f9dcf2a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\api\\README.md": {
+    "mtime": 1793788559.666647,
+    "ast_hash": "1a141f97eaf4dbef97ee004ef74ad42f",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\api\\openapi.yaml": {
+    "mtime": 1793788559.7499707,
+    "ast_hash": "0c04e9e0e225a2659329ef311063bb63",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\architecture\\overview.md": {
+    "mtime": 1793783885.7052293,
+    "ast_hash": "961a6ccc0753882149b402561cbf0eb2",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\architecture\\technology-decisions.md": {
+    "mtime": 1793783885.7371123,
+    "ast_hash": "c28459840539219b6a1bf9db227d563d",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\docs\\data-sources\\overview.md": {
+    "mtime": 1793783885.9064417,
+    "ast_hash": "17e84faaeeefa9846565fbfedda6be58",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\README.md": {
+    "mtime": 1765791036.0897446,
+    "ast_hash": "b84e99038ff3f5475d01987495402e94",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\public\\media\\avatar.png": {
+    "mtime": 1765791036.1527438,
+    "ast_hash": "e1c4392159c077b768104fa1196e721d",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\public\\media\\mini-logo-gray-dark.svg": {
+    "mtime": 1765791036.1537423,
+    "ast_hash": "d86f32facf5f984fb4c774d18c1f3f95",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\public\\media\\mini-logo-gray.svg": {
+    "mtime": 1765791036.1537423,
+    "ast_hash": "977b4a3a4c90419c1183c489a50668b1",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\historical\\geometry.go": {
+    "mtime": 1793857621.1426718,
+    "ast_hash": "88c1751d2c1707c703f6949058700009",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\telemetry\\handler.go": {
+    "mtime": 1793859411.4569094,
+    "ast_hash": "4c5476694ccd7f10e2ca224315029b1c",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\telemetry\\models.go": {
+    "mtime": 1793859412.3838658,
+    "ast_hash": "2e030632a9ea652353b8f89a62b46c49",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\telemetry\\module.go": {
+    "mtime": 1793859411.5238419,
+    "ast_hash": "1b26f69ddfc8e3376c963c826f3564ff",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\telemetry\\repository.go": {
+    "mtime": 1793859412.509629,
+    "ast_hash": "f267046b42f3b01a050bfb847bf8d246",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\telemetry\\service.go": {
+    "mtime": 1793859412.5933,
+    "ast_hash": "29e36c1b11f378e172f0e473f91346c7",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\internal\\modules\\telemetry\\telemetry_test.go": {
+    "mtime": 1793859282.9359007,
+    "ast_hash": "9d24a7750b54b07ce2692b7eb702db9a",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\migrations\\000003_create_circuit_layouts_schema.up.sql": {
+    "mtime": 1793857620.6295598,
+    "ast_hash": "eff7c84c9808b4daf85f89ca3740ced4",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\backend\\migrations\\000004_create_telemetry_and_laps_schema.up.sql": {
+    "mtime": 1793859412.6444452,
+    "ast_hash": "f556785a962173b498650e80714ac4aa",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\app\\(pages)\\(private)\\circuits\\[circuitId]\\page.tsx": {
+    "mtime": 1793857753.6454773,
+    "ast_hash": "041f32cb74630d8f6282881baf205546",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\app\\(pages)\\(private)\\telemetry\\page.tsx": {
+    "mtime": 1793859411.909336,
+    "ast_hash": "bdc2df828b56b82658c051771dbb1a43",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\circuit\\InteractiveCircuit.tsx": {
+    "mtime": 1793857858.0673645,
+    "ast_hash": "c4a5d32b584621a00fbd209719e4d32e",
+    "semantic_hash": ""
+  },
+  "D:\\practice\\F1-Race-Intelligence\\frontend\\web\\components\\telemetry\\TelemetryChart.tsx": {
+    "mtime": 1793859412.0951524,
+    "ast_hash": "2126c8fb48a62181d5c9605941fd3fcd",
+    "semantic_hash": ""
   }
 }
